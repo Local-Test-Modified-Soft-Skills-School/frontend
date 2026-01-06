@@ -88,7 +88,6 @@ export const getUserInfo = () => async (dispatch) => {
 
     if (cachedUserInfo) {
       dispatch({ type: 'FETCH_USER_SUCCESS', payload: JSON.parse(cachedUserInfo) });
-      return;
     }
 
     const response = await axios.get(API.USERS.BY_ID(userId), {
