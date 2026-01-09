@@ -5,6 +5,7 @@ import {
   PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer
 } from 'recharts';
 import './CriticalThinking.css';
+import { fetchWithRetry, getErrorMessage } from '../../utils/apiRetry';
 
 const CriticalThinkingResults = () => {
   const [data, setData] = useState({});
@@ -64,7 +65,7 @@ const CriticalThinkingResults = () => {
   const fetchResults = async (userId, token) => {
     try {
       setLoading(true);
-      const response = await fetch(
+      const response = await fetchWithRetry(
         API.USERS.BY_ID(userId),
         {
           method: "GET",
@@ -127,7 +128,7 @@ const CriticalThinkingResults = () => {
 
     for (const id of uniqueCharIds) {
       try {
-        const res = await fetch(
+        const res = await fetchWithRetry(
           API.CHARACTERISTICS.BY_ID(id),
           {
             headers: {

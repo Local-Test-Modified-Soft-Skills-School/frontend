@@ -1,12 +1,12 @@
 import axios from 'axios';
 import { API } from '../../config/api';
+import { axiosWithRetry, getErrorMessage } from '../../utils/apiRetry';
 
 
 export const loginUser = (formData) => async (dispatch) => {
   try {
-    const response = await axios.post(
-      API.AUTH.SIGNIN,
-      formData
+    const response = await axiosWithRetry(
+      () => axios.post(API.AUTH.SIGNIN, formData)
     );
 
     if (response.data && response.data.token) {
@@ -21,28 +21,17 @@ export const loginUser = (formData) => async (dispatch) => {
       throw new Error('Помилка авторизації.');
     }
   } catch (error) {
+    const errorMessage = getErrorMessage(error);
+
     dispatch({
       type: 'LOGIN_FAIL',
-      payload: error.message || 'Помилка авторизації.',
+      payload: errorMessage,
     });
-    throw error;
+    throw new Error(errorMessage);
   }
 };
 
 
-
-const fetchWithRetry = async (url, options, retries = 3, delay = 1000) => {
-  try {
-    return await axios.get(url, options);
-  } catch (error) {
-    if (error.response?.status === 429 && retries > 0) {
-      console.warn(`Rate limited! Retrying in ${delay}ms...`);
-      await new Promise((resolve) => setTimeout(resolve, delay));
-      return fetchWithRetry(url, options, retries - 1, delay * 2);
-    }
-    throw error;
-  }
-};
 
 export const fetchUserNotifications = async () => {
   const token = localStorage.getItem("authToken");
@@ -52,26 +41,32 @@ export const fetchUserNotifications = async () => {
   }
 
   try {
-    const response = await fetchWithRetry(
-      API.NOTIFICATIONS.USER_NOTIFICATIONS,
-      { headers: { Authorization: `Bearer ${token}` } }
+    const response = await axiosWithRetry(
+      () => axios.get(API.NOTIFICATIONS.USER_NOTIFICATIONS, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
     );
     return response.data;
   } catch (error) {
     console.error("Failed to fetch notifications:", error);
-    throw new Error("Failed to fetch notifications");
+    const errorMessage = getErrorMessage(error);
+    throw new Error(errorMessage);
   }
 };
 
 export const registerUser = (formData) => async (dispatch) => {
   try {
-
-    const response = await axios.post(API.AUTH.SIGNUP, formData);
+    const response = await axiosWithRetry(
+      () => axios.post(API.AUTH.SIGNUP, formData)
+    );
+    
     dispatch({ type: 'REGISTER_SUCCESS', payload: response.data });
     return response.data;
   } catch (error) {
-    dispatch({ type: 'REGISTER_FAIL', payload: error.message || error.response.data.message });
-    throw error;
+    const errorMessage = getErrorMessage(error);
+    
+    dispatch({ type: 'REGISTER_FAIL', payload: errorMessage });
+    throw new Error(errorMessage);
   }
 };
 
@@ -90,14 +85,20 @@ export const getUserInfo = () => async (dispatch) => {
       dispatch({ type: 'FETCH_USER_SUCCESS', payload: JSON.parse(cachedUserInfo) });
     }
 
-    const response = await axios.get(API.USERS.BY_ID(userId), {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    const cacheKey = `getUserInfo:${userId}`;
+    
+    const response = await axiosWithRetry(
+      () => axios.get(API.USERS.BY_ID(userId), {
+        headers: { Authorization: `Bearer ${token}` },
+      }),
+      cacheKey 
+    );
 
     localStorage.setItem('cachedUserInfo', JSON.stringify(response.data));
     dispatch({ type: 'FETCH_USER_SUCCESS', payload: response.data });
   } catch (error) {
-    dispatch({ type: 'FETCH_USER_FAIL', payload: error.message });
+    const errorMessage = getErrorMessage(error);
+    dispatch({ type: 'FETCH_USER_FAIL', payload: errorMessage });
     console.error("Error fetching user info:", error);
   }
 };
