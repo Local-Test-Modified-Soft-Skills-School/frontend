@@ -1,88 +1,193 @@
-import React, { memo, useEffect } from 'react';
+import React, { memo, useEffect, useState, useCallback } from 'react';
 import './Notifications.css';
 import { useNotifications } from './NotificationsContext';
+import { debounce } from "lodash";
+import axios from 'axios';
+import { API } from '../../config/api';
+
+const ClockIcon = () => (
+  <svg className="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12,6 12,12 16,14" />
+  </svg>
+);
+
+const UserIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '4px' }}>
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+    <circle cx="12" cy="7" r="4"></circle>
+  </svg>
+);
 
 const NotificationSidebar = ({ isVisible, onClose }) => {
-  const { notifications, error, loading, markNotificationAsRead, setUnreadCount } = useNotifications();
+  const { notifications, error, loading, markNotificationAsRead } = useNotifications();
+  const [users, setUsers] = useState({});
+  const [viewMode, setViewMode] = useState('new'); 
+
+  const fetchUserWithRetry = async (userId, retries = 5, delayTime = 1000) => {
+    const cachedUser = localStorage.getItem(`user_${userId}`);
+    if (cachedUser) {
+      return JSON.parse(cachedUser);
+    }
+    try {
+      const token = localStorage.getItem('authToken');
+      if (!token) return;
+      const response = await axios.get(
+        API.USERS.BY_ID(userId),
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      localStorage.setItem(`user_${userId}`, JSON.stringify(response.data));
+      return response.data;
+    } catch (error) {
+      if (retries > 0 && error.response?.status === 429) {
+        await new Promise((resolve) => setTimeout(resolve, delayTime));
+        return fetchUserWithRetry(userId, retries - 1, delayTime * 2);
+      }
+      return null;
+    }
+  };
+
+  const fetchUsers = useCallback(
+    debounce(async () => {
+      const uniqueUserIds = [...new Set(notifications.map((n) => n.ownerId))];
+      const usersData = await Promise.all(
+        uniqueUserIds.map((id) =>
+          users[id] ? Promise.resolve(users[id]) : fetchUserWithRetry(id)
+        )
+      );
+      const usersMap = usersData.reduce((acc, user) => {
+        if (user) {
+          acc[user._id] = user;
+        }
+        return acc;
+      }, {});
+      setUsers((prevUsers) => ({ ...prevUsers, ...usersMap }));
+    }, 1000),
+    [notifications]
+  );
+
+  useEffect(() => {
+    if (notifications.length > 0) {
+      fetchUsers();
+    }
+  }, [notifications, fetchUsers]);
 
   const handleViewAllClick = () => {
     window.location.href = '/notifications';
   };
 
-  useEffect(() => {
-    if (isVisible) {
-      const unreadNotifications = notifications.filter(n => n.status !== 'read');
+  const formatDateTime = (dateString) => {
+    const date = new Date(dateString);
+    const time = date.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+    const dateFormatted = date.toLocaleDateString('uk-UA', { 
+      day: '2-digit', 
+      month: '2-digit', 
+      year: '2-digit' 
+    });
+    return { time, date: dateFormatted };
+  };
 
-      if (unreadNotifications.length > 0) {
-        const batchSize = 5;
+  const handleClose = async () => {
+    const unreadIds = notifications
+      .filter(n => n.status !== 'read')
+      .map(n => n._id);
 
-        const markBatch = async (batch) => {
-          try {
-            const unreadIds = batch.map(n => n._id);
-            await markNotificationAsRead(unreadIds); 
-          } catch (error) {
-            console.error('Failed to mark notifications as read:', error);
-          }
-        };
-
-        const batches = [];
-        for (let i = 0; i < unreadNotifications.length; i += batchSize) {
-          batches.push(unreadNotifications.slice(i, i + batchSize));
+    if (unreadIds.length > 0) {
+        try {
+            await markNotificationAsRead(unreadIds);
+        } catch (err) {
+            console.error("Failed to mark read on close", err);
         }
-
-        (async () => {
-          for (const batch of batches) {
-            await markBatch(batch);
-          }
-        })();
-      }
     }
-  }, [isVisible, notifications, markNotificationAsRead]);
+    setViewMode('new'); 
+    onClose();
+  };
+
+  const getTestLink = (message) => {
+    if (!message?.includes('Test Link:')) return null;
+    return message.split('Test Link:')[1]?.trim();
+  };
+
+  const getMessageText = (message) => {
+    if (!message?.includes('Test Link:')) return null;
+    const text = message.split('Test Link:')[0].trim();
+    if (text === 'No additional message provided.' || !text) return null;
+    return text;
+  };
+
+  const displayedNotifications = notifications.filter(n => {
+      if (viewMode === 'new') return n.status !== 'read';
+      return n.status === 'read';
+  });
 
   return (
     <div className={`notification-sidebar ${isVisible ? 'visible' : ''}`}>
-      <div className="close-btn_notification" onClick={onClose}>×</div>
-      <h3>Сповіщення</h3> 
+      <div className="notification-sidebar-header">
+        <div 
+          className={`clock-icon-wrapper ${viewMode === 'history' ? 'active' : ''}`}
+          onClick={() => setViewMode(viewMode === 'new' ? 'history' : 'new')}
+          title={viewMode === 'new' ? "Показати історію" : "Показати нові"}
+          style={{ cursor: 'pointer' }}
+        >
+           <ClockIcon />
+        </div>
+        <div className="close-btn_notification" onClick={handleClose}>×</div>
+      </div>
+      <h3>{viewMode === 'new' ? 'Нові сповіщення' : 'Історія сповіщень'}</h3> 
       <div className="viewAll" onClick={handleViewAllClick}>
         Переглянути всі
       </div>
       {error && <div className="error">{error}</div>}
       {loading ? (
         <p className='loading'>Завантаження сповіщень...</p>
-      ) : notifications.length === 0 ? (
-        <p className="noNotifications">Немає сповіщень</p>
+      ) : displayedNotifications.length === 0 ? (
+        <p className="noNotifications">
+            {viewMode === 'new' ? 'Немає нових сповіщень' : 'Історія порожня'}
+        </p>
       ) : (
         <ul id="notification-list" className="list">
-          {notifications.map((notification) => (
-            <li key={notification._id} className="item-notification">
-              <div className="notification-header">
-                <div className="profile-placeholder"></div>
-                <div className="notification-info">
-                  <strong className="name">{notification.ownerName || notification.title}</strong>
-                  <span className="theme">
-  {notification.meta.message?.includes('Test Link:') ? (
-    <>
-      <p>{notification.meta.message.split('Test Link:')[0].trim()}</p>
-      <a
-        href={notification.meta.message.split('Test Link:')[1]?.trim()} 
-        className="go-to-test-button"
-      >
-        Перейти до тесту
-      </a>
-    </>
-  ) : (
-    notification.meta.message || notification.meta.shortDescription
-  )}
-</span>
+          {displayedNotifications.map((notification) => {
+            const { time, date } = formatDateTime(notification.created_at);
+            const testLink = getTestLink(notification.meta?.message);
+            const messageText = getMessageText(notification.meta?.message);
+            
+            const owner = users[notification.ownerId] || {};
+            const ownerName = owner.firstName 
+              ? `${owner.firstName} ${owner.lastName || ''}` 
+              : 'Завантаження...';
 
+            return (
+              <li key={notification._id} className="item-notification">
+                <div className="notification-header">
+                   <div className="notification-title-row">
+                      <span className="theme">{notification.title}</span>
+                   </div>
+                   <div className="notification-meta-row">
+                      <span className="name-with-icon">
+                        <UserIcon />
+                        {ownerName}
+                      </span>
+                      <span className="separator">•</span>
+                      <span className="date-time">
+                        {time} {date}
+                      </span>
+                   </div>
                 </div>
-                <div className="date-time">
-                  {new Date(notification.created_at).toLocaleString()}
+                <div className="content">
+                  {testLink ? (
+                    <>
+                      {messageText && <p>{messageText}</p>}
+                      <a href={testLink} className="go-to-test-button">
+                        Перейти до тесту
+                      </a>
+                    </>
+                  ) : (
+                    notification.meta?.fullDescription || notification.meta?.description || notification.content
+                  )}
                 </div>
-              </div>
-              <div className="content">{notification.meta.fullDescription || notification.content}</div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

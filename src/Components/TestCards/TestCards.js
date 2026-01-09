@@ -4,9 +4,6 @@ import { API } from "../../config/api";
 import { Card, Button } from "react-bootstrap";
 import { useSelector, useDispatch } from "react-redux";
 import { getUserInfo } from "../../Redux/Actions/userActions.js";
-import FirstTestImage from "../../Assets/Images/FirstTestImage.svg";
-import SecondTestImage from "../../Assets/Images/SecondTestImage.svg";
-import ThirdTestImage from "../../Assets/Images/ThirdTestImage.svg";
 import DescriptionComponent from "../Description/DescriptionComponent";
 import "./TestCards.css";
 
@@ -100,7 +97,11 @@ export default function TestCards() {
     test.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const images = [FirstTestImage, SecondTestImage, ThirdTestImage];
+  const images = [
+    "/assets/images/FirstTestImage.svg",
+    "/assets/images/SecondTestImage.svg",
+    "/assets/images/ThirdTestImage.svg"
+  ];
 
   return (
     <>
