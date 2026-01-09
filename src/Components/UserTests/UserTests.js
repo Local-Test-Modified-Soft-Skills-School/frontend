@@ -4,6 +4,7 @@ import { API } from "../../config/api";
 import { Carousel } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import "./UserTests.css";
+import { axiosWithRetry } from "../../utils/apiRetry";
 
 export default function UserTests() {
   const [matchedData, setMatchedData] = useState({});
@@ -11,42 +12,33 @@ export default function UserTests() {
   const token = localStorage.getItem("authToken");
   const navigate = useNavigate();
 
-  const fetchWithRetry = async (url, options, retries = 3, delay = 1000) => {
-    for (let i = 0; i < retries; i++) {
-      try {
-        return await axios.get(url, options);
-      } catch (error) {
-        if (error.response?.status === 429 && i < retries - 1) {
-          await new Promise(res => setTimeout(res, delay));
-        } else {
-          throw error;
-        }
-      }
-    }
-  };
+
 
   const fetchUserResults = useCallback(async () => {
     try {
-      const userResultsResponse = await axios.get(
-        API.USERS.BY_ID(userId),
-        {
+      const cacheKey = `userTests:${userId}`;
+
+      const userResultsResponse = await axiosWithRetry(
+        () => axios.get(API.USERS.BY_ID(userId), {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        }),
+        cacheKey
       );
       const userResults = userResultsResponse.data;
       console.log('User Results:', userResults);
 
       const characteristicsPromises = userResults.characteristics.map(async (char) => {
         try {
-          const charResponse = await fetchWithRetry(
-            API.CHARACTERISTICS.BY_ID(char.characteristicId),
-            {
+          const charCacheKey = `characteristic:${char.characteristicId}`;
+          const charResponse = await axiosWithRetry(
+            () => axios.get(API.CHARACTERISTICS.BY_ID(char.characteristicId), {
               headers: {
                 Authorization: `Bearer ${token}`,
               },
-            }
+            }),
+            charCacheKey
           );
           return { ...char, details: charResponse.data };
         } catch (error) {

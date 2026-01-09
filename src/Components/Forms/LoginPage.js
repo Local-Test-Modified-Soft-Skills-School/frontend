@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Form, Button, Toast } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
-import { loginUser } from '../../Redux/Actions/userActions'; 
+import { loginUser } from '../../Redux/Actions/userActions';
 import { useNavigate } from 'react-router-dom';
 import './LoginPage.css';
 
@@ -17,7 +17,8 @@ function LoginForm() {
   const [showSuccessToast, setShowSuccessToast] = useState(false);
   const [showErrorToast, setShowErrorToast] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  
+  const [isLoading, setIsLoading] = useState(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -29,6 +30,9 @@ function LoginForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (isLoading) return;
+
+    setIsLoading(true);
     try {
       await dispatch(loginUser(formData));
       setShowSuccessToast(true);
@@ -38,6 +42,8 @@ function LoginForm() {
     } catch (error) {
       setErrorMessage(error.message || 'Помилка авторизації. Перевірте свої дані.');
       setShowErrorToast(true);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -69,12 +75,12 @@ function LoginForm() {
             />
           </Form.Group>
 
-          <Button variant="primary" type="submit" className="register_button">
-            Увійти
+          <Button variant="primary" type="submit" className="register_button" disabled={isLoading}>
+            {isLoading ? 'Завантаження...' : 'Увійти'}
           </Button>
-          <Button  variant="" href='/registration' type="submit" className='register_button2'>
-          Зареєструватись
-        </Button>
+          <Button variant="" href='/registration' type="submit" className='register_button2'>
+            Зареєструватись
+          </Button>
         </Form>
       </div>
 

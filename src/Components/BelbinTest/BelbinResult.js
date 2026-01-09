@@ -15,6 +15,7 @@ import "./BelbinGraphicResult.css";
 import "./BelbinResult.css";
 import roleInfo from "./roles_info.json";
 import Feedback from "../Feedbacks/FeedbackComponent";
+import { fetchWithRetry, getErrorMessage } from "../../utils/apiRetry";
 
 const roleTranslation = {
   implementer: "Реалізатор",
@@ -74,7 +75,7 @@ const BelbinResultPage = () => {
 
   const fetchResults = async (userId, token) => {
     try {
-      const response = await fetch(
+      const response = await fetchWithRetry(
         API.USERS.BY_ID(userId),
         {
           method: "GET",
@@ -129,6 +130,8 @@ const BelbinResultPage = () => {
       }
     } catch (error) {
       console.error("Error fetching results:", error);
+      const userMessage = getErrorMessage(error);
+      console.warn("User message:", userMessage);
     }
   };
 

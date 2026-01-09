@@ -7,6 +7,7 @@ import {
 } from 'recharts';
 import './EmotionalIntelligence.css';
 import pLimit from 'p-limit';
+import { fetchWithRetry, getErrorMessage } from '../../utils/apiRetry';
 
 const EmotionalIntelligenceResults = () => {
   const [data, setData] = useState({});
@@ -66,7 +67,7 @@ const EmotionalIntelligenceResults = () => {
 
   const fetchResults = async (userId, token) => {
     try {
-      const response = await fetch(
+      const response = await fetchWithRetry(
         API.USERS.BY_ID(userId),
         {
           method: "GET",
@@ -137,7 +138,7 @@ const EmotionalIntelligenceResults = () => {
     const promises = toFetchIds.map(id =>
       limit(async () => {
         try {
-          const res = await fetch(
+          const res = await fetchWithRetry(
             API.CHARACTERISTICS.BY_ID(id),
             {
               headers: {

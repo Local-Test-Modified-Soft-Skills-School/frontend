@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API } from "../../config/api";
 import "./BelbinTest.css";
+import { fetchWithRetry, getErrorMessage } from "../../utils/apiRetry";
 
 const BelbinTest = () => {
   const [test, setTest] = useState(null);
@@ -25,7 +26,7 @@ const BelbinTest = () => {
 
     const fetchTest = async () => {
       try {
-        const response = await fetch(API.TESTS.BY_ID('677ffc10bc648d0df2743ff7'), {
+        const response = await fetchWithRetry(API.TESTS.BY_ID('677ffc10bc648d0df2743ff7'), {
           method: "GET",
           headers: {
             Accept: "application/json",
@@ -106,7 +107,7 @@ const BelbinTest = () => {
     console.log("Submitting test results:", JSON.stringify(requestBody, null, 2));
 
     try {
-      const response = await fetch(
+      const response = await fetchWithRetry(
         API.USERS.BELBIN_RESULTS(userId),
         {
           method: "POST",
