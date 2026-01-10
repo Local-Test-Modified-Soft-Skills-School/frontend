@@ -19,6 +19,12 @@ const UserIcon = () => (
   </svg>
 );
 
+const CheckIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+);
+
 const NotificationSidebar = ({ isVisible, onClose }) => {
   const { notifications, error, loading, markNotificationAsRead } = useNotifications();
   const [users, setUsers] = useState({});
@@ -87,20 +93,18 @@ const NotificationSidebar = ({ isVisible, onClose }) => {
     return { time, date: dateFormatted };
   };
 
-  const handleClose = async () => {
-    const unreadIds = notifications
-      .filter(n => n.status !== 'read')
-      .map(n => n._id);
-
-    if (unreadIds.length > 0) {
-        try {
-            await markNotificationAsRead(unreadIds);
-        } catch (err) {
-            console.error("Failed to mark read on close", err);
-        }
-    }
+  const handleClose = () => {
     setViewMode('new'); 
     onClose();
+  };
+
+  const handleMarkRead = async (e, id) => {
+      e.stopPropagation(); 
+      try {
+          await markNotificationAsRead([id]);
+      } catch (err) {
+          console.error("Failed to mark as read", err);
+      }
   };
 
   const getTestLink = (message) => {
@@ -172,6 +176,15 @@ const NotificationSidebar = ({ isVisible, onClose }) => {
                         {time} {date}
                       </span>
                    </div>
+                   {viewMode === 'new' && (
+                        <button 
+                            className="mark-read-btn" 
+                            onClick={(e) => handleMarkRead(e, notification._id)}
+                            title="Позначити як прочитане"
+                        >
+                            <CheckIcon />
+                        </button>
+                   )}
                 </div>
                 <div className="content">
                   {testLink ? (

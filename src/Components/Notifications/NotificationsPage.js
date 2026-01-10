@@ -12,6 +12,12 @@ const ClockIcon = () => (
   </svg>
 );
 
+const CheckIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+);
+
 const UserIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px', verticalAlign: 'middle' }}>
     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -87,15 +93,16 @@ const NotificationsPage = () => {
     }
   }, [notifications, fetchUsers]);
 
-  useEffect(() => {
-    const unreadIds = paginatedNotifications
-      .filter(n => n.status !== 'read')
-      .map(n => n._id);
-
-    if (unreadIds.length > 0) {
-      markNotificationAsRead(unreadIds).catch(err => console.error(err));
+  const handleMarkRead = async (id) => {
+    try {
+      await markNotificationAsRead([id]);
+      setPaginatedNotifications(prev =>
+        prev.map(n => n._id === id ? { ...n, status: 'read' } : n)
+      );
+    } catch (err) {
+      console.error("Failed to mark read manually", err);
     }
-  }, [paginatedNotifications, markNotificationAsRead]);
+  };
 
   const loadMoreNotifications = useCallback(async () => {
     if (isFetching || !hasMore) return;
@@ -198,6 +205,15 @@ const NotificationsPage = () => {
                       {formatDateTime(notification.created_at)}
                     </span>
                   </div>
+                  {viewMode === 'new' && (
+                    <button
+                      className="mark-read-btn"
+                      onClick={() => handleMarkRead(notification._id)}
+                      title="Позначити як прочитане"
+                    >
+                      <CheckIcon />
+                    </button>
+                  )}
                 </div>
                 <div className="notification-body">
                   {notification.meta?.message?.includes('Test Link:') ? (

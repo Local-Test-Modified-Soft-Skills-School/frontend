@@ -94,12 +94,33 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-
 .notification-header {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  align-items: center; 
+  position: relative; 
+}
+
+.mark-read-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2f49d1;
+  padding: 6px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: flex;
   align-items: center;
+  justify-content: center;
+}
+
+.mark-read-btn:hover {
+  background-color: #e6e9fa;
+  transform: scale(1.1);
 }
 
 .notification-title-row {
