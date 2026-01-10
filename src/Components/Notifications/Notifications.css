@@ -1,222 +1,301 @@
 .notification-sidebar {
-    width: 27%;
-    max-height: 50vh;
+    width: 420px;
+    max-height: 70vh;
     position: absolute;
     top: 60px;
     right: 10%;
     background-color: #ffffff;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    border-radius: 12px;
+    border-radius: 16px;
     overflow: hidden;
     transform: translateY(-120%);
     opacity: 0;
-    pointer-events: none; 
+    pointer-events: none;
     transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease-in-out;
+    border: 1px solid #e8e8e8;
 }
 
 .notification-sidebar.visible {
     transform: translateY(0);
     opacity: 1;
-    pointer-events: auto; 
+    pointer-events: auto;
 }
 
+.notification-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px 0;
+}
+
+.clock-icon-wrapper {
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clock-icon-wrapper:hover {
+    background-color: #f0f2f5;
+}
+
+.clock-icon-wrapper.active .clock-icon {
+    color: #2f49d1;
+    fill: #e6e9fa;
+}
+
+.clock-icon {
+    width: 28px;
+    height: 28px;
+    color: #888;
+    transition: all 0.3s ease;
+}
 
 .close-btn_notification {
-    margin-top: 5%;
-    margin-left: 85%;
-    background-color: #6c757d;
+    background: none;
     border: none;
-    border-radius: 8px;
-    color: #fff;
-    font-size: 20px;
-    font-weight: 700;
-    padding-left: 10px;
-    transition: all .3s ease;
-    width: 30px;
+    color: #333;
+    font-size: 28px;
+    font-weight: 300;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+    padding: 0;
 }
 
-h3 {
+.close-btn_notification:hover {
+    color: #666;
+}
+
+.notification-sidebar h3 {
     text-align: center;
     margin: 20px 0;
-    color: #333;
-    font-size: 18px;
-    font-weight: bold;
+    color: #1a1a1a;
+    font-size: 22px;
+    font-weight: 600;
 }
 
 .viewAll {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #e0e0e0;
-    color: #636363;
+    background-color: #2f49d1;
+    color: #ffffff;
     border: none;
-    border-radius: 4px;
-    font-size: 14px;
-    font-weight: bold;
-    width: 120px;
-    height: 30px;
-    margin: 0 auto 15px auto;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    width: 180px;
+    height: 42px;
+    margin: 0 auto 20px auto;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(47, 73, 209, 0.3);
 }
 
 .viewAll:hover {
-    background-color: #d1d1d1;
+    background-color: #2439a8;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(47, 73, 209, 0.4);
 }
 
 .list {
     margin: 0;
-    padding: 10px;
+    padding: 0 15px 15px;
     list-style: none;
     overflow-y: auto;
     flex-grow: 1;
-    max-height: 40vh;
+    max-height: 50vh;
 }
 
 .item-notification {
     display: flex;
     flex-direction: column;
-    background-color: #f5f5f5;
+    background-color: #f8f9fb;
     border-radius: 12px;
-    margin-bottom: 10px;
-    padding: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #eef0f3;
+    transition: box-shadow 0.3s ease;
+}
+
+.item-notification:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .notification-header {
     display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.profile-placeholder {
-    width: 40px;
-    height: 40px;
-    background-color: #ddd;
-    border-radius: 50%;
-    box-sizing: border-box;
-}
-
-.notification-info {
-    display: flex;
-    flex-grow: 1;
     flex-direction: column;
-    width: 10%;
+    gap: 6px;
+    position: relative; 
+    padding-right: 24px; 
 }
 
-.name {
-    font-size: 14px;
-    font-weight: bold;
-    color: #333;
+.mark-read-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #2f49d1;
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mark-read-btn:hover {
+    background-color: #e6e9fa;
+    transform: scale(1.1);
+}
+
+.notification-title-row {
+    width: 100%;
 }
 
 .theme {
-    font-size: 13px;
-    color: #888;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.3;
+    display: block;
+}
+
+.notification-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #666;
+}
+
+.name-with-icon {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #444;
+}
+
+.separator {
+    margin: 0 6px;
+    color: #ccc;
 }
 
 .date-time {
-    font-size: 12px;
-    color: #aaa;
+    color: #888;
+    white-space: nowrap;
 }
 
 .content {
-    font-size: 13px;
-    color: #666;
-    margin-top: 5px;
-}
-
-
-.notification-badge {
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    background: red;
-    color: white;
-    font-size: 12px;
-    padding: 2px 6px;
-    border-radius: 50%;
-    font-weight: bold;
-  }
-  
-  .noNotifications{
-    text-align: center;
-    margin: 20px 0;
-    color: grey;
-    font-size: 18px;
-    font-weight: bold;
-  }
-
-  .loading{
-    text-align: center;
-    margin: 20px 0;
-    color: rgb(71, 70, 70);
-    font-size: 16px;
-    font-weight: bold;
-  }
-
-  .go-to-test-button {
-    display: inline-block;
-    background-color: blue; 
-    color: white;            
-    padding: 10px 20px;      
-    border-radius: 5px;       
-    text-decoration: none;   
-    font-weight: bold;      
-    transition: background-color 0.3s ease; 
-  }
-  
-  .go-to-test-button:hover {
-    background-color: blue;
-  }
-  
-  .go-to-test-button:focus {
-    outline: none;  
-  }
-  
-  .go-to-test-button:active {
-    background-color: blue;
-  }
-  
-  @media screen and (max-width: 768px) {
-  .notification-sidebar {
-    width: 50%;
-    right: 5%;
-    top: 60px;
-    max-height: 50vh;
-    border-radius: 10px;
-  }
-
-  .notification-info {
-    width: 100%;
-  }
-
-  .list {
-    max-height: 60vh;
-  }
-
-  .name, .theme, .date-time, .content {
     font-size: 14px;
-  }
-
-  .go-to-test-button {
-    width: 100%;
-    text-align: center;
-    padding: 10px 0;
-    margin-top: 10px;
-  }
-
-  .close-btn {
-    font-size: 5px;
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    width: 10px;
-  }
-  .profile-placeholder {
-  display: none;
+    color: #555;
+    margin-top: 12px;
+    line-height: 1.5;
 }
+
+.content p {
+    margin: 0 0 10px 0;
+}
+
+.go-to-test-button {
+    display: block;
+    width: 100%;
+    background-color: #2f49d1;
+    color: white;
+    padding: 12px 0;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    text-align: center;
+    box-sizing: border-box;
+    margin-top: 8px;
+}
+
+.noNotifications {
+    text-align: center;
+    margin: 40px 0;
+    color: #888;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.loading {
+    text-align: center;
+    margin: 40px 0;
+    color: #666;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.go-to-test-button {
+    display: inline-block;
+    background-color: #2f49d1;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.go-to-test-button:hover {
+    background-color: #2439a8;
+    transform: translateY(-1px);
+}
+
+.go-to-test-button:focus {
+    outline: none;
+}
+
+.go-to-test-button:active {
+    background-color: #1e2f8c;
+}
+
+@media screen and (max-width: 768px) {
+    .notification-sidebar {
+        width: 90%;
+        right: 5%;
+        left: 5%;
+        top: 60px;
+        max-height: 70vh;
+        border-radius: 12px;
+    }
+
+    .notification-info {
+        width: 100%;
+    }
+
+    .date-time {
+        margin-top: 4px;
+    }
+
+    .list {
+        max-height: 55vh;
+    }
+
+    .name,
+    .theme,
+    .content {
+        font-size: 14px;
+    }
+
+    .go-to-test-button {
+        width: 100%;
+        text-align: center;
+        padding: 12px 0;
+        margin-top: 10px;
+    }
 }

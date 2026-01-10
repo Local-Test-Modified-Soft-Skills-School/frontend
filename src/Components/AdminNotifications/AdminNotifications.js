@@ -140,7 +140,9 @@ const NotificationForm = () => {
         meta: {
           dueDate: formData.dateOfEvent,
           testId: formData.selectedTest,
-          message: `${formData.additionalDescription || "No additional message provided."}\n\nTest Link: ${testLink}`,
+          message: formData.additionalDescription 
+            ? `${formData.additionalDescription}\n\nTest Link: ${testLink}`
+            : `Test Link: ${testLink}`,
         },
       };
     } else {
