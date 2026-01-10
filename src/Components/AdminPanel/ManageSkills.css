@@ -1,185 +1,266 @@
 .manageTable {
-    padding: 12px 15px 110px;
-    border-radius: 20px;
-    background: black !important;
+    padding: 30px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    min-height: 400px;
 }
 
 .manageTable__title {
-    color: rgba(248, 251, 255, 1) !important;
-    font-weight: 400;
-    font-size: 36px;
-    line-height: 56px;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.4;
     text-align: center;
-    margin-bottom: 44px;
+    margin-bottom: 30px;
+}
+
+.manageTable__add {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: transparent;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    font-weight: 500;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9) !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.manageTable__add:hover {
+    border-color: #2f49d1;
+    background-color: rgba(47, 73, 209, 0.1);
+    color: #2f49d1 !important;
+}
+
+.manageTable__ico {
+    height: 36px;
+    width: 36px;
+    background-color: #2f49d1;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+.manageTable__ico path {
+    stroke: white;
 }
 
 .manageTable__table {
     width: 100%;
 }
 
-.charactList {
-    height: 300px !important;
-    font-size: 18px !important;
-}
-
-.modalHeader, .modalBody, .modalFooter {
-    background-color: black !important;
-    color: white;
-}
-
-.titleModal {
-    color: rgba(248, 251, 255, 1) !important;
-    text-align: center;
+.manageTable__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .manageTable__tr {
     display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.manageTable__tr + .manageTable__tr {
-    margin-top: 3px;
+.manageTable__td-wrap {
+    flex: 1;
+    border-radius: 12px;
+    display: flex;
+    overflow: hidden;
+    background-color: #232934;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .manageTable__td {
     font-weight: 400;
-    font-size: 26px;
-    line-height: 40px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    padding: 2px 24px;
-    width: 30%;
-    max-width: 30%;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 16px 20px;
+    color: #ffffff;
 }
 
-.skill_admin {
-    overflow: hidden;
-}
-
-.manageTable__td.skill_admin{
-    background-color: #232934;
+.manageTable__td.skill_admin {
+    background-color: #2d3748;
     color: white;
+    font-weight: 600;
+    min-width: 200px;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-
-.manageTable__td:nth-child(2) {
-    position: relative;
-    width: 70%;
-    max-width: 70%;
-}
-
-.manageTable__td:nth-child(2):before {
-    pointer-events: none;
-    position: absolute;
-    content: '';
-    left: 0;
-    height: calc(100% + 4px);
-    top: -2px;
-    width: 100%;
-    border-right: none;
-    border-radius: 5px;
-}
-
-.char_skill{
-    background-color: rgb(255, 255, 255)!important;
-    width: 100%;
-    border-radius: 2px;
-    pointer-events: none;
-    overflow:scroll !important;
-    display: flex !important;
-    color: rgb(0, 0, 0) !important;
-    z-index: 1;
-}
-.char_skill .manageTable__td{
-  
-    overflow: wrap !important;
-     width: 500px !important;
- }
-
-.manageTable__td-wrap {
-    border-radius: 5px;
+.char_skill {
+    flex: 1;
+    background-color: #f8f9fb !important;
+    color: #1a1a1a !important;
     display: flex;
-    width: 100%;
-    background-color: white !important;
-    color: var(--primary-color) !important;
-    margin-bottom: 10px;
+    align-items: center;
 }
 
+.char_skill .manageTable__td {
+    color: #1a1a1a;
+    width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+}
 
 .manageTable__btn {
     flex-shrink: 0;
-    padding: 0;
-    background-color: transparent;
-    border: hidden;
-    margin-left: 20px;
-}
-
-.manageTable__add {
-    background-color: transparent;
-    border: honeydew;
-    margin-bottom: 20px;
-    font-weight: 400;
-    font-size: 26px;
-    line-height: 40px;
-    color: rgba(248, 251, 255, 1) !important;
-}
-
-.manageTable__ico {
-    margin-right: 13px;
-    height: 44px;
-    width: 44px;
-    background-color: white!important;
-    padding: 9px;
+    padding: 10px;
+    background-color: #2d3748;
+    border: none;
     border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.saveButton {
-    background-color: var(--secondary-color) !important;
-    border: none !important;
+.manageTable__btn:hover {
+    background-color: #4a5568;
+    transform: translateY(-2px);
+}
+
+.manageTable__btn img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+}
+
+.modalHeader,
+.modalBody,
+.modalFooter {
+    background-color: #1a1a1a !important;
+    color: white !important;
+}
+
+.modalHeader {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modalFooter {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.titleModal {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.modalBody .form-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    margin-bottom: 8px;
 }
 
 .titleInput {
-    background-color:var(--text-color) !important;
+    background-color: #2d3748 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
 }
 
-.characteristicsList {
-    height: 300px !important;
-    font-size: 18px !important;
-}
-.modalEditSoft{
-    width: 50%;
-}
-
-.modalContent {
-    max-width: 620px;
+.titleInput:focus {
+    border-color: #2f49d1 !important;
+    box-shadow: 0 0 0 3px rgba(47, 73, 209, 0.2) !important;
 }
 
 .charactList {
-    background-color: white !important;
-    color: black!important;
+    height: 250px !important;
+    font-size: 15px !important;
+    background-color: #2d3748 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-radius: 8px !important;
 }
 
-.saveButton {
-    background-color: var(--secondary-color) !important;
-    border: none;
+.charactList option {
+    padding: 10px;
+    background-color: #2d3748;
+    color: white;
 }
 
-.titleInput{
-    color : var(--text-color);
+.charactList option:hover,
+.charactList option:checked {
+    background-color: #2f49d1;
 }
 
-.manageTable__add{
-    color:black
-}
-.selectedCharacteristicsList {
-    max-height: 200px;
+.addedCharactList {
+    padding: 12px;
     overflow-y: auto;
-  }
-  
-  .selectedCharacteristicItem {
+}
+
+.selectedCharacteristicItem {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 5px;
-  }
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background-color: #3d4a5c;
+    border-radius: 8px;
+    color: white;
+}
 
-  
+.selectedCharacteristicItem span {
+    font-size: 14px;
+}
+
+.selectedCharacteristicItem button {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.selectedCharacteristicItem button:hover {
+    background-color: rgba(255, 107, 107, 0.2);
+}
+
+.saveButton {
+    background: linear-gradient(135deg, #2f49d1 0%, #4158d0 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 24px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 4px 12px rgba(47, 73, 209, 0.3);
+    transition: all 0.3s ease !important;
+}
+
+.saveButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(47, 73, 209, 0.4);
+}
+
+@media (max-width: 768px) {
+    .manageTable {
+        padding: 20px;
+    }
+
+    .manageTable__title {
+        font-size: 24px;
+    }
+
+    .manageTable__td-wrap {
+        flex-direction: column;
+    }
+
+    .manageTable__td.skill_admin {
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    .manageTable__tr {
+        flex-wrap: wrap;
+    }
+
+    .manageTable__btn {
+        flex: 1;
+    }
+}

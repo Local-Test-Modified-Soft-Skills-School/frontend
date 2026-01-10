@@ -1,10 +1,10 @@
-import { useDrag } from 'react-dnd';  
-import { ItemTypes } from './ItemTypes'; 
+import { useDrag } from 'react-dnd';
+import { ItemTypes } from './ItemTypes';
 import React from 'react';
-import { Radio, RadioGroup, FormControlLabel} from "@mui/material";
+import { Radio, RadioGroup, FormControlLabel } from "@mui/material";
 
 
-const DraggableRadioButton = ({ content }) => {
+const DraggableRadioButton = ({ content, onAdd }) => {
   const [{ isDragging }, drag] = useDrag(
     () => ({
       type: ItemTypes.RADIO,
@@ -20,6 +20,7 @@ const DraggableRadioButton = ({ content }) => {
     <div
       ref={drag}
       className="draggable-question"
+      onClick={onAdd}
       style={{ opacity: isDragging ? 0.5 : 1 }}
     >
       {content}

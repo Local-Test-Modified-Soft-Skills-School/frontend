@@ -1,8 +1,6 @@
-import { Select, MenuItem, FormControl, IconButton, TextField } from "@mui/material";
-import { FormControlLabel} from "@mui/material";
-import Form from "react-bootstrap/Form";
-import { Checkbox } from "@mui/material";
-import {MenuProps} from "./MenuProps"
+import { Select, MenuItem, FormControl, IconButton, TextField, Checkbox, FormControlLabel, Box, Typography } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import { MenuProps } from "./MenuProps"
 
 const CheckboxWithFormControl = ({
   option,
@@ -12,76 +10,78 @@ const CheckboxWithFormControl = ({
 }) => {
   const handleCharacteristicChange = (event) => {
     const selectedId = event.target.value;
-    const selectedCharacteristic = characteristicList.find(
-      (char) => char._id === selectedId
-    );
     handleOptionChange(option.id, "characteristicId", selectedId);
-    console.log("SELECTED", selectedCharacteristic);
   };
+
   return (
-    <div className="checkbox-with-form-control option-container">
+    <Box
+      className="option-row"
+      display="flex"
+      alignItems="center"
+      width="100%"
+      gap={2}
+      sx={{
+        backgroundColor: '#fff',
+        p: 1.5,
+        borderRadius: '12px',
+        border: '1px solid #e0e0e0',
+        mb: 1,
+        transition: 'all 0.2s',
+        '&:hover': { borderColor: '#b0b0b0' }
+      }}
+    >
       <FormControlLabel
         control={
           <Checkbox
-            className="checkbox_mult"
+            color="primary"
             checked={option.checked || false}
             onChange={(e) =>
               handleOptionChange(option.id, "checked", e.target.checked)
             }
-            name={option.label}
           />
         }
-        label={
-          <TextField
-            size="small"
-            variant="outlined"
-            style={{ border: "none !important" }}
-            className="questionText"
-            value={option.label}
-            onChange={(e) =>
-              handleOptionChange(option.id, "label", e.target.value)
-            }
-          />
-        }
+        label=""
+        sx={{ mr: 0 }}
       />
 
-      <Form.Control
-        size="sm"
-        type="number"
-        placeholder="+/- 1"
-        className="addPointsYN"
-        value={option.points}
-        onChange={(e) =>
-          handleOptionChange(option.id, "points", Number(e.target.value))
-        }
-        style={{ margin: "0", width: "100px" }}
-        required
+      <TextField
+        fullWidth
+        size="small"
+        placeholder="Текст варіанту"
+        variant="outlined"
+        value={option.label}
+        onChange={(e) => handleOptionChange(option.id, "label", e.target.value)}
+        sx={{ flex: 2 }}
       />
-      <FormControl style={{ width: "200px", marginLeft: "10px" }}>
+
+      <Box display="flex" flexDirection="column">
+        <Typography variant="caption" color="textSecondary" sx={{ mb: 0.5, ml: 0.5 }}>
+          Бали
+        </Typography>
+        <TextField
+          type="number"
+          size="small"
+          value={option.points}
+          onChange={(e) => handleOptionChange(option.id, "points", Number(e.target.value))}
+          sx={{ width: '80px' }}
+          InputProps={{ inputProps: { min: 0 } }}
+        />
+      </Box>
+
+      <FormControl style={{ width: "200px" }} size="small">
         <Select
           displayEmpty
-          className="ch_mult_txt"
-          value={option.characteristicId}
+          value={option.characteristicId || ""}
           onChange={handleCharacteristicChange}
           renderValue={(selected) => {
-            if (selected.length === 0) {
-              return <em>Оберіть характеристики</em>;
-            }
-
-            const selectedChar = characteristicList.find(
-              (char) => char._id === selected
-            );
-            return selectedChar ? (
-              selectedChar.title
-            ) : (
-              <em>Оберіть характеристики</em>
-            );
+            if (!selected) return <em>Характеристика</em>;
+            const selectedChar = characteristicList.find((char) => char._id === selected);
+            return selectedChar ? selectedChar.title : <em>Характеристика</em>;
           }}
           MenuProps={MenuProps}
-          inputProps={{ "aria-label": "Without label" }}
         >
           <MenuItem disabled value="">
-            <em>Оберіть характеристики</em>
+            <em>Оберіть характеристику</em>
           </MenuItem>
 
           {characteristicList.map((char) => (
@@ -91,13 +91,15 @@ const CheckboxWithFormControl = ({
           ))}
         </Select>
       </FormControl>
+
       <IconButton
         onClick={() => handleDeleteOption(option.id)}
-        style={{ marginLeft: "10px", marginTop: "1%" }}
+        color="error"
+        size="small"
       >
-        X
+        <CloseIcon />
       </IconButton>
-    </div>
+    </Box>
   );
 };
 export default CheckboxWithFormControl;

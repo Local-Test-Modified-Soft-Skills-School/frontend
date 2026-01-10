@@ -29,7 +29,7 @@ function RegistrationForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords don't match.");
+      alert("Паролі не співпадають.");
       return;
     }
 
@@ -50,9 +50,9 @@ function RegistrationForm() {
     } catch (error) {
       console.error(error);
       if (error.response && error.response.status === 409) {
-        setError("This email is already registered. Please use a different email.");
+        setError("Ця електронна пошта вже зареєстрована. Будь ласка, використайте іншу.");
       } else {
-        setError(error.message || "An unexpected error occurred. Please try again.");
+        setError(error.message || "Сталася непередбачена помилка. Спробуйте ще раз.");
       }
       setShowErrorToast(true);
     }

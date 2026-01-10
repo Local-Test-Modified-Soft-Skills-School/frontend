@@ -1,60 +1,138 @@
-.a_testcard{
-    background-color: #232934;
-    font-family: 'Ubuntu', sans-serif;
-    color: rgba(248, 251, 255, 1) !important;
-    
-}
-.test_edit{
-    border: none !important;
-    margin-top: 20px;
-}
-
-.a_testcard .card-title h5, .card-text{
-    margin: 0 !important;
-    margin-top: 20px;
-}
-
-.a_testcard .card-img-top{
-    margin-top: 30px;
-}
-
 .all_tests {
-    background-color: var(--secondary-color) !important;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%) !important;
     max-width: 1520px;
-    border-radius: 10px;
-    padding: 5px;
+    border-radius: 16px;
+    padding: 24px;
     font-family: 'Ubuntu', sans-serif;
-    margin-bottom: 15px;
-    color: white
-    
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-.all_tests.text-center h1{
-    color: white;
-    padding-top: 15px;
+.all_tests.text-center h1 {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+.a_testcard {
+    background: linear-gradient(135deg, #232934 0%, #1a1f2b 100%);
+    font-family: 'Ubuntu', sans-serif;
+    color: #ffffff !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    height: auto !important;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+}
+
+.a_testcard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border-color: rgba(47, 73, 209, 0.3) !important;
+}
+
+.a_testcard .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    max-height: none !important;
+}
+
+.a_testcard .card-title {
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 18px;
+    margin: 0 !important;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.a_testcard .d-flex {
+    padding: 16px 20px !important;
+    gap: 12px;
+    margin-top: auto;
+    flex-wrap: wrap;
+    justify-content: center !important;
 }
 
 .review-btn {
-  background-color: #0000ff;
-  margin-right: 10px;
-  color: white;
-  height: 50px;
-  margin-top: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.3s ease;
+    background: linear-gradient(135deg, #2f49d1 0%, #4158d0 100%);
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 12px 20px;
+    height: auto !important;
+    margin: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(47, 73, 209, 0.25);
+    flex: 1;
+    min-width: 100px;
+    max-width: 140px;
 }
 
 .review-btn:hover {
-  background-color: #0000cc; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(47, 73, 209, 0.35);
+    color: white !important;
 }
 
-
-
-.btn-danger{
-    margin-top: 50px;
-      height: 50px;
-
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+    font-size: 14px;
+    padding: 12px 20px !important;
+    height: auto !important;
+    margin: 0 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.25);
+    flex: 1;
+    min-width: 100px;
+    max-width: 140px;
 }
 
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.35);
+}
+
+@media (max-width: 768px) {
+    .all_tests {
+        padding: 16px;
+    }
+
+    .all_tests.text-center h1 {
+        font-size: 22px;
+    }
+
+    .a_testcard {
+        min-height: 160px;
+    }
+
+    .a_testcard .d-flex {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .review-btn,
+    .btn-danger {
+        max-width: 100%;
+        width: 100%;
+    }
+}

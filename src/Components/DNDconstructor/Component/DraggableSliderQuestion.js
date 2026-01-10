@@ -1,10 +1,10 @@
-import { useDrag } from 'react-dnd';  
-import { ItemTypes } from './ItemTypes'; 
+import { useDrag } from 'react-dnd';
+import { ItemTypes } from './ItemTypes';
 import React from 'react';
 import Slider from "@mui/material/Slider";
 
 
-const DraggableSliderQuestion = ({ content }) => {
+const DraggableSliderQuestion = ({ content, onAdd }) => {
   const [{ isDragging }, drag] = useDrag(
     () => ({
       type: ItemTypes.SLIDER,
@@ -20,6 +20,7 @@ const DraggableSliderQuestion = ({ content }) => {
     <div
       ref={drag}
       className="draggable-question"
+      onClick={onAdd}
       style={{ opacity: isDragging ? 0.5 : 1 }}
     >
       {content}

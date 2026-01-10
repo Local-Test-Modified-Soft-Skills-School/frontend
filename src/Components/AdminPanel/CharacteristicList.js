@@ -122,7 +122,7 @@ function ManageSkills() {
               <Form.Control
                 name="characteristic_input"
                 type="text"
-                placeholder="Enter characteristic title"
+                placeholder="Введіть назву характеристики"
                 value={newCharacteristic}
                 onChange={handleCharacteristicChange}
 

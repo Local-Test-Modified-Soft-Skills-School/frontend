@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { API } from "../../../config/api";
 import CheckboxWithFormControl from "./CheckboxWithFormControl"
-import { IconButton } from "@mui/material";
-import { FormGroup } from "@mui/material";
+import { IconButton, TextField, Button } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 
 const MultiChoiceItem = ({
   characteristics,
@@ -11,11 +12,11 @@ const MultiChoiceItem = ({
   onDelete,
   onUpdate,
 }) => {
-  const [questionName, setQuestionName] = useState("QuestionName");
+  const [questionName, setQuestionName] = useState("Текст питання");
   const [options, setOptions] = useState([
     {
       id: 1,
-      label: "Option 1",
+      label: "Варіант 1",
       points: 1,
       characteristicId: "65c3adfbfe2b0e98e5ba7374",
       checked: false,
@@ -40,7 +41,7 @@ const MultiChoiceItem = ({
       ...options,
       {
         id: nextId,
-        label: `Option ${nextId}`,
+        label: `Варіант ${nextId}`,
         points: 1,
         characteristicId: "65c3adfbfe2b0e98e5ba7374",
         checked: false,
@@ -108,65 +109,56 @@ const MultiChoiceItem = ({
   }, [questionName, options, onUpdate, index]);
   return (
     <div className="question-item">
-      <div className="fristWrapper">
-        <p className="firstQuestion">{index + 1}</p>
-        <input
-          className="fristQuestionText"
-          contenteditable="true"
+      <div className="question-header" style={{ display: 'flex', gap: '15px', alignItems: 'flex-start', marginBottom: '20px' }}>
+        <div className="question-number" style={{
+          background: '#E0E7FF',
+          color: '#2F49D1',
+          width: '32px',
+          height: '32px',
+          borderRadius: '8px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontWeight: 'bold'
+        }}>
+          {index + 1}
+        </div>
+        <TextField
+          fullWidth
+          multiline
+          variant="outlined"
+          label="Текст питання"
           value={questionName}
-          required
           onChange={(e) => setQuestionName(e.target.value)}
+          size="small"
         />
-        <button className="closeButton" onClick={() => onDelete(index)}>
-          X
-        </button>
+        <IconButton onClick={() => onDelete(index)} size="small" style={{ color: '#d32f2f' }}>
+          <CloseIcon />
+        </IconButton>
       </div>
 
-      <div className="option-dndcontainer">
-        <div className="correct-answer-dndssection" style={{ display: "flex" }}>
-          <div>
-            {options.map((option, idx) => (
-              <CheckboxWithFormControl
-                key={idx}
-                option={option}
-                handleOptionChange={handleOptionChange}
-                handleDeleteOption={handleDeleteOption}
-                characteristicList={characteristicList}
-              />
-            ))}
-          </div>
-        </div>
+      <div className="option-list-container" style={{ width: '100%' }}>
+        {options.map((option, idx) => (
+          <CheckboxWithFormControl
+            key={idx}
+            option={option}
+            handleOptionChange={handleOptionChange}
+            handleDeleteOption={handleDeleteOption}
+            characteristicList={characteristicList}
+          />
+        ))}
       </div>
-      <FormGroup>
-        <IconButton onClick={handleAddOption} color="primary" size="small">
-          <div className="circlee">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="23"
-              height="23"
-              viewBox="0 0 23 23"
-              fill="none"
-            >
-              <path
-                d="M0 4C0 1.79086 1.79086 0 4 0H19C21.2091 0 23 1.79086 23 4V19C23 21.2091 21.2091 23 19 23H4C1.79086 23 0 21.2091 0 19V4Z"
-                fill="#DBDFF4"
-              />
-              <path
-                d="M4.13998 11.5H18.4"
-                stroke="#384699"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-              <path
-                d="M11.27 18.4V4.60002"
-                stroke="#384699"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-            </svg>
-          </div>
-        </IconButton>
-      </FormGroup>
+
+      <div style={{ marginTop: '16px', textAlign: 'center' }}>
+        <Button
+          variant="outlined"
+          startIcon={<AddCircleOutlineIcon />}
+          onClick={handleAddOption}
+          sx={{ borderRadius: '20px', textTransform: 'none' }}
+        >
+          Додати варіант відповіді
+        </Button>
+      </div>
     </div>
   );
 };

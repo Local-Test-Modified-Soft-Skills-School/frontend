@@ -26,7 +26,7 @@ const NotificationForm = () => {
     const token = getToken();
 
     if (!token) {
-      setError("No token found. Please log in.");
+      setError("Токен не знайдено. Будь ласка, увійдіть.");
       return;
     }
 
@@ -38,7 +38,7 @@ const NotificationForm = () => {
     })
       .then((response) => {
         if (!response.ok) {
-          throw new Error("Failed to fetch users");
+          throw new Error("Не вдалося завантажити користувачів");
         }
         return response.json();
       })
@@ -51,7 +51,7 @@ const NotificationForm = () => {
       })
       .catch((err) => {
         console.error(err);
-        setError(err.message || "Failed to load users");
+        setError(err.message || "Не вдалося завантажити користувачів");
       });
 
     fetch(API.TESTS.BASE, {
@@ -62,7 +62,7 @@ const NotificationForm = () => {
     })
       .then((response) => {
         if (!response.ok) {
-          throw new Error("Failed to fetch tests");
+          throw new Error("Не вдалося завантажити тести");
         }
         return response.json();
       })
@@ -75,7 +75,7 @@ const NotificationForm = () => {
       })
       .catch((err) => {
         console.error(err);
-        setError(err.message || "Failed to load tests");
+        setError(err.message || "Не вдалося завантажити тести");
       });
   }, []);
 
@@ -116,12 +116,12 @@ const NotificationForm = () => {
     const token = getToken();
 
     if (!formData.nameOrArticle) {
-      setError("Title is required.");
+      setError("Назва обов'язкова.");
       return;
     }
 
     if (addedUsers.length === 0) {
-      setError("At least one recipient must be added.");
+      setError("Потрібно додати хоча б одного отримувача.");
       return;
     }
 
@@ -129,7 +129,7 @@ const NotificationForm = () => {
 
     if (formData.type === "testInvitation") {
       if (!formData.selectedTest) {
-        setError("Please select a test for the invitation.");
+        setError("Будь ласка, оберіть тест для запрошення.");
         return;
       }
       const testLink = `/test/${formData.selectedTest}`;
@@ -153,7 +153,7 @@ const NotificationForm = () => {
         meta: {
           date: formData.dateOfEvent,
           role: formData.role,
-          description: formData.additionalDescription || "No description provided.",
+          description: formData.additionalDescription || "Опис не надано.",
           shortDescription: formData.nameOrArticle,
         },
       };
@@ -251,7 +251,10 @@ const NotificationForm = () => {
                 )
                 .map((user) => (
                   <div key={user._id} className="user-item">
-                    {user.firstName} {user.lastName}
+                    <div className="user-info">
+                      <span className="user-name">{user.firstName} {user.lastName}</span>
+                      <span className="user-email">{user.email || 'Немає email'}</span>
+                    </div>
                     <button onClick={() => handleAddUser(user)}>Додати</button>
                   </div>
                 ))
@@ -265,8 +268,11 @@ const NotificationForm = () => {
             {addedUsers.length > 0 ? (
               addedUsers.map((user) => (
                 <div key={user._id} className="added-user">
-                  {user.firstName} {user.lastName}
-                  <button onClick={() => handleRemoveUser(user)}>X</button>
+                  <div className="user-info">
+                    <span className="user-name">{user.firstName} {user.lastName}</span>
+                    <span className="user-email">{user.email || 'Немає email'}</span>
+                  </div>
+                  <button onClick={() => handleRemoveUser(user)}>×</button>
                 </div>
               ))
             ) : (

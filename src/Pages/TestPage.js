@@ -127,7 +127,7 @@ const TestPage = () => {
       }
     } catch (e) {
       console.error('Error submitting results', e.response ? e.response.data : e.message);
-      alert('There was an error submitting your results. Please try again later.');
+      alert('Сталася помилка при відправці результатів. Спробуйте пізніше.');
     }
   };
 
@@ -149,7 +149,7 @@ const TestPage = () => {
 
         {remainingTime !== null && (
           <div className="timer">
-            Time Remaining: {Math.floor(remainingTime / 60)}:{remainingTime % 60 < 10 ? '0' : ''}{remainingTime % 60}
+            Залишилось часу: {Math.floor(remainingTime / 60)}:{remainingTime % 60 < 10 ? '0' : ''}{remainingTime % 60}
           </div>
         )}
 
@@ -194,15 +194,15 @@ const TestPage = () => {
           }}
         >
           <Toast.Header style={{ backgroundColor: "green", color: "white" }}>
-            <strong className="me-auto">Test Completed</strong>
+            <strong className="me-auto">Тест завершено</strong>
           </Toast.Header>
-          <Toast.Body>Test was successfully completed!</Toast.Body>
+          <Toast.Body>Тест успішно пройдено!</Toast.Body>
         </Toast>
       </div>
 
       <div className="d-flex justify-content-center">
         <button style={{ marginTop: '20px' }} className="create_test" onClick={handleSubmit}>
-          Complete Test
+          Завершити тест
         </button>
       </div>
     </div>
