@@ -20,13 +20,13 @@ const ResultPage = () => {
     const charData = latestTest?.results.characteristics || [];
 
     if (!results || !latestTest) {
-      setError("No results found.");
+      setError("Результатів не знайдено.");
       setLoading(false);
       return;
     }
 
     if (charData.length === 0) {
-      setError("No characteristics found.");
+      setError("Характеристик не знайдено.");
       setLoading(false);
       return;
     }
@@ -58,7 +58,7 @@ const ResultPage = () => {
       } catch (e) {
         if (!ignore) {
           console.error("Error fetching characteristics:", e);
-          setError("Failed to load characteristic details.");
+          setError("Не вдалося завантажити деталі характеристик.");
           setLoading(false);
         }
       }

@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
 import Slider from "@mui/material/Slider";
-import { Select, MenuItem, FormControl } from "@mui/material";
+import { Select, MenuItem, FormControl, TextField, IconButton, InputLabel, Box, Typography } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import { MenuProps } from "./MenuProps";
 
 const SliderQuestionItem = ({ characteristics, index, onDelete, onUpdate }) => {
-  const [questionName, setQuestionName] = useState("QuestionName");
+  const [questionName, setQuestionName] = useState("Текст питання");
   const [sliderMin, setSliderMin] = useState(0);
   const [sliderMax, setSliderMax] = useState(4);
   const [characteristicsList, setCharacteristicsList] = useState([]);
@@ -33,13 +36,17 @@ const SliderQuestionItem = ({ characteristics, index, onDelete, onUpdate }) => {
 
   const decreaseSliderMax = () => {
     if (sliderMax > sliderMin + 1) {
-      setSliderMax(sliderMax - 1);
+      const newMax = sliderMax - 1;
+      setSliderMax(newMax);
+      if (mypoints > newMax) setPoints(newMax);
     }
   };
 
   const increaseSliderMin = () => {
     if (sliderMin < sliderMax - 1) {
-      setSliderMin(sliderMin + 1);
+      const newMin = sliderMin + 1;
+      setSliderMin(newMin);
+      if (mypoints < newMin) setPoints(newMin);
     }
   };
 
@@ -58,20 +65,39 @@ const SliderQuestionItem = ({ characteristics, index, onDelete, onUpdate }) => {
 
   return (
     <div className="question-item">
-      <div className="fristWrapper">
-        <div className="firstQuestion">{index + 1}</div>
-        <input
-          className="fristQuestionText"
+      <div className="question-header" style={{ display: 'flex', gap: '15px', alignItems: 'flex-start', marginBottom: '20px' }}>
+        <div className="question-number" style={{
+          background: '#E0E7FF',
+          color: '#2F49D1',
+          width: '32px',
+          height: '32px',
+          borderRadius: '8px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontWeight: 'bold'
+        }}>
+          {index + 1}
+        </div>
+        <TextField
+          fullWidth
+          multiline
+          variant="outlined"
+          label="Текст питання"
           value={questionName}
-          required
           onChange={handleChangeQuestionName}
+          size="small"
         />
-        <button className="closeButton" onClick={() => onDelete(index)}>X</button>
+        <IconButton onClick={() => onDelete(index)} size="small" style={{ color: '#d32f2f' }}>
+          <CloseIcon />
+        </IconButton>
       </div>
-      <div className="flex">
-        <button className="closeButton" onClick={decreaseSliderMin}>-</button>
-        <span>{sliderMin}</span>
-        <button className="closeButton" onClick={increaseSliderMin}>+</button>
+
+      <div className="flex" style={{ display: 'flex', alignItems: 'center', gap: '20px', padding: '0 20px', marginBottom: '20px' }}>
+        <IconButton onClick={decreaseSliderMin} size="small" style={{ background: '#f0f0f0', borderRadius: '8px', width: '32px', height: '32px' }}>-</IconButton>
+        <span style={{ fontWeight: 'bold' }}>{sliderMin}</span>
+        <IconButton onClick={increaseSliderMin} size="small" style={{ background: '#f0f0f0', borderRadius: '8px', width: '32px', height: '32px' }}>+</IconButton>
+
         <Slider
           aria-label="Value Range"
           valueLabelDisplay="auto"
@@ -81,26 +107,23 @@ const SliderQuestionItem = ({ characteristics, index, onDelete, onUpdate }) => {
           max={sliderMax}
           value={mypoints}
           onChange={(e, newValue) => setPoints(newValue)}
-          sx={{ maxWidth: "500px", '& .MuiSlider-valueLabel': { color: 'black' } }}
+          sx={{ maxWidth: "400px", flex: 1, '& .MuiSlider-valueLabel': { color: 'black' } }}
         />
-        <button className="closeButton" onClick={decreaseSliderMax}>-</button>
-        <span>{sliderMax}</span>
-        <button className="closeButton" onClick={increaseSliderMax}>+</button>
+
+        <IconButton onClick={decreaseSliderMax} size="small" style={{ background: '#f0f0f0', borderRadius: '8px', width: '32px', height: '32px' }}>-</IconButton>
+        <span style={{ fontWeight: 'bold' }}>{sliderMax}</span>
+        <IconButton onClick={increaseSliderMax} size="small" style={{ background: '#f0f0f0', borderRadius: '8px', width: '32px', height: '32px' }}>+</IconButton>
       </div>
-      <FormControl fullWidth>
+
+      <FormControl fullWidth size="small">
+        <InputLabel>Характеристика</InputLabel>
         <Select
           displayEmpty
           value={characteristicId}
+          label="Характеристика"
           onChange={handleChangeCharacteristic}
-          renderValue={(selected) => {
-            const selectedChar = characteristicsList.find(char => char._id === selected);
-            return selectedChar ? selectedChar.title : <em>Оберіть характеристику</em>;
-          }}
           MenuProps={MenuProps}
         >
-          <MenuItem disabled value="">
-            <em>Оберіть характеристику</em>
-          </MenuItem>
           {characteristicsList.map((char) => (
             <MenuItem key={char._id} value={char._id}>
               {char.title}

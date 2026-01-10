@@ -1,66 +1,205 @@
-.a_usercard{
-    font-family: 'Ubuntu', sans-serif;
-    color: rgba(248, 251, 255, 1) !important;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2), 0px 2px 0px rgb(25, 0, 255);
-}
-.user_edit{
-    background-color: black!important;
-    border: none !important;
-}
-
-.custom-select {
-  color: white;
-  background-color: blue; 
-  margin-bottom: 15px;
-  padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='20,50 70,100 120,50' fill='none' stroke='white' stroke-width='20'/%3E%3C/svg%3E");
-  box-shadow: 0px 4px 3px rgba(0, 0, 0, 0.2);
-  height: 45px;
-}
-
-.a_usercard .card-title, .card-text{
-    margin: 0 !important;
-    color: black !important;
-}
-
-
-.a_usercard .card-img-top{
-    margin-top: 30px;
-        margin-left: 75px;
-}
-
-
 .all_users {
     max-width: 1520px;
-    border-radius: 4px;
-    padding: 5px;
+    border-radius: 16px;
+    padding: 24px;
     font-family: 'Ubuntu', sans-serif;
-    margin-bottom: 15px;
-    color: rgb(0, 0, 0) !important;   
+    margin-bottom: 24px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-.pagination_{
-    margin-top: 20px;
+.all_users h1 {
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 28px;
+    margin: 0;
 }
 
-.pagination_ span{
-    background-color: blue !important;
+.a_usercard {
+    font-family: 'Ubuntu', sans-serif;
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    border-radius: 16px !important;
+    border: 1px solid #e8e8e8 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+    transition: all 0.3s ease !important;
+    overflow: hidden;
+}
+
+.a_usercard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+.a_usercard .card-body {
+    padding: 20px;
+}
+
+.a_usercard .card-title {
+    color: #1a1a1a !important;
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 12px !important;
+}
+
+.a_usercard .card-text {
+    color: #555555 !important;
+    font-size: 14px;
+    margin-bottom: 8px !important;
+}
+
+.a_usercard .card-img-top {
+    margin: 24px auto 0;
+    display: block;
+    border-radius: 50%;
+    border: 3px solid #f0f4ff;
+    width: 80px !important;
+    height: 80px !important;
+    object-fit: cover;
+}
+
+.user_edit {
+    background: linear-gradient(135deg, #2f49d1 0%, #4158d0 100%) !important;
     border: none !important;
+    color: white !important;
+    border-radius: 10px !important;
+    padding: 10px 24px !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    margin-top: 12px;
 }
 
-.pagination_ a{
-    color: black !important;
+.user_edit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(47, 73, 209, 0.3);
 }
 
-.modalHeader{
-    background-color: blue;
+.custom-select,
+.form-select.custom-select,
+select.custom-select {
+    color: #ffffff !important;
+    background-color: #2f49d1 !important;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='20,50 70,100 120,50' fill='none' stroke='white' stroke-width='20'/%3E%3C/svg%3E") !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 40px 12px 16px !important;
+    font-weight: 500;
+    font-size: 15px;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 14px !important;
+    box-shadow: 0 4px 12px rgba(47, 73, 209, 0.25);
+    height: auto !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 0;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+}
+
+.custom-select option {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+}
+
+.custom-select:hover {
+    background-color: #2439a8 !important;
+    box-shadow: 0 6px 16px rgba(47, 73, 209, 0.35);
+}
+
+.custom-select:focus {
+    box-shadow: 0 0 0 3px rgba(47, 73, 209, 0.3) !important;
+    outline: none !important;
+}
+
+.form-control {
+    border-radius: 10px !important;
+    border: 1px solid #e0e0e0 !important;
+    padding: 12px 16px !important;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #2f49d1 !important;
+    box-shadow: 0 0 0 3px rgba(47, 73, 209, 0.1) !important;
+}
+
+.pagination_ {
+    margin-top: 30px;
+}
+
+.pagination_ .page-item .page-link {
+    border: none;
+    border-radius: 8px;
+    margin: 0 4px;
+    color: #1a1a1a;
+    font-weight: 500;
+    padding: 10px 16px;
+    transition: all 0.2s ease;
+}
+
+.pagination_ .page-item.active .page-link {
+    background: linear-gradient(135deg, #2f49d1 0%, #4158d0 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(47, 73, 209, 0.3);
+}
+
+.pagination_ .page-item:not(.active) .page-link:hover {
+    background-color: #f0f4ff;
+    color: #2f49d1;
+}
+
+.modalHeader {
+    background: linear-gradient(135deg, #2f49d1 0%, #4158d0 100%) !important;
+    border-radius: 0 !important;
+    color: white !important;
+}
+
+.modalHeader .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.modalBody {
+    background-color: #ffffff !important;
+    padding: 24px !important;
+}
+
+.modalBody .form-label {
+    color: #1a1a1a;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.modalBody .form-control,
+.modalBody .form-select {
+    border-radius: 10px !important;
+    border: 1px solid #e0e0e0 !important;
+    padding: 12px 16px !important;
+}
+
+.modalBody .form-control:focus,
+.modalBody .form-select:focus {
+    border-color: #2f49d1 !important;
+    box-shadow: 0 0 0 3px rgba(47, 73, 209, 0.1) !important;
 }
 
 @media (max-width: 768px) {
+    .all_users {
+        padding: 16px;
+    }
 
-   .a_usercard .card-img-top{
-    margin-top: 30px;
-    margin-left: 40px;
-}
+    .all_users h1 {
+        font-size: 22px;
+    }
 
+    .a_usercard .card-img-top {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    .custom-select {
+        margin-bottom: 12px;
+    }
 }

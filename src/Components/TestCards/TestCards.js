@@ -80,7 +80,7 @@ export default function TestCards() {
   const handleStartClick = async (testId) => {
     const testData = await fetchTestById(testId);
     if (!testData) {
-      alert("Failed to load test details.");
+      alert("Не вдалося завантажити деталі тесту.");
       return;
     }
 

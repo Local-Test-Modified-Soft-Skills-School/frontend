@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { API } from "../../../config/api";
-import { Select, MenuItem, FormControl, IconButton, TextField } from "@mui/material";
+import { Select, MenuItem, FormControl, IconButton, TextField, Button, Box, Typography } from "@mui/material";
 import { Radio, FormControlLabel } from "@mui/material";
-import { FormGroup } from "@mui/material";
-import Form from "react-bootstrap/Form";
+import CloseIcon from "@mui/icons-material/Close";
+import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import { MenuProps } from "./MenuProps";
 import "./DNDconstructor.css"
 
@@ -16,11 +16,11 @@ const RadioButtonItem = ({
   onUpdate,
 }) => {
   const [options, setOptions] = useState([
-    { label: "Radio 1", points: 1, characteristicId: "65c3adfbfe2b0e98e5ba7374" },
-    { label: "Radio 2", points: 1, characteristicId: "65c3adfbfe2b0e98e5ba7374" },
+    { label: "Варіант 1", points: 1, characteristicId: "65c3adfbfe2b0e98e5ba7374" },
+    { label: "Варіант 2", points: 1, characteristicId: "65c3adfbfe2b0e98e5ba7374" },
   ]);
   const [characteristicsList, setCharacteristicsList] = useState([]);
-  const [questionName, setQuestionName] = useState("QuestionName");
+  const [questionName, setQuestionName] = useState("Текст питання");
 
   useEffect(() => {
     const arrCharacteristics = characteristics.map(el => ({
@@ -86,7 +86,7 @@ const RadioButtonItem = ({
       ...options,
       {
         id: options.length + 1,
-        label: `Radio ${options.length + 1}`,
+        label: `Варіант ${options.length + 1}`,
         points: 1,
         characteristicId: "65c3adfbfe2b0e98e5ba7374",
       },
@@ -99,127 +99,127 @@ const RadioButtonItem = ({
 
   return (
     <div className="question-item">
-      <div className="fristWrapper">
-        <p className="firstQuestion">{index + 1}</p>
-        <input
-          className="fristQuestionText"
-          contenteditable="true"
-          value={questionName}
-          required
-          onChange={(e) => setQuestionName(e.target.value)}
-        />
-        <button className="closeButton" onClick={() => onDelete(index)}>
-          X
-        </button>
-      </div>
-      <div className="option-dndcontainer">
-        <div className="correct-answer-dndssection" style={{ display: "flex" }}>
-
-          <div>
-            {options.map((option, idx) => (
-              <div
-                key={idx}
-
-                className="checkbox-with-form-control option-container"
-              >
-                <FormControlLabel
-                  control={<Radio checked={false} />}
-                  label={
-                    <TextField
-                      size="small"
-                      value={option.label}
-                      onChange={(e) =>
-                        handleOptionChange(idx, "label", e.target.value)
-                      }
-                    />
-                  }
-                />
-                <Form.Control
-                  size="sm"
-                  type="number"
-                  placeholder="+/- 1"
-                  className="addPointsYN"
-                  value={option.points}
-                  onChange={(e) =>
-                    handleOptionChange(idx, "points", Number(e.target.value))
-                  }
-                  style={{ margin: "0", width: "100px" }}
-                  required
-                />
-                <FormControl style={{ width: "200px", marginLeft: "10px" }}>
-                  <Select
-                    displayEmpty
-                    className="ch_mult_txt"
-                    value={option.characteristicId}
-                    onChange={(event) => handleCharacteristicChange(idx, event)}
-                    renderValue={(selected) => {
-                      if (selected.length === 0) {
-                        return <em>Choose characteristic</em>;
-                      }
-                      const selectedChar = characteristicsList.find(
-                        (char) => char._id === selected
-                      );
-                      return selectedChar ? (
-                        selectedChar.title
-                      ) : (
-                        <em>Choose characteristic</em>
-                      );
-                    }}
-                    MenuProps={MenuProps}
-                    inputProps={{ "aria-label": "Without label" }}
-                  >
-                    <MenuItem disabled value="">
-                      <em>Choose characteristic</em>
-                    </MenuItem>
-                    {characteristicsList.map((char) => (
-                      <MenuItem key={char._id} value={char._id}>
-                        {char.title}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-
-                <IconButton
-                  onClick={() => handleDeleteOption(idx)}
-                  style={{ marginLeft: "10px", marginTop: "10px" }}
-                >
-                  X
-                </IconButton>
-              </div>
-            ))}
-          </div>
+      <div className="question-header" style={{ display: 'flex', gap: '15px', alignItems: 'flex-start', marginBottom: '20px' }}>
+        <div className="question-number" style={{
+          background: '#E0E7FF',
+          color: '#2F49D1',
+          width: '32px',
+          height: '32px',
+          borderRadius: '8px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontWeight: 'bold'
+        }}>
+          {index + 1}
         </div>
-      </div>
-      <FormGroup>
-        <IconButton onClick={handleAddOption} color="primary" size="small">
-          <div className="circlee">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="23"
-              height="23"
-              viewBox="0 0 23 23"
-              fill="none"
-            >
-              <path
-                d="M0 4C0 1.79086 1.79086 0 4 0H19C21.2091 0 23 1.79086 23 4V19C23 21.2091 21.2091 23 19 23H4C1.79086 23 0 21.2091 0 19V4Z"
-                fill="#DBDFF4"
-              />
-              <path
-                d="M4.13998 11.5H18.4"
-                stroke="#384699"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-              <path
-                d="M11.27 18.4V4.60002"
-                stroke="#384699"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-            </svg>
-          </div>
+        <TextField
+          fullWidth
+          multiline
+          variant="outlined"
+          label="Текст питання"
+          value={questionName}
+          onChange={(e) => setQuestionName(e.target.value)}
+          size="small"
+        />
+        <IconButton onClick={() => onDelete(index)} size="small" style={{ color: '#d32f2f' }}>
+          <CloseIcon />
         </IconButton>
-      </FormGroup>
+      </div>
+
+      <div className="option-list-container" style={{ width: '100%' }}>
+        {options.map((option, idx) => (
+          <Box
+            key={idx}
+            className="option-row"
+            display="flex"
+            alignItems="center"
+            width="100%"
+            gap={2}
+            sx={{
+              backgroundColor: '#fff',
+              p: 1.5,
+              borderRadius: '12px',
+              border: '1px solid #e0e0e0',
+              mb: 1,
+              transition: 'all 0.2s',
+              '&:hover': { borderColor: '#b0b0b0' }
+            }}
+          >
+            <FormControlLabel
+              control={<Radio checked={false} color="primary" />}
+              label=""
+              sx={{ mr: 0 }}
+            />
+
+            <TextField
+              fullWidth
+              size="small"
+              placeholder="Текст варіанту"
+              variant="outlined"
+              value={option.label}
+              onChange={(e) => handleOptionChange(idx, "label", e.target.value)}
+              sx={{ flex: 2 }}
+            />
+
+            <Box display="flex" flexDirection="column">
+              <Typography variant="caption" color="textSecondary" sx={{ mb: 0.5, ml: 0.5 }}>
+                Бали
+              </Typography>
+              <TextField
+                type="number"
+                size="small"
+                value={option.points}
+                onChange={(e) => handleOptionChange(idx, "points", Number(e.target.value))}
+                sx={{ width: '80px' }}
+                InputProps={{ inputProps: { min: 0 } }}
+              />
+            </Box>
+
+            <FormControl style={{ width: "200px" }} size="small">
+              <Select
+                displayEmpty
+                value={option.characteristicId || ""}
+                onChange={(event) => handleCharacteristicChange(idx, event)}
+                renderValue={(selected) => {
+                  if (!selected) return <em>Характеристика</em>;
+                  const selectedChar = characteristicsList.find((char) => char._id === selected);
+                  return selectedChar ? selectedChar.title : <em>Характеристика</em>;
+                }}
+                MenuProps={MenuProps}
+              >
+                <MenuItem disabled value="">
+                  <em>Оберіть характеристику</em>
+                </MenuItem>
+                {characteristicsList.map((char) => (
+                  <MenuItem key={char._id} value={char._id}>
+                    {char.title}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+
+            <IconButton
+              onClick={() => handleDeleteOption(idx)}
+              color="error"
+              size="small"
+            >
+              <CloseIcon />
+            </IconButton>
+          </Box>
+        ))}
+      </div>
+
+      <div style={{ marginTop: '16px', textAlign: 'center' }}>
+        <Button
+          variant="outlined"
+          startIcon={<AddCircleOutlineIcon />}
+          onClick={handleAddOption}
+          sx={{ borderRadius: '20px', textTransform: 'none' }}
+        >
+          Додати варіант відповіді
+        </Button>
+      </div>
     </div>
   );
 };

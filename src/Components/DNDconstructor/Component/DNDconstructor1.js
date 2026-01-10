@@ -12,9 +12,13 @@ import {
   ListItemText,
   IconButton,
 } from "@mui/material";
-import CheckIcon from "@mui/icons-material/Check";
-import RemoveIcon from "@mui/icons-material/Remove";
-import { Accordion } from "react-bootstrap";
+import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
+import SplitscreenIcon from "@mui/icons-material/Splitscreen";
+import CheckBoxIcon from "@mui/icons-material/CheckBox";
+import LinearScaleIcon from "@mui/icons-material/LinearScale";
+import RadioButtonCheckedIcon from "@mui/icons-material/RadioButtonChecked";
+
+import CloseIcon from "@mui/icons-material/Close";
 import Toast from "react-bootstrap/Toast";
 import DraggableYesNoQuestion from "./DraggableYesNoQuestion";
 import DraggableMultiChoice from "./DraggableMultiChoiceQuestion";
@@ -67,13 +71,13 @@ function DNDconstructor() {
         : [];
 
       if (!testTitle.trim()) {
-        setToastMessage("Please provide a title for the test.");
+        setToastMessage("Будь ласка, введіть назву тесту.");
         setShowToast(true);
         return;
       }
 
       if (!savedItems || savedItems.length === 0) {
-        setToastMessage("Please add at least one question to the test.");
+        setToastMessage("Будь ласка, додайте хоча б одне питання.");
         setShowToast(true);
         return;
       }
@@ -170,7 +174,7 @@ function DNDconstructor() {
       );
 
       console.log("Test created:", testResponse.data);
-      setToastMessage("Test successfully created!");
+      setToastMessage("Тест успішно створено!");
       setShowToast(true);
 
       localStorage.removeItem("dnd-items");
@@ -181,18 +185,18 @@ function DNDconstructor() {
     } catch (error) {
       console.error("Error creating test:", error);
 
-      let errorMessage = "Error creating test: ";
+      let errorMessage = "Помилка створення тесту: ";
 
       if (error.response) {
         if (error.response.status === 500) {
-          errorMessage += "Fill all fields to create the test.";
+          errorMessage += "Заповніть усі поля для створення тесту.";
         } else if (error.response.data && error.response.data.message) {
           errorMessage += error.response.data.message.join(", ");
         } else {
-          errorMessage += ` Status code ${error.response.status}.`;
+          errorMessage += `Код статусу ${error.response.status}.`;
         }
       } else if (error.request) {
-        errorMessage += "The request was made but no response was received.";
+        errorMessage += "Запит було відправлено, але відповідь не отримано.";
       } else {
         errorMessage += error.message;
       }
@@ -258,77 +262,117 @@ function DNDconstructor() {
     <DndProvider backend={HTML5Backend}>
       <div className="app">
         <aside className="side-panel">
-          <DraggableYesNoQuestion content="Питання Так\Ні" />
-          <DraggableMultiChoice content="Питання з кількома варіантами" />
-          <DraggableSliderQuestion content="Питання з повзунком" />
-          <DraggableRadioButton content="'Радіо' тип питання" />
+          <h3 className="side-panel-title">Конструктор</h3>
+          <p className="side-panel-subtitle">Оберіть елемент</p>
+          
+          <div className="draggable-group">
+            <div className="draggable-item" title="Додати питання Так/Ні">
+              <DraggableYesNoQuestion 
+                content={
+                  <div className="drag-content">
+                    <SplitscreenIcon className="drag-icon" />
+                    <span className="drag-label">Так / Ні</span>
+                  </div>
+                } 
+                onAdd={() => addItem({ type: "yes_no", content: "Питання" })} 
+              />
+            </div>
+            
+            <div className="draggable-item" title="Додати питання з варіантами">
+              <DraggableMultiChoice 
+                content={
+                  <div className="drag-content">
+                    <CheckBoxIcon className="drag-icon" />
+                    <span className="drag-label">Мульти-вибір</span>
+                  </div>
+                } 
+                onAdd={() => addItem({ type: "multiple_choice", content: "Питання" })} 
+              />
+            </div>
+            
+            <div className="draggable-item" title="Додати шкалу оцінювання">
+              <DraggableSliderQuestion 
+                content={
+                  <div className="drag-content">
+                    <LinearScaleIcon className="drag-icon" />
+                    <span className="drag-label">Шкала</span>
+                  </div>
+                } 
+                onAdd={() => addItem({ type: "slider", content: "Питання" })} 
+              />
+            </div>
+            
+            <div className="draggable-item" title="Додати питання з однією відповіддю">
+              <DraggableRadioButton 
+                content={
+                  <div className="drag-content">
+                    <RadioButtonCheckedIcon className="drag-icon" />
+                    <span className="drag-label">Один вибір</span>
+                  </div>
+                } 
+                onAdd={() => addItem({ type: "radio", content: "Питання" })} 
+              />
+            </div>
+          </div>
+
+          <div className="side-panel-footer">
+            <p>Клікніть або перетягніть</p>
+          </div>
         </aside>
 
         <main className="main-content">
           <input
             className="test_name"
-            placeholder="Назва тесту"
+            placeholder="Введіть назву тесту..."
             value={testTitle}
             onChange={(e) => setTestTitle(e.target.value)}
           />
-          <div className="accordion-wrapper">
-            <Accordion className="accordion-header" defaultActiveKey={["0"]} alwaysOpen>
-              <Accordion.Item eventKey="0">
-                <Accordion.Header className="accordion-header">
-                  Оберіть характеристики
-                </Accordion.Header>
-                <Accordion.Body className="accordion-body">
-                  <div className="question-SKILLS">
-                    <div className="fristWrapper">
-                      <span className="skill-text">Оберіть категорії софт скілів...</span>
-                    </div>
-                    <FormControl fullWidth>
-                      <Select
-                        className="skill-select"
-                        id="skill-selector"
-                        value=""
-                        onChange={handleSkillChange}
-                        renderValue={() => ""}
-                      >
-                        {skills.map((skill) => (
-                          <MenuItem key={skill._id} value={skill}>
-                            {skill.title}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    </FormControl>
-                    <List dense>
-                      <h2 className="selected-skills-title">Обрані скіли:</h2>
-                      {selectedSkills.map((skill) => (
-                        <div key={skill._id} className="item">
-                          <ListItem
-                            secondaryAction={
-                              <section>
-                                <IconButton edge="end" aria-label="check" className="check-icon">
-                                  <CheckIcon />
-                                </IconButton>
-                                <IconButton
-                                  edge="end"
-                                  aria-label="delete"
-                                  onClick={() => handleDeleteSkill(skill._id)}
-                                  className="delete-icon"
-                                >
-                                  <RemoveIcon sx={{ color: "white" }} />
-                                </IconButton>
-                              </section>
-                            }
-                          >
-                            <ListItemText primary={skill.title} />
-                          </ListItem>
-                        </div>
-                      ))}
-                    </List>
+          
+          <div className="skills-card-container">
+            <div className="skills-card-header">
+              <h3>Оберіть характеристики для оцінки</h3>
+              <p>Оберіть категорії софт скілів, які будуть оцінюватись у цьому тесті</p>
+            </div>
+            
+            <div className="skills-selector-wrapper">
+              <FormControl fullWidth size="small">
+                <Select
+                  className="modern-skill-select"
+                  id="skill-selector"
+                  value=""
+                  onChange={handleSkillChange}
+                  displayEmpty
+                  renderValue={() => <span style={{ color: '#555' }}>+ Додати скіл</span>}
+                >
+                  {skills.map((skill) => (
+                    <MenuItem key={skill._id} value={skill}>
+                      {skill.title}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </div>
+
+            {selectedSkills.length > 0 && (
+              <div className="selected-skills-chips">
+                {selectedSkills.map((skill) => (
+                  <div key={skill._id} className="skill-chip">
+                    <span>{skill.title}</span>
+                    <button onClick={() => handleDeleteSkill(skill._id)} className="chip-delete-btn">
+                      <CloseIcon fontSize="small" />
+                    </button>
                   </div>
-                </Accordion.Body>
-              </Accordion.Item>
-            </Accordion>
+                ))}
+              </div>
+            )}
           </div>
+          
           <div className="item-list">
+            {items.length === 0 && (
+              <div className="empty-questions-hint">
+                <p>Перетягніть типи питань з лівої панелі сюди</p>
+              </div>
+            )}
             {items.map((item, index) => {
               if (item.type === ItemTypes.YES_NO_QUESTION) {
                 return (

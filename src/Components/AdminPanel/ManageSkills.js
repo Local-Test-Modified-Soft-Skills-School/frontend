@@ -272,7 +272,7 @@ function ManageSkills() {
       <Modal size="xl" show={showModal} onHide={handleCloseModal}>
         <Modal.Header className="modalHeader" closeButton>
           <Modal.Title className="titleModal">
-            {isEditting ? "Edit Soft Skill" : "Add New Soft Skill"}
+            {isEditting ? "Редагувати софт скіл" : "Додати новий софт скіл"}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body className="modalBody">
