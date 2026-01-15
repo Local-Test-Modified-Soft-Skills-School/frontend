@@ -99,7 +99,6 @@ const YesNoQuestionItem = ({
       </div>
 
       <Grid container spacing={4} alignItems="center" justifyContent="center">
-        {/* Yes Section */}
         <Grid item xs={12} md={5}>
           <Box display="flex" flexDirection="column" gap={2} p={2} border="1px solid #e0e0e0" borderRadius="12px" bgcolor="#f8f9fb">
             <Button
@@ -148,7 +147,6 @@ const YesNoQuestionItem = ({
           </Box>
         </Grid>
 
-        {/* No Section */}
         <Grid item xs={12} md={5}>
           <Box display="flex" flexDirection="column" gap={2} p={2} border="1px solid #e0e0e0" borderRadius="12px" bgcolor="#f8f9fb">
             <Button
