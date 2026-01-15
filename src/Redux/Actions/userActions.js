@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { API } from '../../config/api';
 import { axiosWithRetry, getErrorMessage } from '../../utils/apiRetry';
+import { clearAuthData } from '../../utils/authUtils';
 
 
 export const loginUser = (formData) => async (dispatch) => {
@@ -59,12 +60,12 @@ export const registerUser = (formData) => async (dispatch) => {
     const response = await axiosWithRetry(
       () => axios.post(API.AUTH.SIGNUP, formData)
     );
-    
+
     dispatch({ type: 'REGISTER_SUCCESS', payload: response.data });
     return response.data;
   } catch (error) {
     const errorMessage = getErrorMessage(error);
-    
+
     dispatch({ type: 'REGISTER_FAIL', payload: errorMessage });
     throw new Error(errorMessage);
   }
@@ -86,12 +87,12 @@ export const getUserInfo = () => async (dispatch) => {
     }
 
     const cacheKey = `getUserInfo:${userId}`;
-    
+
     const response = await axiosWithRetry(
       () => axios.get(API.USERS.BY_ID(userId), {
         headers: { Authorization: `Bearer ${token}` },
       }),
-      cacheKey 
+      cacheKey
     );
 
     localStorage.setItem('cachedUserInfo', JSON.stringify(response.data));
@@ -107,8 +108,7 @@ export const getUserInfo = () => async (dispatch) => {
 
 
 export const logout = () => (dispatch) => {
-  localStorage.removeItem("userId");
-  localStorage.removeItem("authToken");
-
-  document.location.href = "/login";
+  clearAuthData();
+  dispatch({ type: 'LOGOUT' });
+  window.location.href = '/login';
 };

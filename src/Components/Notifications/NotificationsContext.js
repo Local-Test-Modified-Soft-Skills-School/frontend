@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { fetchUserNotifications } from '../../Redux/Actions/userActions'
 import axios from 'axios';
 import { API } from '../../config/api';
+import { isTokenValid, performLogout } from '../../utils/authUtils';
 
 const NotificationsContext = createContext();
 
@@ -15,18 +16,26 @@ export const NotificationsProvider = ({ children }) => {
     const userId = localStorage.getItem('userId');
     const token = localStorage.getItem('authToken');
 
-    if (userId && token) {
+    if (userId && token && isTokenValid(token)) {
       fetchUserNotifications(userId, token)
         .then((fetchedNotifications) => {
           setNotifications(fetchedNotifications);
           setUnreadCount(fetchedNotifications.filter((n) => n.status !== 'read').length);
         })
-        .catch(() => {
+        .catch((err) => {
+          if (err.response?.status === 401) {
+            performLogout();
+            return;
+          }
           setError('Failed to fetch notifications.');
         })
         .finally(() => {
           setLoading(false);
         });
+    } else if (token && !isTokenValid(token)) {
+      performLogout();
+    } else {
+      setLoading(false);
     }
   }, []);
 
