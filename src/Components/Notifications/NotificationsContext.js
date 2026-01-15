@@ -19,7 +19,7 @@ export const NotificationsProvider = ({ children }) => {
       fetchUserNotifications(userId, token)
         .then((fetchedNotifications) => {
           setNotifications(fetchedNotifications);
-          setUnreadCount(fetchedNotifications.filter((n) => n.status !== 'unread').length);
+          setUnreadCount(fetchedNotifications.filter((n) => n.status !== 'read').length);
         })
         .catch(() => {
           setError('Failed to fetch notifications.');
@@ -64,12 +64,18 @@ export const NotificationsProvider = ({ children }) => {
   useEffect(() => {
     fetchNotifications();
 
+    const userId = localStorage.getItem('userId');
+
     const eventSource = new EventSource(
       API.NOTIFICATIONS.STREAM
     );
 
     eventSource.onmessage = (event) => {
       const newNotification = JSON.parse(event.data);
+
+      if (newNotification.studentIds && !newNotification.studentIds.includes(userId)) {
+        return;
+      }
 
       setNotifications((prev) => {
         const exists = prev.some((n) => n._id === newNotification._id);
