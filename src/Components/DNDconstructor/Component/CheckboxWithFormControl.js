@@ -52,6 +52,7 @@ const CheckboxWithFormControl = ({
         value={option.label}
         onChange={(e) => handleOptionChange(option.id, "label", e.target.value)}
         sx={{ flex: 2 }}
+        inputProps={{ maxLength: 150 }}
       />
 
       <Box display="flex" flexDirection="column">
@@ -62,9 +63,9 @@ const CheckboxWithFormControl = ({
           type="number"
           size="small"
           value={option.points}
-          onChange={(e) => handleOptionChange(option.id, "points", Number(e.target.value))}
+          onChange={(e) => handleOptionChange(option.id, "points", Math.min(100, Math.max(0, Number(e.target.value))))}
           sx={{ width: '80px' }}
-          InputProps={{ inputProps: { min: 0 } }}
+          InputProps={{ inputProps: { min: 0, max: 100 } }}
         />
       </Box>
 

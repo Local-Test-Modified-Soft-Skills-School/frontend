@@ -121,6 +121,8 @@ const RadioButtonItem = ({
           value={questionName}
           onChange={(e) => setQuestionName(e.target.value)}
           size="small"
+          inputProps={{ maxLength: 300 }}
+          helperText={`${300 - questionName.length} символів залишилось`}
         />
         <IconButton onClick={() => onDelete(index)} size="small" style={{ color: '#d32f2f' }}>
           <CloseIcon />
@@ -160,6 +162,7 @@ const RadioButtonItem = ({
               value={option.label}
               onChange={(e) => handleOptionChange(idx, "label", e.target.value)}
               sx={{ flex: 2 }}
+              inputProps={{ maxLength: 150 }}
             />
 
             <Box display="flex" flexDirection="column">
@@ -170,9 +173,9 @@ const RadioButtonItem = ({
                 type="number"
                 size="small"
                 value={option.points}
-                onChange={(e) => handleOptionChange(idx, "points", Number(e.target.value))}
+                onChange={(e) => handleOptionChange(idx, "points", Math.min(100, Math.max(0, Number(e.target.value))))}
                 sx={{ width: '80px' }}
-                InputProps={{ inputProps: { min: 0 } }}
+                InputProps={{ inputProps: { min: 0, max: 100 } }}
               />
             </Box>
 
