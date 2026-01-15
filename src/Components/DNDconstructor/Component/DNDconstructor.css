@@ -230,6 +230,49 @@
   font-weight: 400;
 }
 
+.test_description_container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 30px;
+}
+
+.test_description {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 20px;
+  font-size: 15px;
+  color: #1a1a1a;
+  font-family: 'Ubuntu', sans-serif;
+  resize: vertical;
+  min-height: 100px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.test_description:focus {
+  outline: none;
+  border-color: #2f49d1;
+  box-shadow: 0 0 0 3px rgba(47, 73, 209, 0.1);
+}
+
+.test_description::placeholder {
+  color: #aaa;
+}
+
+.char-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 12px;
+  color: #aaa;
+  background: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
 .item-list {
   width: 100%;
   max-width: 900px;
