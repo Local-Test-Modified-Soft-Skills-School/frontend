@@ -283,7 +283,6 @@
   .search_filter_wrapper {
     align-items: center;
     margin-left: 0;
-    /* Remove previous margin */
     width: 100%;
   }
 

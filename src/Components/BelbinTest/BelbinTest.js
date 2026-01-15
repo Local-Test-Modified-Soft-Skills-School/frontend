@@ -175,99 +175,135 @@ const BelbinTest = () => {
     return test.questions.reduce((sum, question) => sum + calculateTotalPoints(test.questions.indexOf(question)), 0);
   };
 
-  if (loading) return <div>Loading test...</div>;
-  if (error) return <div>Error: {error}</div>;
+  if (loading) return <div className="belbin-loading">Завантаження тесту...</div>;
+  if (error) return <div className="belbin-error">Помилка: {error}</div>;
 
   return (
-    <div className="test-container">
-      <h1>{test.title || "Test Title"}</h1>
-      <p>Створено: {test.created_by || "Unknown"}</p>
+    <div className="belbin-container">
+      <div className="belbin-header">
+        <h1>{test.title || "Тест Белбіна"}</h1>
+        <p className="belbin-author">Створено: {test.created_by || "Unknown"}</p>
+      </div>
 
       {test.questions && test.questions.length > 0 ? (
         isSmallScreen ? (
-          <div className="mobile-navigation">
-            <button
-              className="nav-button"
-              onClick={handlePrevious}
-              disabled={currentQuestionIndex === 0}
-            >
-              ← Попередня
-            </button>
-            <div className="question-block">
-              <h3>{test.questions[currentQuestionIndex].question || `Question ${currentQuestionIndex + 1}`}</h3>
-              {test.questions[currentQuestionIndex].subQuestions.map((subQuestion, subIndex) => {
-                const previousValue = subQuestion.points || 0;
-                const remainingPoints = 10 - test.questions[currentQuestionIndex].subQuestions.reduce((sum, sq) => sum + (sq.points || 0), 0) + previousValue;
-
-                return (
-                  <div className="sub-question" key={subIndex}>
-                    <p>{subQuestion.text || `Sub-question ${subIndex + 1}`}</p>
-                    <div className="point-input">
-                      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => {
-                        const isSelected = subQuestion.points === num;
-                        const isDisabled = num > remainingPoints;
-
-                        return (
-                          <button
-                            key={num}
-                            className={`point-button ${isSelected ? "selected" : ""}`}
-                            onClick={() => {
-                              if (!isDisabled) handleChangePoints(currentQuestionIndex, subIndex, num);
-                            }}
-                            style={isDisabled ? { pointerEvents: "none", opacity: 0.5 } : {}}
-                          >
-                            {num}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-
-              <p>Загальні бали: {calculateTotalPoints(currentQuestionIndex)} / 10</p>
+          <div className="belbin-mobile">
+            <div className="belbin-progress">
+              <span>Блок {currentQuestionIndex + 1} з {test.questions.length}</span>
+              <div className="belbin-progress-bar">
+                <div 
+                  className="belbin-progress-fill" 
+                  style={{ width: `${((currentQuestionIndex + 1) / test.questions.length) * 100}%` }}
+                />
+              </div>
             </div>
-            <button
-              className="nav-button"
-              onClick={handleNext}
-              disabled={currentQuestionIndex === test.questions.length - 1}
-            >
-              Наступна →
-            </button>
+
+            <div className="belbin-block">
+              <h3 className="belbin-block-title">{test.questions[currentQuestionIndex].question || `Блок ${currentQuestionIndex + 1}`}</h3>
+              
+              <div className="belbin-statements">
+                {test.questions[currentQuestionIndex].subQuestions.map((subQuestion, subIndex) => {
+                  const previousValue = subQuestion.points || 0;
+                  const remainingPoints = 10 - test.questions[currentQuestionIndex].subQuestions.reduce((sum, sq) => sum + (sq.points || 0), 0) + previousValue;
+
+                  return (
+                    <div className="belbin-statement" key={subIndex}>
+                      <div className="belbin-statement-text">
+                        {subQuestion.text || `Твердження ${subIndex + 1}`}
+                      </div>
+                      <div className="belbin-points-selector">
+                        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => {
+                          const isSelected = subQuestion.points === num;
+                          const isDisabled = num > remainingPoints;
+
+                          return (
+                            <button
+                              key={num}
+                              className={`belbin-point-btn ${isSelected ? 'selected' : ''} ${isDisabled ? 'disabled' : ''}`}
+                              onClick={() => {
+                                if (!isDisabled) handleChangePoints(currentQuestionIndex, subIndex, num);
+                              }}
+                              disabled={isDisabled}
+                            >
+                              {num}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="belbin-block-total">
+                Бали: {calculateTotalPoints(currentQuestionIndex)} / 10
+              </div>
+            </div>
+
+            <div className="belbin-nav">
+              <button
+                className="belbin-nav-btn"
+                onClick={handlePrevious}
+                disabled={currentQuestionIndex === 0}
+              >
+                ← Назад
+              </button>
+              <button
+                className="belbin-nav-btn"
+                onClick={handleNext}
+                disabled={currentQuestionIndex === test.questions.length - 1}
+              >
+                Далі →
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="questions-column">
+          <div className="belbin-desktop">
             {test.questions.map((question, index) => {
               const totalPoints = calculateTotalPoints(index);
 
               return (
-                <div className="question-block" key={index}>
-                  <h3>{question.question || `Question ${index + 1}`}</h3>
-                  {question.subQuestions.map((subQuestion, subIndex) => {
-                    return (
-                      <div className="sub-question" key={subIndex}>
-                        <p>{subQuestion.text || `Sub-question ${subIndex + 1}`}</p>
-                        <div className="point-input">
-                          <input
-                            type="number"
-                            value={subQuestion.points || 0}
-                            min="0"
-                            max="10"
-                            onChange={(e) =>
-                              handleChangePoints(index, subIndex, parseInt(e.target.value) || 0)
-                            }
-                          />
+                <div className="belbin-block" key={index}>
+                  <h3 className="belbin-block-title">{question.question || `Блок ${index + 1}`}</h3>
+                  
+                  <div className="belbin-statements">
+                    {question.subQuestions.map((subQuestion, subIndex) => {
+                      const hasValue = subQuestion.points !== undefined && subQuestion.points > 0;
+                      
+                      return (
+                        <div className={`belbin-statement-row ${hasValue ? 'has-value' : ''}`} key={subIndex}>
+                          <div className="belbin-statement-text">
+                            {subQuestion.text || `Твердження ${subIndex + 1}`}
+                          </div>
+                          <div className="belbin-input-wrapper">
+                            <input
+                              type="number"
+                              className="belbin-points-input"
+                              value={subQuestion.points || 0}
+                              min="0"
+                              max="10"
+                              onChange={(e) =>
+                                handleChangePoints(index, subIndex, parseInt(e.target.value) || 0)
+                              }
+                            />
+                            <span className="belbin-input-label">балів</span>
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                  <p>Загальні бали: {totalPoints} / 10</p>
+                      );
+                    })}
+                  </div>
+
+                  <div className="belbin-block-total">
+                    <span className={totalPoints === 10 ? 'complete' : totalPoints > 10 ? 'error' : ''}>
+                      Сума: {totalPoints} / 10
+                    </span>
+                  </div>
                 </div>
               );
             })}
 
-            <div className="total-points">
-              <h3>Бали за всі блоки питань: {calculateAllTotalPoints()} / {test.questions.length * 10}</h3>
+            <div className="belbin-total">
+              <h3>Загальна сума балів: {calculateAllTotalPoints()} / {test.questions.length * 10}</h3>
             </div>
           </div>
         )
@@ -275,10 +311,9 @@ const BelbinTest = () => {
         <p>Питання недоступні.</p>
       )}
 
-      <button className="submit-button" onClick={handleSubmit}>
-        Завершити
+      <button className="belbin-submit" onClick={handleSubmit}>
+        Завершити тест
       </button>
-
     </div>
   );
 };

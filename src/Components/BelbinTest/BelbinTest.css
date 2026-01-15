@@ -1,149 +1,301 @@
-.test-container {
-  max-width: 960px;
+.belbin-container {
+  max-width: 900px;
   margin: 0 auto;
-  padding: 30px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-  text-align: center;
+  padding: 24px;
 }
 
-.questions-column {
+.belbin-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.belbin-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 8px 0;
+}
+
+.belbin-author {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+}
+
+.belbin-loading,
+.belbin-error {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.belbin-error {
+  color: #cc0000;
+}
+
+.belbin-block {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8e8e8;
+}
+
+.belbin-block-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0000FF;
+  margin: 0 0 20px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e8edff;
+}
+
+.belbin-statements {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
 }
 
-.question-navigation {
+.belbin-statement-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.belbin-statement-row:hover {
+  background: #f0f4ff;
+  border-color: #d0d8ff;
+}
+
+.belbin-statement-row.has-value {
+  background: #e8edff;
+  border-color: #0000FF;
+}
+
+.belbin-statement-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.4;
+}
+
+.belbin-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.belbin-points-input {
+  width: 60px;
+  padding: 8px 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  border: 2px solid #d0d0d0;
+  border-radius: 8px;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.belbin-points-input:focus {
+  outline: none;
+  border-color: #0000FF;
+  box-shadow: 0 0 0 3px rgba(0, 0, 255, 0.1);
+}
+
+.belbin-points-input::-webkit-outer-spin-button,
+.belbin-points-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.belbin-points-input {
+  -moz-appearance: textfield;
+}
+
+.belbin-input-label {
+  font-size: 0.85rem;
+  color: #666;
+  min-width: 40px;
+}
+
+.belbin-block-total {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8edff 100%);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0000FF;
+}
+
+.belbin-block-total .complete {
+  color: #00aa00;
+}
+
+.belbin-block-total .error {
+  color: #cc0000;
+}
+
+.belbin-total {
+  background: linear-gradient(135deg, #0000FF 0%, #3333FF 100%);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.belbin-total h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.belbin-submit {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #0000FF 0%, #3333FF 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 255, 0.25);
+}
+
+.belbin-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 255, 0.35);
+}
+
+.belbin-mobile {
+  display: flex;
+  flex-direction: column;
   gap: 20px;
 }
 
-.nav-button {
-  padding: 12px 24px;
-  font-size: 1rem;
-  
-  color:var(--primary-color);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.3s ease-in-out, transform 0.2s;
-}
-
-.nav-button:disabled {
-  background: #ccc;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.nav-button:hover:not(:disabled) {
-  background: linear-gradient(135deg,var(--primary-color));
-  transform: scale(1.05);
-}
-
-.question-block {
-  padding: 20px;
-  background: #f9f9fb;
-  border-radius: 10px;
-  border: 3px solid var(--primary-color);
-  transition: box-shadow 0.3s ease-in-out;
-}
-
-.question-block:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.sub-question {
-  margin-top: 15px;
-}
-
-input[type="number"] {
-  width: 100%;
-  padding: 12px;
-  font-size: 1.2rem;
-  border: 2px solid #ccc;
-  border-radius: 6px;
+.belbin-progress {
   text-align: center;
-  background: #fafafa;
-  transition: border 0.3s ease-in-out;
+  font-size: 0.9rem;
+  color: #666;
 }
 
-input[type="number"]:focus {
-  border-color: var(--primary-color);
-  outline: none;
+.belbin-progress-bar {
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  margin-top: 8px;
+  overflow: hidden;
 }
 
-button.submit-button {
-  display: block;
-  width: 100%;
-  padding: 12px 20px;
-  font-size: 1.1rem;
-  background: blue;
-  color: rgb(255, 255, 255);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-top: 20px;
-  transition: background 0.3s, transform 0.2s;
+.belbin-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0000FF, #4444FF);
+  border-radius: 10px;
+  transition: width 0.3s ease;
 }
 
-button.submit-button:hover {
-  background: linear-gradient(135deg,  var(--primary-color));
-  transform: scale(1.05);
+.belbin-statement {
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 8px;
 }
 
-.point-buttons {
+.belbin-statement .belbin-statement-text {
+  margin-bottom: 10px;
+}
+
+.belbin-points-selector {
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 6px;
   justify-content: center;
-  margin-top: 10px;
 }
 
-.point-button {
-  padding: 10px 15px;
-  font-size: 1rem;
-  border: 2px solid var(--primary-color);
-  background: #fff;
-  color: var(--primary-color);
-  border-radius: 6px;
+.belbin-point-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #0000FF;
+  background: white;
+  color: #0000FF;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s, color 0.3s;
-  margin-left: 10px;
+  transition: all 0.2s ease;
 }
 
-
-.point-button:hover {
-  background: var(--primary-color);
+.belbin-point-btn:hover:not(.disabled) {
+  background: #0000FF;
   color: white;
 }
 
-.point-button.selected {
-  background: var(--secondary-color);
+.belbin-point-btn.selected {
+  background: #0000FF;
   color: white;
-  border-color: var(--secondary-color);
+}
+
+.belbin-point-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.belbin-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.belbin-nav-btn {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.belbin-nav-btn:hover:not(:disabled) {
+  background: #0000FF;
+  color: white;
+}
+
+.belbin-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 @media (max-width: 768px) {
-  .test-container {
-    padding: 20px;
+  .belbin-container {
+    padding: 16px;
   }
 
-  .nav-button, .submit-button {
-    font-size: 1rem;
-    padding: 10px 18px;
+  .belbin-block {
+    padding: 16px;
   }
 
-  .point-buttons {
-    gap: 5px;
+  .belbin-header h1 {
+    font-size: 1.4rem;
   }
-}
-
-.mobile-navigation {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
