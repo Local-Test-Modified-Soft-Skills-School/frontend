@@ -140,7 +140,7 @@ const NotificationForm = () => {
         meta: {
           dueDate: formData.dateOfEvent,
           testId: formData.selectedTest,
-          message: formData.additionalDescription 
+          message: formData.additionalDescription
             ? `${formData.additionalDescription}\n\nTest Link: ${testLink}`
             : `Test Link: ${testLink}`,
         },
@@ -203,13 +203,17 @@ const NotificationForm = () => {
 
         <div className="form-group">
           <label>Назва</label>
-          <input
-            type="text"
-            name="nameOrArticle"
-            placeholder="Введіть назву або статтю"
-            value={formData.nameOrArticle}
-            onChange={handleInputChange}
-          />
+          <div className="input-with-counter">
+            <input
+              type="text"
+              name="nameOrArticle"
+              placeholder="Введіть назву або статтю"
+              value={formData.nameOrArticle}
+              onChange={handleInputChange}
+              maxLength={100}
+            />
+            <span className="char-counter">{100 - formData.nameOrArticle.length} символів</span>
+          </div>
         </div>
         <div className="form-group">
           <label>{formData.type === "testInvitation" ? "Кінцева дата:" : "Дата події:"}</label>
@@ -229,6 +233,7 @@ const NotificationForm = () => {
           placeholder="Пошук за ім’ям"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          maxLength={50}
         />
       </div>
 
@@ -309,12 +314,16 @@ const NotificationForm = () => {
       ) : (
         <div className="form-group">
           <label>Додатковий опис:</label>
-          <textarea
-            name="additionalDescription"
-            rows="5"
-            value={formData.additionalDescription}
-            onChange={handleInputChange}
-          />
+          <div className="input-with-counter">
+            <textarea
+              name="additionalDescription"
+              rows="5"
+              value={formData.additionalDescription}
+              onChange={handleInputChange}
+              maxLength={500}
+            />
+            <span className="char-counter">{500 - formData.additionalDescription.length} символів</span>
+          </div>
         </div>
       )}
 

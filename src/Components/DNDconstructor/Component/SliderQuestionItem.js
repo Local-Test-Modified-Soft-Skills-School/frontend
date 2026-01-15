@@ -87,6 +87,8 @@ const SliderQuestionItem = ({ characteristics, index, onDelete, onUpdate }) => {
           value={questionName}
           onChange={handleChangeQuestionName}
           size="small"
+          inputProps={{ maxLength: 300 }}
+          helperText={`${300 - questionName.length} символів залишилось`}
         />
         <IconButton onClick={() => onDelete(index)} size="small" style={{ color: '#d32f2f' }}>
           <CloseIcon />

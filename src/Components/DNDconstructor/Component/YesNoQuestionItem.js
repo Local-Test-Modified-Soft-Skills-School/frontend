@@ -90,6 +90,8 @@ const YesNoQuestionItem = ({
           value={questionName}
           onChange={(e) => setQuestionName(e.target.value)}
           size="small"
+          inputProps={{ maxLength: 300 }}
+          helperText={`${300 - questionName.length} символів залишилось`}
         />
         <IconButton onClick={() => onDelete(index)} size="small" style={{ color: '#d32f2f' }}>
           <CloseIcon />
@@ -123,8 +125,8 @@ const YesNoQuestionItem = ({
                 size="small"
                 fullWidth
                 value={yesPoints}
-                onChange={(e) => setYesPoints(Number(e.target.value))}
-                InputProps={{ inputProps: { min: 0 } }}
+                onChange={(e) => setYesPoints(Math.min(100, Math.max(0, Number(e.target.value))))}
+                InputProps={{ inputProps: { min: 0, max: 100 } }}
               />
             </Box>
 
@@ -172,8 +174,8 @@ const YesNoQuestionItem = ({
                 size="small"
                 fullWidth
                 value={noPoints}
-                onChange={(e) => setNoPoints(Number(e.target.value))}
-                InputProps={{ inputProps: { min: 0 } }}
+                onChange={(e) => setNoPoints(Math.min(100, Math.max(0, Number(e.target.value))))}
+                InputProps={{ inputProps: { min: 0, max: 100 } }}
               />
             </Box>
 

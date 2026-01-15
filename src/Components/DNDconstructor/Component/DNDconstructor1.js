@@ -326,6 +326,7 @@ function DNDconstructor() {
             placeholder="Введіть назву тесту..."
             value={testTitle}
             onChange={(e) => setTestTitle(e.target.value)}
+            maxLength={100}
           />
           
           <div className="skills-card-container">
@@ -434,24 +435,41 @@ function DNDconstructor() {
             })}
           </div>
           <div className="timer-settings">
-            <label>
-              <input
-                type="checkbox"
-                checked={isTimerEnabled}
-                onChange={(e) => setIsTimerEnabled(e.target.checked)}
-              />
-              Таймер
-            </label>
+            <div className="timer-header">
+              <div className="timer-title-section">
+                <div className="timer-icon">⏱</div>
+                <div className="timer-title-text">
+                  <h4>Таймер тесту</h4>
+                  <p>Обмежте час на проходження</p>
+                </div>
+              </div>
+              <label className="toggle-switch">
+                <input
+                  type="checkbox"
+                  checked={isTimerEnabled}
+                  onChange={(e) => setIsTimerEnabled(e.target.checked)}
+                />
+                <span className="toggle-slider"></span>
+              </label>
+            </div>
 
             {isTimerEnabled && (
-              <div>
-                <label>Ліміт у часі (в хвилинах):</label>
-                <input
-                  type="number"
-                  value={timerValue}
-                  onChange={(e) => setTimerValue(Number(e.target.value))}
-                  min="1"
-                />
+              <div className="timer-input-section">
+                <label>Ліміт часу:</label>
+                <div className="timer-input-wrapper">
+                  <input
+                    type="number"
+                    value={timerValue}
+                    onChange={(e) => {
+                      const value = Math.min(1440, Math.max(1, Number(e.target.value)));
+                      setTimerValue(value);
+                    }}
+                    min="1"
+                    max="1440"
+                  />
+                  <span className="timer-unit">хвилин</span>
+                </div>
+                <span className="timer-hint">Максимум 1440 хв (24 год)</span>
               </div>
             )}
           </div>

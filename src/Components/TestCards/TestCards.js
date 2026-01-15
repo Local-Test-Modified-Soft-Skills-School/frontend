@@ -126,8 +126,6 @@ export default function TestCards() {
             <div className="firstCard" key={test.id}>
               <Card
                 style={{
-                  width: "23rem",
-                  height: "36.5rem",
                   backgroundColor: "white",
                 }}
               >

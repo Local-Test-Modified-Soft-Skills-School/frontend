@@ -44,6 +44,25 @@
   transition: all 0.3s ease;
 }
 
+.input-with-counter {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+
+.input-with-counter input,
+.input-with-counter textarea {
+  width: 100%;
+}
+
+.char-counter {
+  font-size: 12px;
+  color: #888;
+  text-align: right;
+  padding-right: 4px;
+}
+
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
@@ -54,19 +73,35 @@
 }
 
 .form-group select {
-  background-color: #2f49d1;
-  color: white;
+  background-color: #f8f9fb;
+  color: #1a1a1a;
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='20,50 70,100 120,50' fill='none' stroke='white' stroke-width='20'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='20,50 70,100 120,50' fill='none' stroke='%232f49d1' stroke-width='20'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 14px;
   padding-right: 40px;
+  font-weight: 600;
+  border: 2px solid #2f49d1;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: #2f49d1;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(47, 73, 209, 0.15);
+}
+
+.form-group select option {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  padding: 12px;
 }
 
 .form-group select:hover {
-  background-color: #2439a8;
+  border-color: #2439a8;
+  background-color: #fff;
 }
 
 .form-group textarea {
