@@ -9,6 +9,8 @@ import PrivateRoute from "./PrivateRoute";
 import AdminRoute from "./AdminRoute";
 import './global.css';
 
+import './config/axiosConfig';
+
 import BelbinTest from "./Components/BelbinTest/BelbinTest.js";
 import BelbinResult from "./Components/BelbinTest/BelbinResult.js";
 import DNDconstructor1 from "./Components/DNDconstructor/Component/DNDconstructor1.js"
@@ -22,7 +24,7 @@ import { NotificationsProvider } from "./Components/Notifications/NotificationsC
 
 import AdminPage from "./Pages/AdminPage";
 import TestPage from "./Pages/TestPage";
-import NotFoundPage from './Pages/NotFoundPage'; 
+import NotFoundPage from './Pages/NotFoundPage';
 
 function App() {
   return (
