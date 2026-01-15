@@ -43,6 +43,7 @@ function DNDconstructor() {
   );
   const [isTimerEnabled, setIsTimerEnabled] = useState(false);
   const [timerValue, setTimerValue] = useState(0);
+  const [testDescription, setTestDescription] = useState("");
 
   const addItem = (newItem) => {
     const updatedItems = [...items, { ...newItem, id: Math.random() }];
@@ -159,6 +160,7 @@ function DNDconstructor() {
 
       const testData = {
         title: testTitle,
+        description: testDescription,
         questions: questionIds,
         timer: isTimerEnabled ? timerValue * 60 : 0
       };
@@ -180,6 +182,7 @@ function DNDconstructor() {
       localStorage.removeItem("dnd-items");
       setItems([]);
       setTestTitle("");
+      setTestDescription("");
       setIsTimerEnabled(false);
       setTimerValue(0);
     } catch (error) {
@@ -328,6 +331,18 @@ function DNDconstructor() {
             onChange={(e) => setTestTitle(e.target.value)}
             maxLength={100}
           />
+          
+          <div className="test_description_container">
+            <textarea
+              className="test_description"
+              placeholder="Опис тесту (буде відображатись на головній сторінці)..."
+              value={testDescription}
+              onChange={(e) => setTestDescription(e.target.value)}
+              maxLength={500}
+              rows={3}
+            />
+            <span className="char-counter">{testDescription.length}/500</span>
+          </div>
           
           <div className="skills-card-container">
             <div className="skills-card-header">
