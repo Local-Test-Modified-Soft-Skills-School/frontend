@@ -188,18 +188,110 @@ select.custom-select {
 @media (max-width: 768px) {
     .all_users {
         padding: 16px;
+        border-radius: 14px;
     }
 
     .all_users h1 {
-        font-size: 22px;
+        font-size: 20px;
+        margin-bottom: 16px !important;
+    }
+
+    .a_usercard {
+        border-radius: 14px !important;
+        margin-bottom: 12px;
+    }
+
+    .a_usercard .card-body {
+        padding: 16px;
     }
 
     .a_usercard .card-img-top {
         width: 60px !important;
         height: 60px !important;
+        margin-top: 16px;
+    }
+
+    .a_usercard .card-title {
+        font-size: 16px;
+    }
+
+    .a_usercard .card-text {
+        font-size: 13px;
+    }
+
+    .user_edit {
+        width: 100%;
+        padding: 10px 20px !important;
+        font-size: 14px !important;
     }
 
     .custom-select {
-        margin-bottom: 12px;
+        margin-bottom: 10px;
+        padding: 10px 36px 10px 14px !important;
+        font-size: 14px;
+        border-radius: 10px !important;
+    }
+
+    .form-control {
+        padding: 10px 14px !important;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .pagination_ {
+        margin-top: 20px;
+    }
+
+    .pagination_ .page-item .page-link {
+        padding: 8px 12px;
+        font-size: 14px;
+        margin: 0 2px;
+    }
+
+    .modalHeader {
+        padding: 14px 16px !important;
+    }
+
+    .modalBody {
+        padding: 16px !important;
+    }
+
+    .modalBody .form-label {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .modalBody .form-control,
+    .modalBody .form-select {
+        padding: 10px 14px !important;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .all_users {
+        padding: 12px;
+    }
+
+    .all_users h1 {
+        font-size: 18px;
+    }
+
+    .a_usercard .card-img-top {
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    .a_usercard .card-title {
+        font-size: 15px;
+    }
+
+    .a_usercard .card-text {
+        font-size: 12px;
+    }
+
+    .pagination_ .page-item .page-link {
+        padding: 6px 10px;
+        font-size: 13px;
     }
 }
