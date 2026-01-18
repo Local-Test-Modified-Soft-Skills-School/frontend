@@ -208,40 +208,72 @@ const EmotionalIntelligenceResults = () => {
             <div className="results-layout">
               <div className="radar-chart-wrapper">
                 <h3>Графік результатів:</h3>
-                <div style={{ width: "100%", height: 400 }}>
+                <div style={{ width: "100%", height: 500 }}>
                   <ResponsiveContainer>
                     <RadarChart
                       data={Object.entries(data[activeDate]).map(([id, value]) => ({
                         characteristic: formatTitle(characteristicTitles[id] || id),
                         value: value,
                       }))}
+                      margin={{ top: 70, right: 80, bottom: 40, left: 80 }}
                     >
                       <PolarGrid />
                       <PolarAngleAxis
                         dataKey="characteristic"
-                        tick={({ payload, x, y, textAnchor }) => (
-                          <text
-                            x={x}
-                            y={y}
-                            textAnchor={textAnchor}
-                            fill="#666"
-                            fontSize={14}
-                          >
-                            {payload.value.split('\n').map((line, index) => (
-                              <tspan key={index} x={x} dy={index === 0 ? 0 : 14}>
-                                {line}
-                              </tspan>
-                            ))}
-                          </text>
-                        )}
+                        tick={({ payload, x, y, textAnchor, index }) => {
+                          const lines = payload.value.split('\n');
+                          const angle = (index * 360) / Object.keys(data[activeDate]).length;
+                          
+                          let offsetX = 0;
+                          let offsetY = 0;
+                          
+                          if (angle >= 0 && angle < 45) {
+                            offsetY = -10;
+                          } else if (angle >= 45 && angle < 135) {
+                            offsetX = 10;
+                          } else if (angle >= 135 && angle < 225) {
+                            offsetY = 10;
+                          } else if (angle >= 225 && angle < 315) {
+                            offsetX = -10;
+                          } else {
+                            offsetY = -10;
+                          }
+
+                          return (
+                            <text
+                              x={x + offsetX}
+                              y={y + offsetY}
+                              textAnchor={textAnchor}
+                              fill="#333"
+                              fontSize={12}
+                              fontWeight="500"
+                            >
+                              {lines.map((line, lineIndex) => (
+                                <tspan 
+                                  key={lineIndex} 
+                                  x={x + offsetX} 
+                                  dy={lineIndex === 0 ? 0 : 13}
+                                >
+                                  {line}
+                                </tspan>
+                              ))}
+                            </text>
+                          );
+                        }}
                       />
-                      <PolarRadiusAxis angle={30} domain={[0, 18]} />
+                      <PolarRadiusAxis 
+                        angle={90} 
+                        domain={[0, 18]} 
+                        tick={{ fill: '#666', fontSize: 11 }}
+                        tickCount={7}
+                      />
                       <Radar
-                        name="EI Score"
+                        name="Оцінка"
                         dataKey="value"
                         stroke="#84aefc"
                         fill="#84aefc"
                         fillOpacity={0.6}
+                        strokeWidth={2}
                       />
                       <Tooltip />
                     </RadarChart>

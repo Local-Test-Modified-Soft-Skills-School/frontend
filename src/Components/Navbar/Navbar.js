@@ -49,7 +49,41 @@ const handleUnreadCountChange = useCallback(
     <div className="navbar_main">
       <Navbar expand="lg" className="bg-body-tertiary navbar text-center">
         <Container fluid>
-          <Navbar.Toggle aria-controls="navbarScroll" />
+          <Navbar.Toggle aria-controls="navbarScroll" className="navbar-toggler" />
+          
+          {isLoggedIn && (
+            <div className="navbar-icons-mobile">
+              <div
+                className="notification"
+                onClick={openSidebar}
+                style={{ position: "relative" }}
+              >
+                <img
+                  id="notification-icon"
+                  src={NotificationIcon}
+                  alt="Notification Icon"
+                />
+                {unreadCount > 0 && (
+                  <span className="notification-badge">{unreadCount}</span>
+                )}
+              </div>
+              <div
+                className="user-profile"
+                onClick={() => (window.location.href = "/profile")}
+                style={{ cursor: "pointer" }}
+              >
+                <img
+                  style={{
+                    width: "50px",
+                    backgroundColor: "white",
+                  }}
+                  src={UserIcon}
+                  alt="User Icon"
+                />
+              </div>
+            </div>
+          )}
+
           <Navbar.Collapse id="navbarScroll">
             <Nav
               className="me-auto my-2 my-lg-0"
@@ -62,27 +96,25 @@ const handleUnreadCountChange = useCallback(
                 </Nav.Link>
               )}
               {isAdmin && (
-  <NavDropdown
-    className="navbar_link"
-    title="Адмін"
-    id="navbarScrollingDropdown"
-  >
-    <NavDropdown.Item href="/adminpanel">
-      Адмін Панель
-    </NavDropdown.Item>
+                <NavDropdown
+                  className="navbar_link"
+                  title="Адмін"
+                  id="navbarScrollingDropdown"
+                >
+                  <NavDropdown.Item href="/adminpanel">
+                    Адмін Панель
+                  </NavDropdown.Item>
 
-    <div className="desktop-only">
-      <NavDropdown.Item href="/test_constructor">
-        Конструктор
-      </NavDropdown.Item>
-      <NavDropdown.Item href="/adminnotifications">
-      Адмін Нотифікації
-    </NavDropdown.Item>
-    </div>
-
-  
-  </NavDropdown>
-)}
+                  <div className="desktop-only">
+                    <NavDropdown.Item href="/test_constructor">
+                      Конструктор
+                    </NavDropdown.Item>
+                    <NavDropdown.Item href="/adminnotifications">
+                      Адмін Нотифікації
+                    </NavDropdown.Item>
+                  </div>
+                </NavDropdown>
+              )}
 
               {!isLoggedIn && (
                 <>
@@ -94,51 +126,58 @@ const handleUnreadCountChange = useCallback(
                   </Nav.Link>
                 </>
               )}
-            </Nav>
-          </Navbar.Collapse>
-          <Navbar.Collapse className="justify-content-end">
-            {isLoggedIn && (
-              <>
-                <div
-                  className="notification"
-                  onClick={openSidebar}
-                  style={{ position: "relative" }}
-                >
-                  <img
-                    id="notification-icon"
-                    src={NotificationIcon}
-                    alt="Notification Icon"
-                  />
-                  {unreadCount > 0 && (
-                    <span className="notification-badge">{unreadCount}</span>
-                  )}
-                </div>
-                <div
-                  className="user-profile"
-                  onClick={() => (window.location.href = "/profile")}
-                  style={{ cursor: "pointer", marginRight: "10px" }}
-                >
-                  <img
-                    style={{
-                      width: "50px",
-               
-                      backgroundColor: "white",
-                    }}
-                    src={UserIcon}
-                    alt="User Icon"
-                  />
-                </div>
-
+              
+              {isLoggedIn && (
                 <Nav.Link
-                  className="navbar_link_end"
+                  className="navbar_link navbar_link_logout_mobile"
                   onClick={handleLogout}
-                  style={{ width: "85px", backgroundColor: "white" }}
                 >
                   Вийти
                 </Nav.Link>
-              </>
-            )}
+              )}
+            </Nav>
           </Navbar.Collapse>
+
+          {isLoggedIn && (
+            <div className="navbar-icons-desktop">
+              <div
+                className="notification"
+                onClick={openSidebar}
+                style={{ position: "relative" }}
+              >
+                <img
+                  id="notification-icon"
+                  src={NotificationIcon}
+                  alt="Notification Icon"
+                />
+                {unreadCount > 0 && (
+                  <span className="notification-badge">{unreadCount}</span>
+                )}
+              </div>
+              <div
+                className="user-profile"
+                onClick={() => (window.location.href = "/profile")}
+                style={{ cursor: "pointer", marginRight: "10px" }}
+              >
+                <img
+                  style={{
+                    width: "50px",
+                    backgroundColor: "white",
+                  }}
+                  src={UserIcon}
+                  alt="User Icon"
+                />
+              </div>
+
+              <Nav.Link
+                className="navbar_link_end"
+                onClick={handleLogout}
+                style={{ width: "85px", backgroundColor: "white" }}
+              >
+                Вийти
+              </Nav.Link>
+            </div>
+          )}
         </Container>
       </Navbar>
       <NotificationSidebar
