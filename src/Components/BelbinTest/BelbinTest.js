@@ -268,24 +268,38 @@ const BelbinTest = () => {
                   
                   <div className="belbin-statements">
                     {question.subQuestions.map((subQuestion, subIndex) => {
-                      const hasValue = subQuestion.points !== undefined && subQuestion.points > 0;
+                      const currentValue = subQuestion.points || 0;
+                      const currentTotal = question.subQuestions.reduce((sum, sq) => sum + (sq.points || 0), 0);
+                      const previousValue = subQuestion.points || 0;
+                      const remainingPoints = 10 - currentTotal + previousValue;
+                      const scoredSubQuestions = question.subQuestions.filter(sq => sq.points !== undefined && sq.points > 0).length;
+                      
+                      const canIncrement = remainingPoints > 0 && (currentValue > 0 || scoredSubQuestions < 4);
+                      const canDecrement = currentValue > 0;
                       
                       return (
-                        <div className={`belbin-statement-row ${hasValue ? 'has-value' : ''}`} key={subIndex}>
+                        <div className={`belbin-statement-row ${currentValue > 0 ? 'has-value' : ''}`} key={subIndex}>
                           <div className="belbin-statement-text">
                             {subQuestion.text || `Твердження ${subIndex + 1}`}
                           </div>
-                          <div className="belbin-input-wrapper">
-                            <input
-                              type="number"
-                              className="belbin-points-input"
-                              value={subQuestion.points || 0}
-                              min="0"
-                              max="10"
-                              onChange={(e) =>
-                                handleChangePoints(index, subIndex, parseInt(e.target.value) || 0)
-                              }
-                            />
+                          <div className="belbin-points-controls">
+                            <button
+                              className="belbin-points-btn"
+                              onClick={() => handleChangePoints(index, subIndex, Math.max(0, currentValue - 1))}
+                              disabled={!canDecrement}
+                              type="button"
+                            >
+                              −
+                            </button>
+                            <span className="belbin-points-value">{currentValue}</span>
+                            <button
+                              className="belbin-points-btn"
+                              onClick={() => handleChangePoints(index, subIndex, currentValue + 1)}
+                              disabled={!canIncrement}
+                              type="button"
+                            >
+                              +
+                            </button>
                             <span className="belbin-input-label">балів</span>
                           </div>
                         </div>

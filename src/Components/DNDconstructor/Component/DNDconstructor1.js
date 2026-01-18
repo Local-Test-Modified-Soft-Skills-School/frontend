@@ -324,13 +324,16 @@ function DNDconstructor() {
         </aside>
 
         <main className="main-content">
-          <input
-            className="test_name"
-            placeholder="Введіть назву тесту..."
-            value={testTitle}
-            onChange={(e) => setTestTitle(e.target.value)}
-            maxLength={100}
-          />
+          <div className="test_description_container">
+            <input
+              className="test_name"
+              placeholder="Введіть назву тесту..."
+              value={testTitle}
+              onChange={(e) => setTestTitle(e.target.value)}
+              maxLength={100}
+            />
+            <span className="char-counter">{100 - testTitle.length} символів</span>
+          </div>
           
           <div className="test_description_container">
             <textarea
@@ -341,7 +344,7 @@ function DNDconstructor() {
               maxLength={500}
               rows={3}
             />
-            <span className="char-counter">{testDescription.length}/500</span>
+            <span className="char-counter">{500 - testDescription.length} символів</span>
           </div>
           
           <div className="skills-card-container">

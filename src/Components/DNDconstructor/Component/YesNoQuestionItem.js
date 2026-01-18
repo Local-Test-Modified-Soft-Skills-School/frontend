@@ -91,7 +91,7 @@ const YesNoQuestionItem = ({
           onChange={(e) => setQuestionName(e.target.value)}
           size="small"
           inputProps={{ maxLength: 300 }}
-          helperText={`${300 - questionName.length} символів залишилось`}
+          helperText={`${300 - questionName.length} символів`}
         />
         <IconButton onClick={() => onDelete(index)} size="small" style={{ color: '#d32f2f' }}>
           <CloseIcon />
