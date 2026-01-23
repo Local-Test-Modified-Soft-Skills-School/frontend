@@ -26,7 +26,13 @@ function UserList() {
 
   const [showModal, setShowModal] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState("");
+  const [toastVariant, setToastVariant] = useState("success");
   const [currentUser, setCurrentUser] = useState({});
+
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [userToDelete, setUserToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [directionOptions] = useState([
     "Web-programming",
@@ -125,11 +131,50 @@ function UserList() {
         }
       );
       setShowModal(false);
+      setToastMessage("Користувача успішно оновлено!");
+      setToastVariant("success");
       setShowToast(true);
       fetchUsers(authToken);
     } catch (error) {
       console.error("Error updating user:", error);
     }
+  };
+
+  const handleDeleteClick = (user) => {
+    setUserToDelete(user);
+    setShowDeleteModal(true);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!userToDelete) return;
+    
+    const authToken = localStorage.getItem("authToken");
+    setIsDeleting(true);
+    
+    try {
+      await axios.delete(API.USERS.BY_ID(userToDelete._id), {
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
+      
+      setShowDeleteModal(false);
+      setUserToDelete(null);
+      setToastMessage("Користувача успішно видалено!");
+      setToastVariant("success");
+      setShowToast(true);
+      fetchUsers(authToken);
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      setToastMessage("Помилка при видаленні користувача");
+      setToastVariant("danger");
+      setShowToast(true);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const handleDeleteCancel = () => {
+    setShowDeleteModal(false);
+    setUserToDelete(null);
   };
 
   const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
@@ -178,7 +223,7 @@ function UserList() {
         <Col md={4}>
           <Form.Control
             type="text"
-            placeholder="Пошук за ім’ям або поштою"
+            placeholder="Пошук за ім'ям або поштою"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -197,13 +242,22 @@ function UserList() {
                 <Card.Text>Пошта: {user.email}</Card.Text>
                 <Card.Text>Напрямок: {user.direction}</Card.Text>
                 <Card.Text>Курс: {user.course}</Card.Text>
-                <Button
-                  className="user_edit"
-                  variant="primary"
-                  onClick={() => handleEditClick(user)}
-                >
-                  Редагувати
-                </Button>
+                <div className="user_actions">
+                  <Button
+                    className="user_edit"
+                    variant="primary"
+                    onClick={() => handleEditClick(user)}
+                  >
+                    Редагувати
+                  </Button>
+                  <Button
+                    className="user_delete"
+                    variant="danger"
+                    onClick={() => handleDeleteClick(user)}
+                  >
+                    Видалити
+                  </Button>
+                </div>
               </Card.Body>
             </Card>
           </Col>
@@ -295,6 +349,36 @@ function UserList() {
         </Modal.Body>
       </Modal>
 
+      <Modal show={showDeleteModal} onHide={handleDeleteCancel} centered>
+        <Modal.Header className="modalHeader deleteModalHeader" closeButton>
+          <Modal.Title>Підтвердження видалення</Modal.Title>
+        </Modal.Header>
+        <Modal.Body className="modalBody deleteModalBody">
+          <p>
+            Ви впевнені, що хочете видалити користувача{" "}
+            <strong>
+              {userToDelete?.firstName} {userToDelete?.lastName}
+            </strong>
+            ?
+          </p>
+          <p className="delete-warning">
+            Цю дію неможливо скасувати. Усі дані користувача буде втрачено.
+          </p>
+        </Modal.Body>
+        <Modal.Footer className="deleteModalFooter">
+          <Button variant="secondary" onClick={handleDeleteCancel}>
+            Скасувати
+          </Button>
+          <Button
+            variant="danger"
+            onClick={handleDeleteConfirm}
+            disabled={isDeleting}
+          >
+            {isDeleting ? "Видалення..." : "Видалити"}
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
       <Toast
         onClose={() => setShowToast(false)}
         show={showToast}
@@ -305,13 +389,18 @@ function UserList() {
           top: 20,
           right: 20,
           zIndex: 1000,
-          backgroundColor: "#dff0d8",
+          backgroundColor: toastVariant === "success" ? "#dff0d8" : "#f8d7da",
         }}
       >
-        <Toast.Header style={{ backgroundColor: "#5cb85c", color: "white" }}>
-          <strong className="me-auto">Користувача оновлено</strong>
+        <Toast.Header style={{ 
+          backgroundColor: toastVariant === "success" ? "#5cb85c" : "#dc3545", 
+          color: "white" 
+        }}>
+          <strong className="me-auto">
+            {toastVariant === "success" ? "Успішно" : "Помилка"}
+          </strong>
         </Toast.Header>
-        <Toast.Body>Користувача успішно оновлено!</Toast.Body>
+        <Toast.Body>{toastMessage}</Toast.Body>
       </Toast>
     </>
   );

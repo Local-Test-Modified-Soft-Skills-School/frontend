@@ -1,14 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Form, Button, Toast } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from 'react-redux';
-import { registerUser } from '../../Redux/Actions/userActions.js';
+import { useDispatch, useSelector } from 'react-redux';
+import { registerUser, loginUser } from '../../Redux/Actions/userActions.js';
 import "./Registration.css";
 
 function RegistrationForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { userInfo } = useSelector((state) => state.auth);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
+
+  useEffect(() => {
+    if (userInfo) {
+      navigate('/');
+    }
+  }, [userInfo, navigate]);
   const [showErrorToast, setShowErrorToast] = useState(false);
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
@@ -43,10 +50,16 @@ function RegistrationForm() {
         course: parseInt(formData.course, 10),
         direction: formData.direction,
       }));
+
+      await dispatch(loginUser({
+        email: formData.email,
+        password: formData.password
+      }));
+
       setShowSuccessToast(true);
       setTimeout(() => {
-        navigate("/login?redirect=registration");
-      }, 3000);
+        navigate("/");
+      }, 2000);
     } catch (error) {
       console.error(error);
       if (error.response && error.response.status === 409) {
