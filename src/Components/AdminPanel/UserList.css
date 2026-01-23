@@ -74,6 +74,68 @@
     box-shadow: 0 4px 12px rgba(47, 73, 209, 0.3);
 }
 
+.user_actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.user_delete {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 10px !important;
+    padding: 10px 24px !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+}
+
+.user_delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    background: linear-gradient(135deg, #c82333 0%, #bd2130 100%) !important;
+}
+
+.deleteModalHeader {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+}
+
+.deleteModalBody {
+    text-align: center;
+}
+
+.deleteModalBody p {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.delete-warning {
+    color: #dc3545;
+    font-size: 14px !important;
+    font-weight: 500;
+}
+
+.deleteModalFooter {
+    justify-content: center;
+    gap: 12px;
+    border-top: 1px solid #e8e8e8;
+    padding: 16px !important;
+}
+
+.deleteModalFooter .btn-secondary {
+    border-radius: 10px !important;
+    padding: 10px 24px !important;
+}
+
+.deleteModalFooter .btn-danger {
+    border-radius: 10px !important;
+    padding: 10px 24px !important;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    border: none !important;
+}
+
 .custom-select,
 .form-select.custom-select,
 select.custom-select {
