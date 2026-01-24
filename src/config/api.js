@@ -40,6 +40,7 @@ export const API = {
         BY_ID: (id) => `${API_BASE_URL}/notifications/${id}`,
         USER_NOTIFICATIONS: `${API_BASE_URL}/notifications/user-notifications`,
         STREAM: `${API_BASE_URL}/notifications/stream`,
+        FOCUS_GROUP: `${API_BASE_URL}/notifications/focus-group`,
     },
 };
 
