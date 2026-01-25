@@ -12,13 +12,22 @@ import RoleManager from './RoleManager.js';
 import { usePermission } from '../../contexts/PermissionsContext';
 
 function PanelTabs() {
-  const [activeKey, setActiveKey] = useState(null); 
-  
-  const canManageSkills = usePermission("soft-skills:create") || usePermission("soft-skills:update");
-  const canViewCharacteristics = usePermission("characteristics:list") || usePermission("characteristics:create");
+  const [activeKey, setActiveKey] = useState(null);
+
+  const canCreateSkills = usePermission("soft-skills:create");
+  const canUpdateSkills = usePermission("soft-skills:update");
+  const canListCharacteristics = usePermission("characteristics:list");
+  const canCreateCharacteristics = usePermission("characteristics:create");
   const canViewUsers = usePermission("users:list");
-  const canViewTests = usePermission("tests:list") || usePermission("tests:create");
-  const canManageRoles = usePermission("roles:list") || usePermission("roles:create");
+  const canListTests = usePermission("tests:list");
+  const canCreateTests = usePermission("tests:create");
+  const canListRoles = usePermission("roles:list");
+  const canCreateRoles = usePermission("roles:create");
+
+  const canManageSkills = canCreateSkills || canUpdateSkills;
+  const canViewCharacteristics = canListCharacteristics || canCreateCharacteristics;
+  const canViewTests = canListTests || canCreateTests;
+  const canManageRoles = canListRoles || canCreateRoles;
 
   return (
     <div className='adm_nav' style={{ padding: '40px' }}>

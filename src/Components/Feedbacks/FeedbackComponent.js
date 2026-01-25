@@ -163,13 +163,13 @@ const FeedbackSection = ({ testId, targetUserId }) => {
             setShowSuccess(true);
             setTimeout(() => setShowSuccess(false), 3000);
 
+
             if (canList) {
                 fetchFeedbacks();
             }
         } catch (err) {
             console.error("Error saving feedback:", err);
             if (err.response?.status === 403) {
-                setCanCreate(false);
                 setError("У вас немає права на створення відгуків");
             } else {
                 setError("Помилка при збереженні відгуку");
@@ -234,7 +234,7 @@ const FeedbackSection = ({ testId, targetUserId }) => {
                     <form onSubmit={handleSubmit} className="feedback-form">
                         {editingFeedback && (
                             <div className="editing-notice">
-                                ✏️ Редагування відгуку
+                                Редагування відгуку
                                 <button type="button" className="cancel-edit-btn" onClick={handleCancelEdit}>
                                     Скасувати
                                 </button>
