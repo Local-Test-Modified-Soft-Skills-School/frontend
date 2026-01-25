@@ -1,4 +1,4 @@
-import { useLocation, useParams } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { API } from '../../config/api';
 import {
@@ -6,10 +6,8 @@ import {
 } from 'recharts';
 import './CriticalThinking.css';
 import { fetchWithRetry, getErrorMessage } from '../../utils/apiRetry';
-import FeedbackSection from '../Feedbacks/FeedbackComponent';
 
 const CriticalThinkingResults = () => {
-  const { userId: targetUserId } = useParams();
   const [data, setData] = useState({});
   const [dates, setDates] = useState([]);
   const [activeDate, setActiveDate] = useState('');
@@ -220,10 +218,6 @@ const CriticalThinkingResults = () => {
       ) : hasFetched ? (
         <p>Щоб переглянути результати, спочатку потрібно пройти тест.</p>
       ) : null}
-
-      {hasFetched && pieData.length > 0 && (
-        <FeedbackSection testId="683335f246830d764b292356" targetUserId={targetUserId} />
-      )}
     </div>
   );
 };

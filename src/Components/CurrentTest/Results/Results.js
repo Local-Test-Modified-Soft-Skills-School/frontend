@@ -3,7 +3,6 @@ import { useLocation, useParams } from "react-router-dom";
 import axios from "axios";
 import { API } from "../../../config/api";
 import "./Results.css";
-import FeedbackSection from "../../Feedbacks/FeedbackComponent";
 
 const ResultPage = () => {
   const { id } = useParams();
@@ -91,8 +90,6 @@ const ResultPage = () => {
       ) : (
         <p className="no-results">Характеристики недоступні.</p>
       )}
-
-      <FeedbackSection testId={id} targetUserId={localStorage.getItem("userId")} />
     </div>
   );
 };
