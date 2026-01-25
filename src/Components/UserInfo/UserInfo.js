@@ -1,10 +1,12 @@
 import "./UserInfo.css";
 import avatar from "../../Assets/Images/avatar.png";
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { getUserInfo } from '../../Redux/Actions/userActions.js';
+import axios from "axios";
+import { API } from "../../config/api";
 
-export default function UserInfo() {
+export default function UserInfo({ userId }) {
   const Skeleton = () => (
     <div className="skeleton-container">
       <div className="skeleton-avatar"></div>
@@ -15,17 +17,36 @@ export default function UserInfo() {
   );
 
   const dispatch = useDispatch();
-  const userInfo = useSelector((state) => state.auth.userInfo);
+  const currentUserInfo = useSelector((state) => state.auth.userInfo);
   const isLoading = useSelector((state) => state.auth.loading);
+  const [studentInfo, setStudentInfo] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!userInfo) {
+    if (userId) {
+      setLoading(true);
+      const authToken = localStorage.getItem("authToken");
+      axios
+        .get(API.USERS.BY_ID(userId), {
+          headers: { Authorization: `Bearer ${authToken}` },
+        })
+        .then((response) => {
+          setStudentInfo(response.data);
+          setLoading(false);
+        })
+        .catch((error) => {
+          console.error("Error fetching student info:", error);
+          setLoading(false);
+        });
+    } else if (!currentUserInfo) {
       dispatch(getUserInfo());
     }
-  }, [dispatch, userInfo]);
-  
+  }, [dispatch, currentUserInfo, userId]);
 
-  if (isLoading || !userInfo) {
+  const userInfo = userId ? studentInfo : currentUserInfo;
+  const isLoadingData = userId ? loading : isLoading;
+
+  if (isLoadingData || !userInfo) {
     return <Skeleton />;
   }
 
@@ -65,7 +86,7 @@ export default function UserInfo() {
                   </div>
                 </div>
               </div>
-            </div> 
+            </div>
           </div>
         </div>
       </div>

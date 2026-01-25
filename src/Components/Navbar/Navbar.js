@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { logout, getUserInfo } from "../../Redux/Actions/userActions";
+import { usePermission } from "../../contexts/PermissionsContext";
 import "./Navbar.css";
 import NotificationSidebar from "../Notifications/Notifications";
 import UserIcon from "../../Assets/Images/UserIcon.png";
@@ -16,7 +17,18 @@ const NavbarMain = () => {
   const { userInfo } = useSelector((state) => state.auth);
   const storedToken = localStorage.getItem("authToken");
   const isLoggedIn = Boolean(userInfo?.token || storedToken);
-    const isAdmin = userInfo?.role === "ADMIN";
+  
+  const canListUsers = usePermission("users:list");
+  const canListRoles = usePermission("roles:list");
+  const canCreateSoftSkills = usePermission("soft-skills:create");
+  const canListTests = usePermission("tests:list");
+  const canCreateTests = usePermission("tests:create");
+  const canCreateNotifications = usePermission("notifications:create");
+  
+  const canAccessAdminPanel = canListUsers || canListRoles || canCreateSoftSkills || canListTests;
+  const canAccessTestConstructor = canCreateTests;
+  const showAdminMenu = canAccessAdminPanel || canAccessTestConstructor || canCreateNotifications;
+
 
   const [isSidebarVisible, setIsSidebarVisible] = useState(false);
   const { unreadCount } = useNotifications();
@@ -26,12 +38,12 @@ const NavbarMain = () => {
 
   const { setUnreadCount } = useNotifications();
 
-const handleUnreadCountChange = useCallback(
-  (count) => {
-    setUnreadCount(count);
-  },
-  [setUnreadCount]
-);
+  const handleUnreadCountChange = useCallback(
+    (count) => {
+      setUnreadCount(count);
+    },
+    [setUnreadCount]
+  );
 
 
   const handleLogout = useCallback(() => {
@@ -43,14 +55,14 @@ const handleUnreadCountChange = useCallback(
       dispatch(getUserInfo());
     }
   }, [dispatch, isLoggedIn, userInfo]);
-  
+
 
   return (
     <div className="navbar_main">
       <Navbar expand="lg" className="bg-body-tertiary navbar text-center">
         <Container fluid>
           <Navbar.Toggle aria-controls="navbarScroll" className="navbar-toggler" />
-          
+
           {isLoggedIn && (
             <div className="navbar-icons-mobile">
               <div
@@ -95,21 +107,27 @@ const handleUnreadCountChange = useCallback(
                   Головна
                 </Nav.Link>
               )}
-              {isAdmin && (
+              {showAdminMenu && (
                 <NavDropdown
                   className="navbar_link"
                   title="Адмін"
                   id="navbarScrollingDropdown"
                 >
-                  <NavDropdown.Item href="/adminpanel">
-                    Адмін Панель
-                  </NavDropdown.Item>
-                  <NavDropdown.Item href="/test_constructor">
-                    Конструктор
-                  </NavDropdown.Item>
-                  <NavDropdown.Item href="/adminnotifications">
-                    Адмін Нотифікації
-                  </NavDropdown.Item>
+                  {canAccessAdminPanel && (
+                    <NavDropdown.Item href="/adminpanel">
+                      Адмін Панель
+                    </NavDropdown.Item>
+                  )}
+                  {canAccessTestConstructor && (
+                    <NavDropdown.Item href="/test_constructor">
+                      Конструктор
+                    </NavDropdown.Item>
+                  )}
+                  {canCreateNotifications && (
+                    <NavDropdown.Item href="/adminnotifications">
+                      Адмін Нотифікації
+                    </NavDropdown.Item>
+                  )}
                 </NavDropdown>
               )}
 
@@ -123,7 +141,7 @@ const handleUnreadCountChange = useCallback(
                   </Nav.Link>
                 </>
               )}
-              
+
               {isLoggedIn && (
                 <Nav.Link
                   className="navbar_link navbar_link_logout_mobile"
