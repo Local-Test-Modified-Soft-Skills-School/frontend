@@ -1,11 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { API } from "../../config/api";
-import { usePermission } from "../../contexts/PermissionsContext";
 import "./AdminNotifications.css";
 
 const NotificationForm = () => {
-  const canCreateNotifications = usePermission("notifications:create");
-  
   const [users, setUsers] = useState([]);
   const [addedUsers, setAddedUsers] = useState([]);
   const [search, setSearch] = useState("");
