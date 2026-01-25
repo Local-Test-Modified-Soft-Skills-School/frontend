@@ -10,15 +10,6 @@ const NotificationForm = () => {
   const [addedUsers, setAddedUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [tests, setTests] = useState([]);
-  const [softSkills, setSoftSkills] = useState([]);
-  const [characteristics, setCharacteristics] = useState([]);
-  const [selectedSoftSkills, setSelectedSoftSkills] = useState([]);
-  const [selectedCharacteristics, setSelectedCharacteristics] = useState([]);
-  const [selectionType, setSelectionType] = useState("softSkills");
-  const [focusGroupCount, setFocusGroupCount] = useState(10);
-  const [showFocusGroupModal, setShowFocusGroupModal] = useState(false);
-  const [recommendedUsers, setRecommendedUsers] = useState([]);
-  const [loadingFocusGroup, setLoadingFocusGroup] = useState(false);
   const [formData, setFormData] = useState({
     type: "testInvitation",
     nameOrArticle: "",
@@ -89,54 +80,6 @@ const NotificationForm = () => {
         console.error(err);
         setError(err.message || "Не вдалося завантажити тести");
       });
-
-    fetch(API.SOFT_SKILLS.BASE, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Не вдалося завантажити soft skills");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setSoftSkills(data);
-        } else {
-          throw new Error("Unexpected API response for soft skills");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-        setError(err.message || "Не вдалося завантажити soft skills");
-      });
-
-    fetch(API.CHARACTERISTICS.BASE, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Не вдалося завантажити характеристики");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setCharacteristics(data);
-        } else {
-          throw new Error("Unexpected API response for characteristics");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-        setError(err.message || "Не вдалося завантажити характеристики");
-      });
   }, []);
 
   const handleAddUser = (user) => {
@@ -161,11 +104,6 @@ const NotificationForm = () => {
     });
     setSearch("");
     setAddedUsers([]);
-    setSelectedSoftSkills([]);
-    setSelectedCharacteristics([]);
-    setSelectionType("softSkills");
-    setRecommendedUsers([]);
-    setFocusGroupCount(10);
     setError(null);
   };
 
@@ -175,87 +113,6 @@ const NotificationForm = () => {
       ...prev,
       [name]: value,
     }));
-  };
-
-  const handleSoftSkillChange = (e) => {
-    const options = e.target.options;
-    const selected = [];
-    for (let i = 0; i < options.length; i++) {
-      if (options[i].selected) {
-        selected.push(options[i].value);
-      }
-    }
-    setSelectedSoftSkills(selected);
-  };
-
-  const handleCharacteristicChange = (e) => {
-    const options = e.target.options;
-    const selected = [];
-    for (let i = 0; i < options.length; i++) {
-      if (options[i].selected) {
-        selected.push(options[i].value);
-      }
-    }
-    setSelectedCharacteristics(selected);
-  };
-
-  const handleGenerateFocusGroup = async () => {
-    const targetIds = selectionType === "softSkills" ? selectedSoftSkills : selectedCharacteristics;
-
-    if (targetIds.length === 0) {
-      setError(`Будь ласка, оберіть хоча б один ${selectionType === "softSkills" ? "soft skill" : "характеристику"}`);
-      return;
-    }
-
-    if (focusGroupCount < 1) {
-      setError("Кількість учасників має бути більше 0");
-      return;
-    }
-
-    setLoadingFocusGroup(true);
-    setError(null);
-    const token = getToken();
-
-    try {
-      const response = await fetch(API.NOTIFICATIONS.FOCUS_GROUP, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          targetIds,
-          count: focusGroupCount,
-          selectionType,
-        }),
-      });
-
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.message || "Не вдалося сформувати фокус-групу");
-      }
-
-      const data = await response.json();
-      setRecommendedUsers(data.users || []);
-      setShowFocusGroupModal(true);
-    } catch (err) {
-      console.error(err);
-      setError(err.message || "Помилка при формуванні фокус-групи");
-    } finally {
-      setLoadingFocusGroup(false);
-    }
-  };
-
-  const handleAcceptRecommendations = () => {
-    const newUsers = recommendedUsers.filter(
-      (rec) => !addedUsers.some((u) => u._id === rec._id)
-    );
-    setAddedUsers((prevUsers) => [...prevUsers, ...newUsers]);
-    setShowFocusGroupModal(false);
-  };
-
-  const handleCloseModal = () => {
-    setShowFocusGroupModal(false);
   };
 
   const handleSendNotification = () => {
@@ -370,94 +227,7 @@ const NotificationForm = () => {
             onChange={handleInputChange}
           />
         </div>
-
-        <div className="focus-group-criteria-section">
-          <label className="criteria-section-label">Критерій формування фокус-групи:</label>
-          
-          <div className="selection-type-radio">
-            <label className="radio-label">
-              <input
-                type="radio"
-                name="selectionType"
-                value="softSkills"
-                checked={selectionType === "softSkills"}
-                onChange={(e) => setSelectionType(e.target.value)}
-              />
-              <span>За Soft Skills</span>
-            </label>
-            <label className="radio-label">
-              <input
-                type="radio"
-                name="selectionType"
-                value="characteristics"
-                checked={selectionType === "characteristics"}
-                onChange={(e) => setSelectionType(e.target.value)}
-              />
-              <span>За характеристиками</span>
-            </label>
-          </div>
-
-          {selectionType === "softSkills" ? (
-            <div className="selection-dropdown-wrapper">
-              <select
-                multiple
-                value={selectedSoftSkills}
-                onChange={handleSoftSkillChange}
-                className="selection-dropdown"
-              >
-                {softSkills.map((skill) => (
-                  <option key={skill._id} value={skill._id}>
-                    {skill.type}
-                  </option>
-                ))}
-              </select>
-              <small className="selection-help">Утримуйте Ctrl (Cmd на Mac) для вибору кількох</small>
-            </div>
-          ) : (
-            <div className="selection-dropdown-wrapper">
-              <select
-                multiple
-                value={selectedCharacteristics}
-                onChange={handleCharacteristicChange}
-                className="selection-dropdown"
-              >
-                {characteristics.map((char) => (
-                  <option key={char._id} value={char._id}>
-                    {char.title}
-                  </option>
-                ))}
-              </select>
-              <small className="selection-help">Утримуйте Ctrl (Cmd на Mac) для вибору кількох</small>
-            </div>
-          )}
-        </div>
       </div>
-
-      {(selectionType === "softSkills" ? selectedSoftSkills.length > 0 : selectedCharacteristics.length > 0) && (
-        <div className="focus-group-section">
-          <h3>Фокус-група</h3>
-          <div className="focus-group-controls">
-            <div className="form-group">
-              <label>Кількість учасників:</label>
-              <input
-                type="number"
-                min="1"
-                value={focusGroupCount}
-                onChange={(e) => setFocusGroupCount(Number(e.target.value))}
-              />
-            </div>
-            <button
-              type="button"
-              onClick={handleGenerateFocusGroup}
-              disabled={loadingFocusGroup}
-              className="focus-group-button"
-            >
-              {loadingFocusGroup ? "Завантаження..." : "Сформувати фокус-групу"}
-            </button>
-          </div>
-        </div>
-      )}
-
 
       <div className="form-group">
         <label>Одержувачі:</label>
@@ -564,45 +334,6 @@ const NotificationForm = () => {
         <button onClick={handleClearForm}>Очистити</button>
         <button onClick={handleSendNotification}>Надіслати</button>
       </div>
-
-      {showFocusGroupModal && (
-        <div className="modal-overlay" onClick={handleCloseModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2>Рекомендовані учасники фокус-групи</h2>
-              <button className="modal-close" onClick={handleCloseModal}>×</button>
-            </div>
-            <div className="modal-body">
-              {recommendedUsers.length > 0 ? (
-                <>
-                  <p className="modal-description">
-                    Відібрані студенти з найнижчими показниками за обраними soft skills:
-                  </p>
-                  <div className="recommended-users-list">
-                    {recommendedUsers.map((user) => (
-                      <div key={user._id} className="recommended-user-item">
-                        <div className="user-info">
-                          <span className="user-name">{user.firstName} {user.lastName}</span>
-                          <span className="user-email">{user.email}</span>
-                        </div>
-                        <span className="user-score">Бали: {user.score}</span>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <p>Не знайдено студентів з результатами тестування для обраних soft skills.</p>
-              )}
-            </div>
-            <div className="modal-footer">
-              <button onClick={handleCloseModal} className="btn-secondary">Скасувати</button>
-              <button onClick={handleAcceptRecommendations} className="btn-primary">
-                Додати всіх
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
