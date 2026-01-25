@@ -6,9 +6,10 @@ import { useNavigate } from "react-router-dom";
 import "./UserTests.css";
 import { axiosWithRetry } from "../../utils/apiRetry";
 
-export default function UserTests() {
+export default function UserTests({ userId: propUserId }) {
   const [matchedData, setMatchedData] = useState({});
-  const userId = localStorage.getItem("userId");
+  const localUserId = localStorage.getItem("userId");
+  const userId = propUserId || localUserId;
   const token = localStorage.getItem("authToken");
   const navigate = useNavigate();
 

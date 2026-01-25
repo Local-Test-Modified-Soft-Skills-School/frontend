@@ -14,7 +14,7 @@ import {
 import "./BelbinGraphicResult.css";
 import "./BelbinResult.css";
 import roleInfo from "./roles_info.json";
-import Feedback from "../Feedbacks/FeedbackComponent";
+import FeedbackSection from "../Feedbacks/FeedbackComponent";
 import { fetchWithRetry, getErrorMessage } from "../../utils/apiRetry";
 
 const roleTranslation = {
@@ -302,7 +302,7 @@ const BelbinResultPage = () => {
         ))}
       </div>
 
-      <Feedback />
+      <FeedbackSection testId="belbin" targetUserId={userId} />
     </div>
   );
 };
