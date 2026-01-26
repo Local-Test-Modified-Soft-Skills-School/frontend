@@ -22,12 +22,11 @@ const EmotionalIntelligenceResults = () => {
   const TEST_ID = "681fbfd546830d764b291752";
 
   useEffect(() => {
-    const localUserId = localStorage.getItem("userId");
-    const userId = targetUserId || localUserId;
+    const userId = localStorage.getItem("userId");
     const token = localStorage.getItem("authToken");
     const stateFromLocalStorage = JSON.parse(localStorage.getItem("userState"));
 
-    if (!targetUserId && stateFromLocalStorage && stateFromLocalStorage.tests) {
+    if (stateFromLocalStorage && stateFromLocalStorage.tests) {
       const filteredTests = stateFromLocalStorage.tests.filter(
         (test) => test.testId === TEST_ID
       );
@@ -64,7 +63,7 @@ const EmotionalIntelligenceResults = () => {
     } else {
       fetchResults(userId, token);
     }
-  }, [state, targetUserId]);
+  }, [state]);
 
   const fetchResults = async (userId, token) => {
     try {
