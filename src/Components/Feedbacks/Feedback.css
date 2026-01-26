@@ -193,6 +193,8 @@
   font-weight: 600;
   color: #2f49d1;
   margin: 0 0 12px 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .feedback-message {
@@ -203,6 +205,9 @@
   font-size: 15px;
   line-height: 1.7;
   text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .coming-soon {

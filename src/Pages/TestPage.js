@@ -155,9 +155,9 @@ const TestPage = () => {
       setShowCompletionToast(true);
 
       if (id === '681fbfd546830d764b291752') {
-        navigate(`/emotional-intelligence-results/${id}`, { state: { results: response.data } });
+        navigate(`/emotional-intelligence-results/${userId}`, { state: { results: response.data } });
       } else if (id === '683335f246830d764b292356') {
-        navigate(`/critical-thinking-results/${id}`, { state: { results: response.data } });
+        navigate(`/critical-thinking-results/${userId}`, { state: { results: response.data } });
       } else {
         navigate(`/results/${id}`, { state: { results: response.data } });
       }

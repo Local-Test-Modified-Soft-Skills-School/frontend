@@ -20,11 +20,10 @@ const NavbarMain = () => {
   
   const canViewUsers = usePermission("users:view");
   const canViewRoles = usePermission("roles:view");
-  const canViewSkills = usePermission("skills:view");
   const canCreateTests = usePermission("tests:create");
   const canSendNotifications = usePermission("notifications:send");
   
-  const canAccessAdminPanel = canViewUsers || canViewRoles || canViewSkills;
+  const canAccessAdminPanel = canViewUsers || canViewRoles;
   const canAccessTestConstructor = canCreateTests;
   const showAdminMenu = canAccessAdminPanel || canAccessTestConstructor || canSendNotifications;
 
