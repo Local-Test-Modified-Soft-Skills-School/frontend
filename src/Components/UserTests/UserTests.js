@@ -52,7 +52,7 @@ export default function UserTests({ userId: propUserId }) {
       const validCharacteristicsDetails = characteristicsDetails.filter(char => char !== null);
 
       const organizedData = validCharacteristicsDetails.reduce((acc, char) => {
-        const softSkillType = char.details.softSkill.type;
+        const softSkillType = char.details.softSkill?.type;
         if (!acc[softSkillType]) {
           acc[softSkillType] = [];
         }
