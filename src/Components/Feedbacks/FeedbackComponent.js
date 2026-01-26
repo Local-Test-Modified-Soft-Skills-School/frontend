@@ -84,7 +84,7 @@ const FeedbackSection = ({ testId, targetUserId }) => {
     const { userInfo } = useSelector((state) => state.auth);
     
     const canCreate = usePermission("feedback:create");
-    const canList = usePermission("feedback:list");
+    const canList = usePermission("feedback:view");
     
     const [feedbacks, setFeedbacks] = useState([]);
     const [loading, setLoading] = useState(true);

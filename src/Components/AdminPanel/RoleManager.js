@@ -2,64 +2,98 @@ import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import {
     Card,
-    Button,
-    Modal,
-    Form,
-    Toast,
     Badge,
     Accordion,
     Spinner,
     OverlayTrigger,
     Tooltip,
+    Alert,
 } from "react-bootstrap";
 import axios from "axios";
 import { API } from "../../config/api";
 import "./RoleManager.css";
 
+const permissionLabels = {
+    "page:main": "Головна сторінка",
+    "page:profile": "Профіль",
+    
+    "page:admin_notifications": "Панель сповіщень",
+    "notifications:send_user": "Надіслати користувачу",
+    "notifications:send_group": "Надіслати групі",
+    
+    "page:constructor": "Конструктор тестів",
+    "tests:create": "Створення тестів",
+    
+    "panel:skills": "Панель скілів",
+    "skills:read": "Перегляд скілів",
+    "skills:create": "Створення скілів",
+    "skills:edit": "Редагування скілів",
+    "skills:delete": "Видалення скілів",
+    
+    "panel:characteristics": "Панель характеристик",
+    "characteristics:read": "Перегляд характеристик",
+    "characteristics:create": "Створення характеристик",
+    "characteristics:delete": "Видалення характеристик",
+    
+    "panel:users": "Панель користувачів",
+    "users:view": "Перегляд користувачів",
+    "users:edit_role": "Зміна ролі",
+    "users:delete": "Видалення користувачів",
+    "users:view_results": "Перегляд результатів",
+    
+    "panel:tests": "Панель тестів",
+    "tests:delete": "Видалення тестів",
+    
+    "panel:roles": "Перегляд ролей",
+    
+
+    "panel:feedbacks": "Панель фідбеків",
+    "feedback:read": "Перегляд фідбеків",
+    "feedback:create": "Створення фідбеків",
+    "feedback:manage": "Управління фідбеками",
+};
+
 const permissionDescriptions = {
-    "users:list": "Перегляд списку всіх користувачів в адмін-панелі (пошук, фільтрація користувачів)",
-    "users:read": "Перегляд профілю будь-якого користувача та його даних (результати тестів, інформація)",
-    "users:update": "Редагування даних користувачів: зміна ролі, оновлення профілю",
-    "users:delete": "Видалення облікових записів користувачів з системи назавжди",
-    "users:submit_results": "Проходження тестів та збереження своїх результатів у системі",
-    
-    "tests:list": "Перегляд списку всіх тестів на головній сторінці та в конструкторі",
-    "tests:read": "Відкривання тестів, перегляд питань та проходження тестування",
-    "tests:create": "Створення нових тестів через конструктор (додавання питань, налаштувань)",
-    "tests:delete": "Видалення тестів з системи через конструктор",
-    
-    "questions:list": "Перегляд списку всіх питань у базі даних для тестів",
-    "questions:read": "Перегляд детальної інформації про питання (текст, варіанти відповідей)",
-    "questions:create": "Створення нових питань для тестів через конструктор",
-    "questions:update": "Редагування існуючих питань: зміна тексту, варіантів відповідей",
-    "questions:delete": "Видалення питань з бази даних",
-    
-    "softskills:list": "Перегляд списку всіх софт-скілів у системі",
-    "softskills:read": "Перегляд детальної інформації про софт-скіл (опис, характеристики)",
-    "softskills:create": "Створення нових софт-скілів через адмін-панель",
-    "softskills:update": "Редагування існуючих софт-скілів: зміна назви, опису",
-    "softskills:delete": "Видалення софт-скілів з системи",
-    
-    "characteristics:list": "Перегляд списку всіх характеристик для софт-скілів",
-    "characteristics:read": "Перегляд детальної інформації про характеристику",
-    "characteristics:create": "Створення нових характеристик для софт-скілів",
-    "characteristics:delete": "Видалення характеристик з системи",
-    
-    "notifications:list": "Перегляд списку всіх сповіщень (своїх та надісланих)",
-    "notifications:read": "Читання змісту сповіщень та відкривання деталей",
-    "notifications:create": "Створення та надсилання нових сповіщень іншим користувачам",
-    "notifications:update": "Позначення сповіщень як прочитаних",
-    "notifications:delete": "Видалення сповіщень зі списку",
-    "notifications:focus_group": "Надсилання сповіщень фокус-групі користувачів (масове розсилання)",
-    
-    "feedback:list": "Перегляд списку всіх відгуків користувачів системи",
-    "feedback:read": "Читання детального змісту відгуків",
-    "feedback:create": "Надсилання власних відгуків та пропозицій по системі",
-    "feedback:update": "Редагування відгуків",
-    "feedback:delete": "Видалення відгуків",
-    
-    "admin:panel": "Доступ до адмін-панелі: управління користувачами, софт-скілами, сповіщеннями",
-    "admin:roles": "Перегляд та управління ролями: створення, редагування, видалення ролей та їх прав",
+    "page:main": "Доступ до головної сторінки з тестами",
+    "page:profile": "Доступ до власного профілю та налаштувань",
+    "page:admin_notifications": "Доступ до сторінки розсилки сповіщень",
+    "notifications:send_user": "Надсилання сповіщень окремим користувачам",
+    "notifications:send_group": "Надсилання сповіщень групі користувачів",
+    "page:constructor": "Доступ до конструктора тестів",
+    "tests:create": "Створення нових тестів",
+    "panel:skills": "Доступ до адмін-панелі скілів",
+    "skills:read": "Перегляд списку та деталей скілів (без редагування)",
+    "skills:create": "Створення нових софт-скілів",
+    "skills:edit": "Редагування існуючих софт-скілів",
+    "skills:delete": "Видалення софт-скілів",
+    "panel:characteristics": "Доступ до адмін-панелі характеристик",
+    "characteristics:read": "Перегляд списку та деталей характеристик",
+    "characteristics:create": "Створення нових характеристик",
+    "characteristics:delete": "Видалення характеристик",
+    "panel:users": "Доступ до адмін-панелі користувачів",
+    "users:view": "Перегляд інформації про користувачів",
+    "users:edit_role": "Зміна ролі користувачів",
+    "users:delete": "Видалення облікових записів",
+    "users:view_results": "Перегляд результатів тестів користувачів",
+    "panel:tests": "Доступ до адмін-панелі тестів",
+    "tests:delete": "Видалення тестів",
+    "panel:roles": "Перегляд системних ролей (тільки читання)",
+    "panel:feedbacks": "Доступ до панелі фідбеків",
+    "feedback:read": "Перегляд надісланих фідбеків",
+    "feedback:create": "Створення нових фідбеків для користувачів",
+    "feedback:manage": "Редагування та видалення фідбеків",
+};
+
+const permissionCategories = {
+    "Основні": ["page:main", "page:profile"],
+    "Сповіщення": ["page:admin_notifications", "notifications:send_user", "notifications:send_group"],
+    "Конструктор": ["page:constructor", "tests:create"],
+    "Скіли": ["panel:skills", "skills:read", "skills:create", "skills:edit", "skills:delete"],
+    "Характеристики": ["panel:characteristics", "characteristics:read", "characteristics:create", "characteristics:delete"],
+    "Користувачі": ["panel:users", "users:view", "users:edit_role", "users:delete", "users:view_results"],
+    "Тести": ["panel:tests", "tests:delete"],
+    "Фідбеки": ["panel:feedbacks", "feedback:read", "feedback:create", "feedback:manage"],
+    "Ролі": ["panel:roles"],
 };
 
 const LockIcon = () => (
@@ -86,35 +120,30 @@ const LockIcon = () => (
     </svg>
 );
 
+const InfoIcon = () => (
+    <svg 
+        className="info-icon" 
+        viewBox="0 0 24 24" 
+        fill="none" 
+        xmlns="http://www.w3.org/2000/svg"
+        style={{ width: "20px", height: "20px", marginRight: "8px" }}
+    >
+        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+        <path d="M12 16V12M12 8H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    </svg>
+);
+
 function RoleManager() {
     const { userInfo } = useSelector((state) => state.auth);
     const isAdmin = userInfo?.role === "ADMIN";
 
     const [roles, setRoles] = useState([]);
-    const [permissions, setPermissions] = useState({ groups: {}, all: [] });
     const [loading, setLoading] = useState(true);
-
-    const [showModal, setShowModal] = useState(false);
-    const [editingRole, setEditingRole] = useState(null);
-    const [formData, setFormData] = useState({
-        name: "",
-        key: "",
-        description: "",
-        permissions: [],
-        inheritFrom: "",
-    });
-
-    const [showToast, setShowToast] = useState(false);
-    const [toastMessage, setToastMessage] = useState("");
-    const [toastVariant, setToastVariant] = useState("success");
-
-    const [showDeleteModal, setShowDeleteModal] = useState(false);
-    const [roleToDelete, setRoleToDelete] = useState(null);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         if (isAdmin) {
             fetchRoles();
-            fetchPermissions();
         }
     }, [isAdmin]);
 
@@ -128,182 +157,35 @@ function RoleManager() {
             setRoles(response.data);
         } catch (error) {
             console.error("Error fetching roles:", error);
-            showToastMessage("Помилка завантаження ролей", "danger");
+            setError("Помилка завантаження ролей");
         } finally {
             setLoading(false);
         }
     };
 
-    const fetchPermissions = async () => {
-        try {
-            const response = await axios.get(API.ROLES.PERMISSIONS, getAuthHeaders());
-            setPermissions(response.data);
-        } catch (error) {
-            console.error("Error fetching permissions:", error);
-        }
-    };
-
-    const showToastMessage = (message, variant = "success") => {
-        setToastMessage(message);
-        setToastVariant(variant);
-        setShowToast(true);
-    };
-
-    const handleCreateClick = () => {
-        setEditingRole(null);
-        setFormData({
-            name: "",
-            key: "",
-            description: "",
-            permissions: [],
-            inheritFrom: "",
-        });
-        setShowModal(true);
-    };
-
-    const handleEditClick = (role) => {
-        setEditingRole(role);
-        setFormData({
-            name: role.name,
-            key: role.key,
-            description: role.description || "",
-            permissions: role.permissions || [],
-            inheritFrom: role.inheritFrom || "",
-        });
-        setShowModal(true);
-    };
-
-    const handleDeleteClick = (role) => {
-        setRoleToDelete(role);
-        setShowDeleteModal(true);
-    };
-
-    const handleDeleteConfirm = async () => {
-        if (!roleToDelete) return;
-
-        try {
-            await axios.delete(API.ROLES.BY_ID(roleToDelete._id), getAuthHeaders());
-            showToastMessage("Роль успішно видалено");
-            fetchRoles();
-        } catch (error) {
-            console.error("Error deleting role:", error);
-            showToastMessage(
-                error.response?.data?.message || "Помилка видалення ролі",
-                "danger"
-            );
-        } finally {
-            setShowDeleteModal(false);
-            setRoleToDelete(null);
-        }
-    };
-
-    const handlePermissionToggle = (permission) => {
-        setFormData((prev) => ({
-            ...prev,
-            permissions: prev.permissions.includes(permission)
-                ? prev.permissions.filter((p) => p !== permission)
-                : [...prev.permissions, permission],
-        }));
-    };
-
-    const handleGroupToggle = (groupPermissions) => {
-        const allSelected = groupPermissions.every((p) =>
-            formData.permissions.includes(p)
-        );
-
-        setFormData((prev) => ({
-            ...prev,
-            permissions: allSelected
-                ? prev.permissions.filter((p) => !groupPermissions.includes(p))
-                : [...new Set([...prev.permissions, ...groupPermissions])],
-        }));
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        try {
-            if (editingRole) {
-                await axios.patch(
-                    API.ROLES.BY_ID(editingRole._id),
-                    {
-                        name: formData.name,
-                        description: formData.description,
-                        permissions: formData.permissions,
-                        inheritFrom: formData.inheritFrom || null,
-                    },
-                    getAuthHeaders()
-                );
-                showToastMessage("Роль успішно оновлено");
-            } else {
-                await axios.post(API.ROLES.BASE, formData, getAuthHeaders());
-                showToastMessage("Роль успішно створено");
-            }
-            setShowModal(false);
-            fetchRoles();
-        } catch (error) {
-            console.error("Error saving role:", error);
-            showToastMessage(
-                error.response?.data?.message || "Помилка збереження ролі",
-                "danger"
-            );
-        }
-    };
-
     const formatPermissionLabel = (permission) => {
-        const permissionLabels = {
-            "users:list": "Список користувачів",
-            "users:read": "Профіль користувача",
-            "users:update": "Редагувати профіль",
-            "users:delete": "Видалити користувача",
-            "users:submit_results": "Проходити тести",
-            
-            "tests:list": "Список тестів",
-            "tests:read": "Проходити тести",
-            "tests:create": "Створити тест",
-            "tests:delete": "Видалити тест",
-            
-            "questions:list": "Список питань",
-            "questions:read": "Переглянути питання",
-            "questions:create": "Створити питання",
-            "questions:update": "Редагувати питання",
-            "questions:delete": "Видалити питання",
-            
-            "softskills:list": "Список софт-скілів",
-            "softskills:read": "Переглянути софт-скіл",
-            "softskills:create": "Створити софт-скіл",
-            "softskills:update": "Редагувати софт-скіл",
-            "softskills:delete": "Видалити софт-скіл",
-            
-            "characteristics:list": "Список характеристик",
-            "characteristics:read": "Переглянути характеристику",
-            "characteristics:create": "Створити характеристику",
-            "characteristics:delete": "Видалити характеристику",
-            
-            "notifications:list": "Список сповіщень",
-            "notifications:read": "Читати сповіщення",
-            "notifications:create": "Надіслати сповіщення",
-            "notifications:update": "Позначити прочитаним",
-            "notifications:delete": "Видалити сповіщення",
-            "notifications:focus_group": "Розсилка фокус-групі",
-            
-            "feedback:list": "Список відгуків",
-            "feedback:read": "Читати відгуки",
-            "feedback:create": "Надіслати відгук",
-            "feedback:update": "Редагувати відгук",
-            "feedback:delete": "Видалити відгук",
-            
-            "admin:panel": "Адмін-панель",
-            "admin:roles": "Керування ролями",
-        };
-        
         return permissionLabels[permission] || permission;
+    };
+
+    const getPermissionsByCategory = (rolePermissions) => {
+        if (rolePermissions.includes("*")) {
+            return { hasAll: true, categories: {} };
+        }
+
+        const result = {};
+        Object.entries(permissionCategories).forEach(([category, perms]) => {
+            const matching = perms.filter(p => rolePermissions.includes(p));
+            if (matching.length > 0) {
+                result[category] = matching;
+            }
+        });
+        return { hasAll: false, categories: result };
     };
 
     if (!isAdmin) {
         return (
             <div className="role-manager-no-access">
-                <p>Доступ заборонено. Тільки адміністратори можуть керувати ролями.</p>
+                <p>Доступ заборонено. Тільки адміністратори можуть переглядати ролі.</p>
             </div>
         );
     }
@@ -317,285 +199,104 @@ function RoleManager() {
         );
     }
 
+    if (error) {
+        return (
+            <div className="role-manager-no-access">
+                <p>{error}</p>
+            </div>
+        );
+    }
+
     return (
         <>
             <div className="role-manager-header">
-                <h2>Управління ролями</h2>
-                <Button className="role-create-btn" onClick={handleCreateClick}>
-                    + Нова роль
-                </Button>
+                <h2>Ролі</h2>
             </div>
 
             <div className="roles-grid">
-                {roles.map((role) => (
-                    <Card key={role._id} className="role-card">
-                        <Card.Header className="role-card-header">
-                            <div className="role-title">
-                                {!role.isEditable && <LockIcon />}
-                                <span className="role-name">{role.name}</span>
-                                <Badge
-                                    bg={role.isSystem ? "secondary" : "info"}
-                                    className="role-badge"
-                                >
-                                    {role.key}
-                                </Badge>
-                            </div>
-                        </Card.Header>
-                        <Card.Body>
-                            {role.description && (
-                                <p className="role-description">{role.description}</p>
-                            )}
-                            <div className="role-permissions">
-                                {role.permissions.includes("*") ? (
-                                    <Badge bg="success" className="permission-badge-all">
-                                        Всі права
+                {roles.map((role) => {
+                    const permData = getPermissionsByCategory(role.permissions);
+                    
+                    return (
+                        <Card key={role._id} className="role-card">
+                            <Card.Header className="role-card-header">
+                                <div className="role-title">
+                                    <LockIcon />
+                                    <span className="role-name">{role.name}</span>
+                                    <Badge
+                                        bg={role.key === "ADMIN" ? "danger" : role.key === "EXPERT" ? "warning" : "primary"}
+                                        className="role-badge"
+                                    >
+                                        {role.key}
                                     </Badge>
-                                ) : (
-                                    <span className="permissions-count">
-                                        {role.permissions.length} дозволів
+                                </div>
+                            </Card.Header>
+                            <Card.Body>
+                                {role.description && (
+                                    <p className="role-description">{role.description}</p>
+                                )}
+                                
+                                <div className="role-permissions-section">
+                                    <h6 className="permissions-title">Дозволи:</h6>
+                                    
+                                    {permData.hasAll ? (
+                                        <Badge bg="success" className="permission-badge-all">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px' }}>
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                            Повний доступ до всіх функцій
+                                        </Badge>
+                                    ) : (
+                                        <Accordion className="permissions-view-accordion">
+                                            {Object.entries(permData.categories).map(([category, perms]) => (
+                                                <Accordion.Item key={category} eventKey={category}>
+                                                    <Accordion.Header>
+                                                        <div className="permission-group-header">
+                                                            <span>{category}</span>
+                                                            <Badge bg="secondary" className="ms-2">
+                                                                {perms.length}
+                                                            </Badge>
+                                                        </div>
+                                                    </Accordion.Header>
+                                                    <Accordion.Body>
+                                                        <div className="permissions-view-list">
+                                                            {perms.map((perm) => (
+                                                                <OverlayTrigger
+                                                                    key={perm}
+                                                                    placement="top"
+                                                                    delay={{ show: 300, hide: 100 }}
+                                                                    overlay={
+                                                                        <Tooltip id={`tooltip-${perm}`} className="permission-tooltip">
+                                                                            {permissionDescriptions[perm] || perm}
+                                                                        </Tooltip>
+                                                                    }
+                                                                >
+                                                                    <div className="permission-item">
+                                                                        <svg className="permission-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                                                        </svg>
+                                                                        <span className="permission-label">{formatPermissionLabel(perm)}</span>
+                                                                    </div>
+                                                                </OverlayTrigger>
+                                                            ))}
+                                                        </div>
+                                                    </Accordion.Body>
+                                                </Accordion.Item>
+                                            ))}
+                                        </Accordion>
+                                    )}
+                                </div>
+
+                                <div className="role-status">
+                                    <span className="role-locked-text">
+                                        <LockIcon /> Системна роль
                                     </span>
-                                )}
-                            </div>
-                            <div className="role-actions">
-                                {role.isEditable ? (
-                                    <>
-                                        <Button
-                                            variant="primary"
-                                            size="sm"
-                                            onClick={() => handleEditClick(role)}
-                                        >
-                                            Редагувати
-                                        </Button>
-                                        {!role.isSystem && (
-                                            <Button
-                                                variant="danger"
-                                                size="sm"
-                                                onClick={() => handleDeleteClick(role)}
-                                            >
-                                                Видалити
-                                            </Button>
-                                        )}
-                                    </>
-                                ) : (
-                                    <span className="role-locked-text">Нередагована</span>
-                                )}
-                            </div>
-                        </Card.Body>
-                    </Card>
-                ))}
+                                </div>
+                            </Card.Body>
+                        </Card>
+                    );
+                })}
             </div>
-
-            <Modal
-                show={showModal}
-                onHide={() => setShowModal(false)}
-                size="lg"
-                className="role-modal"
-            >
-                <Modal.Header closeButton className="role-modal-header">
-                    <Modal.Title>
-                        {editingRole ? "Редагувати роль" : "Створити роль"}
-                    </Modal.Title>
-                </Modal.Header>
-                <Modal.Body className="role-modal-body">
-                    <Form onSubmit={handleSubmit}>
-                        <Form.Group className="mb-3">
-                            <Form.Label>Назва ролі</Form.Label>
-                            <Form.Control
-                                type="text"
-                                value={formData.name}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, name: e.target.value })
-                                }
-                                placeholder="Модератор"
-                                required
-                                maxLength={50}
-                            />
-                        </Form.Group>
-
-                        {!editingRole && (
-                            <Form.Group className="mb-3">
-                                <Form.Label>Ключ ролі</Form.Label>
-                                <Form.Control
-                                    type="text"
-                                    value={formData.key}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            key: e.target.value.toUpperCase(),
-                                        })
-                                    }
-                                    placeholder="MODERATOR"
-                                    required
-                                    maxLength={30}
-                                />
-                                <Form.Text className="text-muted">
-                                    Унікальний ідентифікатор ролі (великими літерами)
-                                </Form.Text>
-                            </Form.Group>
-                        )}
-
-                        <Form.Group className="mb-3">
-                            <Form.Label>Опис</Form.Label>
-                            <Form.Control
-                                as="textarea"
-                                rows={2}
-                                value={formData.description}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, description: e.target.value })
-                                }
-                                placeholder="Опис ролі..."
-                                maxLength={200}
-                            />
-                        </Form.Group>
-
-                        <Form.Group className="mb-3">
-                            <Form.Label>Успадкувати права від</Form.Label>
-                            <Form.Select
-                                value={formData.inheritFrom}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, inheritFrom: e.target.value })
-                                }
-                            >
-                                <option value="">-- Не успадковувати --</option>
-                                {roles
-                                    .filter((r) => r._id !== editingRole?._id && r.isEditable)
-                                    .map((r) => (
-                                        <option key={r._id} value={r._id}>
-                                            {r.name} ({r.key})
-                                        </option>
-                                    ))}
-                            </Form.Select>
-                        </Form.Group>
-
-                        <Form.Group className="mb-3">
-                            <Form.Label>Дозволи</Form.Label>
-                            <Accordion className="permissions-accordion">
-                                {Object.entries(permissions.groups).map(
-                                    ([group, groupPerms]) => {
-                                        const selectedCount = groupPerms.filter((p) =>
-                                            formData.permissions.includes(p)
-                                        ).length;
-
-                                        return (
-                                            <Accordion.Item key={group} eventKey={group}>
-                                                <Accordion.Header>
-                                                    <div className="permission-group-header">
-                                                        <span>{group}</span>
-                                                        <Badge bg="primary" className="ms-2">
-                                                            {selectedCount}/{groupPerms.length}
-                                                        </Badge>
-                                                    </div>
-                                                </Accordion.Header>
-                                                <Accordion.Body>
-                                                    <div className="permission-group-actions">
-                                                        <Button
-                                                            variant="outline-primary"
-                                                            size="sm"
-                                                            onClick={() => handleGroupToggle(groupPerms)}
-                                                        >
-                                                            {selectedCount === groupPerms.length
-                                                                ? "Зняти всі"
-                                                                : "Вибрати всі"}
-                                                        </Button>
-                                                    </div>
-                                                    <div className="permissions-list">
-                                                        {groupPerms.map((perm) => (
-                                                            <OverlayTrigger
-                                                                key={perm}
-                                                                placement="top"
-                                                                delay={{ show: 300, hide: 100 }}
-                                                                overlay={
-                                                                    <Tooltip id={`tooltip-${perm}`} className="permission-tooltip">
-                                                                        {permissionDescriptions[perm] || perm}
-                                                                    </Tooltip>
-                                                                }
-                                                            >
-                                                                <div className="permission-checkbox-wrapper">
-                                                                    <Form.Check
-                                                                        type="checkbox"
-                                                                        id={`perm-${perm}`}
-                                                                        label={formatPermissionLabel(perm)}
-                                                                        checked={formData.permissions.includes(perm)}
-                                                                        onChange={() => handlePermissionToggle(perm)}
-                                                                        className="permission-checkbox"
-                                                                    />
-                                                                </div>
-                                                            </OverlayTrigger>
-                                                        ))}
-                                                    </div>
-                                                </Accordion.Body>
-                                            </Accordion.Item>
-                                        );
-                                    }
-                                )}
-                            </Accordion>
-                        </Form.Group>
-
-                        <div className="modal-actions">
-                            <Button variant="secondary" onClick={() => setShowModal(false)}>
-                                Скасувати
-                            </Button>
-                            <Button variant="primary" type="submit">
-                                {editingRole ? "Зберегти" : "Створити"}
-                            </Button>
-                        </div>
-                    </Form>
-                </Modal.Body>
-            </Modal>
-
-            <Modal
-                show={showDeleteModal}
-                onHide={() => setShowDeleteModal(false)}
-                centered
-            >
-                <Modal.Header closeButton className="deleteModalHeader">
-                    <Modal.Title>Видалити роль?</Modal.Title>
-                </Modal.Header>
-                <Modal.Body className="deleteModalBody">
-                    <p>
-                        Ви впевнені, що хочете видалити роль{" "}
-                        <strong>{roleToDelete?.name}</strong>?
-                    </p>
-                    <p className="delete-warning">
-                        Користувачі з цією роллю втратять доступ!
-                    </p>
-                </Modal.Body>
-                <Modal.Footer className="deleteModalFooter">
-                    <Button variant="secondary" onClick={() => setShowDeleteModal(false)}>
-                        Скасувати
-                    </Button>
-                    <Button variant="danger" onClick={handleDeleteConfirm}>
-                        Видалити
-                    </Button>
-                </Modal.Footer>
-            </Modal>
-
-            <Toast
-                onClose={() => setShowToast(false)}
-                show={showToast}
-                delay={3000}
-                autohide
-                className="role-toast"
-                style={{
-                    position: "fixed",
-                    top: 20,
-                    right: 20,
-                    zIndex: 9999,
-                    backgroundColor: toastVariant === "success" ? "#dff0d8" : "#f8d7da",
-                }}
-            >
-                <Toast.Header
-                    style={{
-                        backgroundColor: toastVariant === "success" ? "#5cb85c" : "#dc3545",
-                        color: "white",
-                    }}
-                >
-                    <strong className="me-auto">
-                        {toastVariant === "success" ? "Успішно" : "Помилка"}
-                    </strong>
-                </Toast.Header>
-                <Toast.Body>{toastMessage}</Toast.Body>
-            </Toast>
         </>
     );
 }

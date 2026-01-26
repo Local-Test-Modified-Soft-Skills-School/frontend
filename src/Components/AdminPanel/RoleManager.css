@@ -310,10 +310,6 @@
         font-size: 22px;
     }
 
-    .role-create-btn {
-        width: 100%;
-    }
-
     .roles-grid {
         grid-template-columns: 1fr;
     }
@@ -333,4 +329,114 @@
     .modal-actions .btn {
         width: 100%;
     }
+}
+
+.role-info-alert {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #e8f4fd 0%, #d6ecff 100%);
+    border: 1px solid #b8d4f0;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    color: #1a5276;
+}
+
+.role-info-alert .info-icon {
+    color: #3498db;
+}
+
+.role-info-alert strong {
+    color: #1a5276;
+}
+
+.role-permissions-section {
+    margin-bottom: 16px;
+}
+
+.permissions-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.permissions-view-accordion {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.permissions-view-accordion .accordion-item {
+    border: 1px solid #e8e8e8;
+    margin-bottom: 6px;
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+.permissions-view-accordion .accordion-button {
+    background: #f8f9ff;
+    font-weight: 500;
+    color: #1a1a1a;
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+.permissions-view-accordion .accordion-button:not(.collapsed) {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+    color: #2f49d1;
+}
+
+.permissions-view-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.permission-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8f9ff;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.permission-item:hover {
+    background: #e8ecff;
+}
+
+.permission-check {
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.permission-label {
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.role-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 12px;
+    border-top: 1px solid #e8e8e8;
+    margin-top: 12px;
+}
+
+.role-status .role-locked-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #888;
+    font-size: 13px;
+}
+
+.role-status .role-lock-icon {
+    width: 14px;
+    height: 14px;
 }

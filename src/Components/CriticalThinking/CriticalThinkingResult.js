@@ -23,11 +23,12 @@ const CriticalThinkingResults = () => {
   useEffect(() => {
     const loadData = async () => {
       setLoading(true);
-      const userId = localStorage.getItem("userId");
+      const localUserId = localStorage.getItem("userId");
+      const userId = targetUserId || localUserId;
       const token = localStorage.getItem("authToken");
       const stateFromLocalStorage = JSON.parse(localStorage.getItem("userState"));
 
-      if (stateFromLocalStorage && stateFromLocalStorage.tests) {
+      if (!targetUserId && stateFromLocalStorage && stateFromLocalStorage.tests) {
         const filteredTests = stateFromLocalStorage.tests.filter(
           (test) => test.testId === TEST_ID
         );
@@ -62,7 +63,7 @@ const CriticalThinkingResults = () => {
     };
 
     loadData();
-  }, [state]);
+  }, [state, targetUserId]);
 
   const fetchResults = async (userId, token) => {
     try {

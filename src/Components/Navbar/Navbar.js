@@ -18,16 +18,15 @@ const NavbarMain = () => {
   const storedToken = localStorage.getItem("authToken");
   const isLoggedIn = Boolean(userInfo?.token || storedToken);
   
-  const canListUsers = usePermission("users:list");
-  const canListRoles = usePermission("roles:list");
-  const canCreateSoftSkills = usePermission("soft-skills:create");
-  const canListTests = usePermission("tests:list");
+  const canViewUsers = usePermission("users:view");
+  const canViewRoles = usePermission("roles:view");
+  const canViewSkills = usePermission("skills:view");
   const canCreateTests = usePermission("tests:create");
-  const canCreateNotifications = usePermission("notifications:create");
+  const canSendNotifications = usePermission("notifications:send");
   
-  const canAccessAdminPanel = canListUsers || canListRoles || canCreateSoftSkills || canListTests;
+  const canAccessAdminPanel = canViewUsers || canViewRoles || canViewSkills;
   const canAccessTestConstructor = canCreateTests;
-  const showAdminMenu = canAccessAdminPanel || canAccessTestConstructor || canCreateNotifications;
+  const showAdminMenu = canAccessAdminPanel || canAccessTestConstructor || canSendNotifications;
 
 
   const [isSidebarVisible, setIsSidebarVisible] = useState(false);
@@ -123,9 +122,9 @@ const NavbarMain = () => {
                       Конструктор
                     </NavDropdown.Item>
                   )}
-                  {canCreateNotifications && (
+                  {canSendNotifications && (
                     <NavDropdown.Item href="/adminnotifications">
-                      Адмін Нотифікації
+                      Сповіщення
                     </NavDropdown.Item>
                   )}
                 </NavDropdown>

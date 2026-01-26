@@ -29,7 +29,6 @@ function ManageSkills() {
 
   const handleCloseEditModal = () => setShowEditModal(false);
 
-  //save new soft-skill to database
   const handleSaveSkill = async () => {
     const authToken = localStorage.getItem("authToken");
 
@@ -42,7 +41,7 @@ function ManageSkills() {
       );
       console.log("Skill saved successfully:", response.data);
       handleCloseModal();
-      fetchSkills(authToken); // update soft-skills table
+      fetchSkills(authToken); 
     } catch (error) {
       console.error("Error saving skill:", error);
       console.error("Error:", error.message);
@@ -105,7 +104,6 @@ function ManageSkills() {
     setNewSkill({...newSkill, type: e.target.value});
   };
 
-  //handle changes in characteristic input
   const handleCharacteristicChange = (e) => {
 
     const selectedOptions = Array.from(e.target.selectedOptions).map(
@@ -127,7 +125,6 @@ function ManageSkills() {
     console.log(newSkill);
   }, [newSkill]);
 
-  //get skills from database
   const fetchSkills = async (authToken) => {
     try {
       const response = await axios.get(
@@ -139,7 +136,7 @@ function ManageSkills() {
       const fetchedSkills = response.data.map((skill) => ({
         title: skill.type, 
         id: skill._id,
-        characteristics: skill.characteristics.map((c) => c.title), //Taking just name of characteristic
+        characteristics: skill.characteristics.map((c) => c.title), 
       }));
       setSkills(fetchedSkills);
     } catch (error) {
@@ -148,7 +145,6 @@ function ManageSkills() {
   };
 
 
-  //get characteristics from database
   const fetchCharacteristics = async (authToken) => {
 
     try {

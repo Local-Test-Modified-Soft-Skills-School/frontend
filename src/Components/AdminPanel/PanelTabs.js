@@ -14,20 +14,25 @@ import { usePermission } from '../../contexts/PermissionsContext';
 function PanelTabs() {
   const [activeKey, setActiveKey] = useState(null);
 
-  const canCreateSkills = usePermission("soft-skills:create");
-  const canUpdateSkills = usePermission("soft-skills:update");
-  const canListCharacteristics = usePermission("characteristics:list");
-  const canCreateCharacteristics = usePermission("characteristics:create");
-  const canViewUsers = usePermission("users:list");
-  const canListTests = usePermission("tests:list");
-  const canCreateTests = usePermission("tests:create");
-  const canListRoles = usePermission("roles:list");
-  const canCreateRoles = usePermission("roles:create");
+  const canViewSkills = usePermission("skills:view");
+  const canViewCharacteristics = usePermission("characteristics:view");
+  const canViewUsers = usePermission("users:view");
+  const canViewTests = usePermission("page:constructor");
+  const canViewRoles = usePermission("roles:view");
 
-  const canManageSkills = canCreateSkills || canUpdateSkills;
-  const canViewCharacteristics = canListCharacteristics || canCreateCharacteristics;
-  const canViewTests = canListTests || canCreateTests;
-  const canManageRoles = canListRoles || canCreateRoles;
+  const hasAnyAccess = canViewSkills || canViewCharacteristics || canViewUsers ||
+    canViewTests || canViewRoles;
+
+  if (!hasAnyAccess) {
+    return (
+      <div className='adm_nav' style={{ padding: '40px', textAlign: 'center' }}>
+        <h2>Адмін Панель</h2>
+        <p style={{ color: '#666', marginTop: '20px' }}>
+          У вас немає доступу до жодного розділу адмін-панелі.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className='adm_nav' style={{ padding: '40px' }}>
@@ -36,9 +41,9 @@ function PanelTabs() {
           <Col className="navcol d-flex flex-column" sm={3}>
             <Nav variant="pills" className="flex-column w-100">
               <h2 style={{ textAlign: 'center' }}>Адмін Панель</h2>
-              {canManageSkills && (
+              {canViewSkills && (
                 <Nav.Item>
-                  <Nav.Link className="navitm" eventKey="first">Керування Скілами</Nav.Link>
+                  <Nav.Link className="navitm" eventKey="first">Скіли</Nav.Link>
                 </Nav.Item>
               )}
               {canViewCharacteristics && (
@@ -56,7 +61,7 @@ function PanelTabs() {
                   <Nav.Link className="navitm" eventKey="third">Тести</Nav.Link>
                 </Nav.Item>
               )}
-              {canManageRoles && (
+              {canViewRoles && (
                 <Nav.Item>
                   <Nav.Link className="navitm" eventKey="fifth">Ролі</Nav.Link>
                 </Nav.Item>
@@ -65,11 +70,11 @@ function PanelTabs() {
           </Col>
           <Col sm={9}>
             <Tab.Content>
-              <Tab.Pane eventKey="first">{activeKey === 'first' && canManageSkills && <ManageSkills />}</Tab.Pane>
+              <Tab.Pane eventKey="first">{activeKey === 'first' && canViewSkills && <ManageSkills />}</Tab.Pane>
               <Tab.Pane eventKey="second">{activeKey === 'second' && canViewUsers && <UserList />}</Tab.Pane>
               <Tab.Pane eventKey="third">{activeKey === 'third' && canViewTests && <TestList />}</Tab.Pane>
               <Tab.Pane eventKey="fourth">{activeKey === 'fourth' && canViewCharacteristics && <CharacteristicList />}</Tab.Pane>
-              <Tab.Pane eventKey="fifth">{activeKey === 'fifth' && canManageRoles && <RoleManager />}</Tab.Pane>
+              <Tab.Pane eventKey="fifth">{activeKey === 'fifth' && canViewRoles && <RoleManager />}</Tab.Pane>
             </Tab.Content>
           </Col>
         </Row>
