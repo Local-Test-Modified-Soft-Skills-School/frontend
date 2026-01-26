@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import {
   Card,
   Col,
@@ -17,10 +15,6 @@ import "./UserList.css";
 import uimg from "../../Assets/Images/avatar.png";
 
 function UserList() {
-  const navigate = useNavigate();
-  const { userInfo } = useSelector((state) => state.auth);
-  const isAdmin = userInfo?.role === "ADMIN";
-
   const [users, setUsers] = useState([]);
   const [filteredUsers, setFilteredUsers] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -50,7 +44,6 @@ function UserList() {
     "Digital Marketing and sales",
   ]);
   const [courseOptions] = useState([1, 2, 3, 4]);
-  const [roles, setRoles] = useState([]);
 
   const [editFormData, setEditFormData] = useState({
     firstName: "",
@@ -58,7 +51,6 @@ function UserList() {
     email: "",
     direction: "",
     course: "",
-    role: "",
   });
 
   useEffect(() => {
@@ -68,10 +60,7 @@ function UserList() {
       return;
     }
     fetchUsers(authToken);
-    if (isAdmin) {
-      fetchRoles(authToken);
-    }
-  }, [isAdmin]);
+  }, []);
 
   useEffect(() => {
     filterUsers();
@@ -88,20 +77,6 @@ function UserList() {
       setUsers(response.data);
     } catch (error) {
       console.error("Error fetching users:", error);
-    }
-  };
-
-  const fetchRoles = async (authToken) => {
-    try {
-      const response = await axios.get(
-        API.ROLES.BASE,
-        {
-          headers: { Authorization: `Bearer ${authToken}` },
-        }
-      );
-      setRoles(response.data);
-    } catch (error) {
-      console.error("Error fetching roles:", error);
     }
   };
 
@@ -133,7 +108,6 @@ function UserList() {
       email: user.email || "",
       direction: user.direction || "",
       course: user.course || "",
-      role: user.role || "USER",
     });
     setShowModal(true);
   };
@@ -173,15 +147,15 @@ function UserList() {
 
   const handleDeleteConfirm = async () => {
     if (!userToDelete) return;
-
+    
     const authToken = localStorage.getItem("authToken");
     setIsDeleting(true);
-
+    
     try {
       await axios.delete(API.USERS.BY_ID(userToDelete._id), {
         headers: { Authorization: `Bearer ${authToken}` },
       });
-
+      
       setShowDeleteModal(false);
       setUserToDelete(null);
       setToastMessage("Користувача успішно видалено!");
@@ -268,42 +242,21 @@ function UserList() {
                 <Card.Text>Пошта: {user.email}</Card.Text>
                 <Card.Text>Напрямок: {user.direction}</Card.Text>
                 <Card.Text>Курс: {user.course}</Card.Text>
-                <Card.Text>
-                  Роль: <span style={{
-                    padding: "2px 8px",
-                    borderRadius: "4px",
-                    backgroundColor: user.role === "ADMIN" ? "#dc3545" : user.role === "EXPERT" ? "#0dcaf0" : "#198754",
-                    color: "white",
-                    fontWeight: "bold",
-                    fontSize: "0.85em"
-                  }}>{user.role}</span>
-                </Card.Text>
                 <div className="user_actions">
                   <Button
                     className="user_edit"
-                    variant="info"
-                    onClick={() => navigate(`/student-results/${user._id}`)}
+                    variant="primary"
+                    onClick={() => handleEditClick(user)}
                   >
-                    Результати
+                    Редагувати
                   </Button>
-                  {isAdmin && (
-                    <>
-                      <Button
-                        className="user_edit"
-                        variant="primary"
-                        onClick={() => handleEditClick(user)}
-                      >
-                        Редагувати
-                      </Button>
-                      <Button
-                        className="user_delete"
-                        variant="danger"
-                        onClick={() => handleDeleteClick(user)}
-                      >
-                        Видалити
-                      </Button>
-                    </>
-                  )}
+                  <Button
+                    className="user_delete"
+                    variant="danger"
+                    onClick={() => handleDeleteClick(user)}
+                  >
+                    Видалити
+                  </Button>
                 </div>
               </Card.Body>
             </Card>
@@ -389,31 +342,6 @@ function UserList() {
                 ))}
               </Form.Select>
             </Form.Group>
-            {isAdmin && (
-              <Form.Group className="mb-3">
-                <Form.Label>Роль</Form.Label>
-                <Form.Select
-                  name="role"
-                  value={editFormData.role}
-                  onChange={handleFormChange}
-                  required
-                >
-                  {roles.length > 0 ? (
-                    roles.map((role) => (
-                      <option key={role._id} value={role.key}>
-                        {role.name} ({role.key})
-                      </option>
-                    ))
-                  ) : (
-                    <>
-                      <option value="USER">Користувач (USER)</option>
-                      <option value="ADMIN">Адміністратор (ADMIN)</option>
-                      <option value="EXPERT">Експерт (EXPERT)</option>
-                    </>
-                  )}
-                </Form.Select>
-              </Form.Group>
-            )}
             <Button className="user_edit" variant="primary" type="submit">
               Зберегти зміни
             </Button>
@@ -464,9 +392,9 @@ function UserList() {
           backgroundColor: toastVariant === "success" ? "#dff0d8" : "#f8d7da",
         }}
       >
-        <Toast.Header style={{
-          backgroundColor: toastVariant === "success" ? "#5cb85c" : "#dc3545",
-          color: "white"
+        <Toast.Header style={{ 
+          backgroundColor: toastVariant === "success" ? "#5cb85c" : "#dc3545", 
+          color: "white" 
         }}>
           <strong className="me-auto">
             {toastVariant === "success" ? "Успішно" : "Помилка"}

@@ -1,4 +1,4 @@
-import { useLocation, Link, useParams } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { API } from '../../config/api';
 import {
@@ -8,10 +8,8 @@ import {
 import './EmotionalIntelligence.css';
 import pLimit from 'p-limit';
 import { fetchWithRetry, getErrorMessage } from '../../utils/apiRetry';
-import FeedbackSection from '../Feedbacks/FeedbackComponent';
 
 const EmotionalIntelligenceResults = () => {
-  const { userId: targetUserId } = useParams();
   const [data, setData] = useState({});
   const [dates, setDates] = useState([]);
   const [activeDate, setActiveDate] = useState('');
@@ -226,10 +224,10 @@ const EmotionalIntelligenceResults = () => {
                         tick={({ payload, x, y, textAnchor, index }) => {
                           const lines = payload.value.split('\n');
                           const angle = (index * 360) / Object.keys(data[activeDate]).length;
-
+                          
                           let offsetX = 0;
                           let offsetY = 0;
-
+                          
                           if (angle >= 0 && angle < 45) {
                             offsetY = -10;
                           } else if (angle >= 45 && angle < 135) {
@@ -252,9 +250,9 @@ const EmotionalIntelligenceResults = () => {
                               fontWeight="500"
                             >
                               {lines.map((line, lineIndex) => (
-                                <tspan
-                                  key={lineIndex}
-                                  x={x + offsetX}
+                                <tspan 
+                                  key={lineIndex} 
+                                  x={x + offsetX} 
                                   dy={lineIndex === 0 ? 0 : 13}
                                 >
                                   {line}
@@ -264,9 +262,9 @@ const EmotionalIntelligenceResults = () => {
                           );
                         }}
                       />
-                      <PolarRadiusAxis
-                        angle={90}
-                        domain={[0, 18]}
+                      <PolarRadiusAxis 
+                        angle={90} 
+                        domain={[0, 18]} 
                         tick={{ fill: '#666', fontSize: 11 }}
                         tickCount={7}
                       />
@@ -323,10 +321,6 @@ const EmotionalIntelligenceResults = () => {
                 </table>
               </div>
             </div>
-          )}
-
-          {hasResults && (
-            <FeedbackSection testId="681fbfd546830d764b291752" targetUserId={targetUserId} />
           )}
         </>
       )}

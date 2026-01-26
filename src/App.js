@@ -7,7 +7,6 @@ import MainPage from "./Pages/MainPage.js";
 import ProfilePage from "./Pages/ProfilePage.js";
 import PrivateRoute from "./PrivateRoute";
 import AdminRoute from "./AdminRoute";
-import ExpertRoute from "./ExpertRoute";
 import './global.css';
 
 import './config/axiosConfig';
@@ -22,42 +21,37 @@ import NotificationForm from "./Components/AdminNotifications/AdminNotifications
 import NotificationsPage from "./Components/Notifications/NotificationsPage.js"
 import NotificationsBar from "./Components/Notifications/Notifications.js";
 import { NotificationsProvider } from "./Components/Notifications/NotificationsContext.js"
-import { PermissionsProvider } from "./contexts/PermissionsContext.js";
 
 import AdminPage from "./Pages/AdminPage";
 import TestPage from "./Pages/TestPage";
-import StudentResultsPage from "./Pages/StudentResultsPage";
 import NotFoundPage from './Pages/NotFoundPage';
 
 function App() {
   return (
-    <PermissionsProvider>
-      <NotificationsProvider>
-        <NavbarMain />
-        <NotificationsBar />
-        <Router>
-          <Routes>
-            <Route path="/login" element={<LoginForm />} />
-            <Route path="/registration" element={<RegistrationForm />} />
-            <Route path="/" element={<PrivateRoute><MainPage /></PrivateRoute>} />
-            <Route path="/main" element={<PrivateRoute><MainPage /></PrivateRoute>} />
-            <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
-            <Route path="/adminnotifications" element={<ExpertRoute><NotificationForm /></ExpertRoute>} />
-            <Route path="/notifications" element={<PrivateRoute><NotificationsPage /></PrivateRoute>} />
-            <Route path="/adminpanel" element={<ExpertRoute><AdminPage /></ExpertRoute>} />
-            <Route path="/test_constructor" element={<AdminRoute><DNDconstructor1 /></AdminRoute>} />
-            <Route path="/student-results/:userId" element={<ExpertRoute><StudentResultsPage /></ExpertRoute>} />
-            <Route path="/results/:id" element={<PrivateRoute><ResultPage /></PrivateRoute>} />
-            <Route path="/test/:id" element={<PrivateRoute><TestPage /></PrivateRoute>} />
-            <Route path="/test/677ffc10bc648d0df2743ff7" element={<PrivateRoute><BelbinTest /></PrivateRoute>} />
-            <Route path="/critical-thinking-results/:userId" element={<PrivateRoute><CriticalThinkingResults /></PrivateRoute>} />
-            <Route path="/emotional-intelligence-results/:userId" element={<PrivateRoute><EmotionalIntelligenceResults /></PrivateRoute>} />
-            <Route path="/belbinresult/:userId" element={<PrivateRoute><BelbinResult /></PrivateRoute>} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Router>
-      </NotificationsProvider>
-    </PermissionsProvider>
+    <NotificationsProvider>
+      <NavbarMain />
+      <NotificationsBar />
+      <Router>
+        <Routes>
+          <Route path="/login" element={<LoginForm />} />
+          <Route path="/registration" element={<RegistrationForm />} />
+          <Route path="/" element={<PrivateRoute><MainPage /></PrivateRoute>} />
+          <Route path="/main" element={<PrivateRoute><MainPage /></PrivateRoute>} />
+          <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
+          <Route path="/adminnotifications" element={<AdminRoute><NotificationForm /></AdminRoute>} />
+          <Route path="/notifications" element={<PrivateRoute><NotificationsPage /></PrivateRoute>} />
+          <Route path="/adminpanel" element={<AdminRoute><AdminPage /></AdminRoute>} />
+          <Route path="/test_constructor" element={<AdminRoute><DNDconstructor1 /></AdminRoute>} />
+          <Route path="/results/:id" element={<PrivateRoute><ResultPage /></PrivateRoute>} />
+          <Route path="/test/:id" element={<PrivateRoute><TestPage /></PrivateRoute>} />
+          <Route path="/test/677ffc10bc648d0df2743ff7" element={<PrivateRoute><BelbinTest /></PrivateRoute>} />
+          <Route path="/critical-thinking-results/:userId" element={<PrivateRoute><CriticalThinkingResults /></PrivateRoute>} />
+          <Route path="/emotional-intelligence-results/:userId" element={<PrivateRoute><EmotionalIntelligenceResults /></PrivateRoute>} />
+          <Route path="/belbinresult/:userId" element={<PrivateRoute><BelbinResult /></PrivateRoute>} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Router>
+    </NotificationsProvider>
   );
 }
 

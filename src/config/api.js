@@ -40,18 +40,6 @@ export const API = {
         BY_ID: (id) => `${API_BASE_URL}/notifications/${id}`,
         USER_NOTIFICATIONS: `${API_BASE_URL}/notifications/user-notifications`,
         STREAM: `${API_BASE_URL}/notifications/stream`,
-        FOCUS_GROUP: `${API_BASE_URL}/notifications/focus-group`,
-    },
-
-    ROLES: {
-        BASE: `${API_BASE_URL}/roles`,
-        BY_ID: (id) => `${API_BASE_URL}/roles/${id}`,
-        PERMISSIONS: `${API_BASE_URL}/roles/permissions`,
-    },
-
-    FEEDBACKS: {
-        BASE: `${API_BASE_URL}/feedbacks`,
-        BY_ID: (id) => `${API_BASE_URL}/feedbacks/${id}`,
     },
 };
 
