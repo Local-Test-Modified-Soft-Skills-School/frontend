@@ -10,6 +10,7 @@ import {
   Form,
   Toast,
   Pagination,
+  Badge,
 } from "react-bootstrap";
 import axios from "axios";
 import { API } from "../../config/api";
@@ -269,19 +270,18 @@ function UserList() {
                 <Card.Text>Напрямок: {user.direction}</Card.Text>
                 <Card.Text>Курс: {user.course}</Card.Text>
                 <Card.Text>
-                  Роль: <span style={{
-                    padding: "2px 8px",
-                    borderRadius: "4px",
-                    backgroundColor: user.role === "ADMIN" ? "#dc3545" : user.role === "EXPERT" ? "#0dcaf0" : "#198754",
-                    color: "white",
-                    fontWeight: "bold",
-                    fontSize: "0.85em"
-                  }}>{user.role}</span>
+                  Роль:{" "}
+                  <Badge
+                    bg={user.role === "ADMIN" ? "danger" : user.role === "EXPERT" ? "warning" : "primary"}
+                    className="role-badge"
+                  >
+                    {user.role}
+                  </Badge>
                 </Card.Text>
                 <div className="user_actions">
                   <Button
-                    className="user_edit"
-                    variant="info"
+                    className="user_results"
+                    variant="success"
                     onClick={() => navigate(`/student-results/${user._id}`)}
                   >
                     Результати
