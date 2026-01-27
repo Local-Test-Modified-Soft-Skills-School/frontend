@@ -63,7 +63,7 @@ const BelbinTest = () => {
     const updatedQuestions = [...test.questions];
     const updatedSubQuestions = [...updatedQuestions[questionIndex].subQuestions];
 
-    const scoredSubQuestions = updatedSubQuestions.filter(sq => sq.points !== undefined).length;
+    const scoredSubQuestions = updatedSubQuestions.filter(sq => sq.points !== undefined && sq.points > 0).length;
 
     if (scoredSubQuestions >= 4 && value !== 0 && updatedSubQuestions[subQuestionIndex].points === undefined) {
       return;
