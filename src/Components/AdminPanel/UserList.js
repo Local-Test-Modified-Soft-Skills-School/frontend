@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import {
@@ -74,9 +74,30 @@ function UserList() {
     }
   }, [isAdmin]);
 
+  /* eslint-disable react-hooks/exhaustive-deps */
+  const filterUsers = useCallback(() => {
+    let filtered = users.filter((user) => {
+      const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
+      const email = user.email.toLowerCase();
+      const matchesQuery =
+        fullName.includes(searchQuery.toLowerCase()) ||
+        email.includes(searchQuery.toLowerCase());
+
+      const matchesDirection =
+        !directionFilter || user.direction === directionFilter;
+
+      const matchesCourse = !courseFilter || user.course === courseFilter;
+
+      return matchesQuery && matchesDirection && matchesCourse;
+    });
+
+    setFilteredUsers(filtered);
+    setCurrentPage(1);
+  }, [users, searchQuery, directionFilter, courseFilter]);
+
   useEffect(() => {
     filterUsers();
-  }, [users, searchQuery, directionFilter, courseFilter]);
+  }, [filterUsers]);
 
   const fetchUsers = async (authToken) => {
     try {
@@ -106,25 +127,7 @@ function UserList() {
     }
   };
 
-  const filterUsers = () => {
-    let filtered = users.filter((user) => {
-      const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
-      const email = user.email.toLowerCase();
-      const matchesQuery =
-        fullName.includes(searchQuery.toLowerCase()) ||
-        email.includes(searchQuery.toLowerCase());
 
-      const matchesDirection =
-        !directionFilter || user.direction === directionFilter;
-
-      const matchesCourse = !courseFilter || user.course === courseFilter;
-
-      return matchesQuery && matchesDirection && matchesCourse;
-    });
-
-    setFilteredUsers(filtered);
-    setCurrentPage(1);
-  };
 
   const handleEditClick = (user) => {
     setCurrentUser(user);
