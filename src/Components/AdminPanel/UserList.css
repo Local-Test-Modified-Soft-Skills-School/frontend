@@ -224,6 +224,7 @@ select.custom-select {
     background: linear-gradient(135deg, #2f49d1 0%, #4158d0 100%) !important;
     border: none !important;
     box-shadow: 0 4px 12px rgba(47, 73, 209, 0.3);
+    color: white !important;
 }
 
 .pagination_ .page-item:not(.active) .page-link:hover {
