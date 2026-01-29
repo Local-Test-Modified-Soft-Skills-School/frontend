@@ -131,7 +131,7 @@ function ManageSkills() {
           </Form>
         </Modal.Body>
         <Modal.Footer className="modalFooter">
-          <Button variant="secondary" className="saveButton" onClick={handleCloseModal}>
+          <Button variant="secondary" className="cancelButton" onClick={handleCloseModal}>
             Скасувати
           </Button>
           <Button className="saveButton" onClick={handleSaveCharacteristic}>
@@ -140,18 +140,18 @@ function ManageSkills() {
         </Modal.Footer>
       </Modal>
 
-      <Modal show={showDeleteModal} onHide={handleCloseDeleteModal}>
-        <Modal.Header closeButton>
-          <Modal.Title>Підтвердження видалення</Modal.Title>
+      <Modal show={showDeleteModal} onHide={handleCloseDeleteModal} dialogClassName="delete-modal-dialog" centered>
+        <Modal.Header className="modalHeader" closeButton>
+          <Modal.Title className="titleModal">Підтвердження</Modal.Title>
         </Modal.Header>
-        <Modal.Body>
-          Чи ви впевнені що хочете видалити цю характеристику?
+        <Modal.Body className="modalBody">
+          Ви справді бажаєте видалити цю характеристику?
         </Modal.Body>
-        <Modal.Footer>
-          <Button variant="danger" className="saveButton" onClick={handleCloseDeleteModal}>
+        <Modal.Footer className="modalFooter">
+          <Button variant="secondary" className="cancelButton" onClick={handleCloseDeleteModal}>
             Скасувати
           </Button>
-          <Button variant="danger" onClick={handleDeleteCharacteristic}>
+          <Button variant="danger" className="saveButton" style={{ background: 'linear-gradient(135deg, #ff4b4b 0%, #ff6b6b 100%)', boxShadow: 'none' }} onClick={handleDeleteCharacteristic}>
             Видалити
           </Button>
         </Modal.Footer>

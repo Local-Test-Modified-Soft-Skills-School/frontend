@@ -61,7 +61,7 @@ function LoginForm() {
       <div className="d-flex justify-content-center">
         <Form className="login_main" onSubmit={handleSubmit}>
           <Form.Group>
-            <Form.Label className="emailLabel">Ім'я користувача</Form.Label>
+            <Form.Label className="emailLabel">Електронна пошта</Form.Label>
             <Form.Control
               name="email"
               type="email"
