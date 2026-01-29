@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import {
@@ -74,9 +74,30 @@ function UserList() {
     }
   }, [isAdmin]);
 
+  /* eslint-disable react-hooks/exhaustive-deps */
+  const filterUsers = useCallback(() => {
+    let filtered = users.filter((user) => {
+      const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
+      const email = user.email.toLowerCase();
+      const matchesQuery =
+        fullName.includes(searchQuery.toLowerCase()) ||
+        email.includes(searchQuery.toLowerCase());
+
+      const matchesDirection =
+        !directionFilter || user.direction === directionFilter;
+
+      const matchesCourse = !courseFilter || user.course === courseFilter;
+
+      return matchesQuery && matchesDirection && matchesCourse;
+    });
+
+    setFilteredUsers(filtered);
+    setCurrentPage(1);
+  }, [users, searchQuery, directionFilter, courseFilter]);
+
   useEffect(() => {
     filterUsers();
-  }, [users, searchQuery, directionFilter, courseFilter]);
+  }, [filterUsers]);
 
   const fetchUsers = async (authToken) => {
     try {
@@ -106,25 +127,7 @@ function UserList() {
     }
   };
 
-  const filterUsers = () => {
-    let filtered = users.filter((user) => {
-      const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
-      const email = user.email.toLowerCase();
-      const matchesQuery =
-        fullName.includes(searchQuery.toLowerCase()) ||
-        email.includes(searchQuery.toLowerCase());
 
-      const matchesDirection =
-        !directionFilter || user.direction === directionFilter;
-
-      const matchesCourse = !courseFilter || user.course === courseFilter;
-
-      return matchesQuery && matchesDirection && matchesCourse;
-    });
-
-    setFilteredUsers(filtered);
-    setCurrentPage(1);
-  };
 
   const handleEditClick = (user) => {
     setCurrentUser(user);
@@ -213,115 +216,117 @@ function UserList() {
 
   return (
     <>
-      <div className="all_users text-center">
-        <h1>Користувачі</h1>
-      </div>
+      <div className="user-list-wrapper">
+        <div className="all_users text-center">
+          <h1>Користувачі</h1>
+        </div>
 
-      <Row className="mb-4 justify-content-center">
-        <Col md={3}>
-          <Form.Select
-            className="custom-select"
-            value={directionFilter}
-            onChange={(e) => setDirectionFilter(e.target.value)}
-          >
-            <option value="">Усі напрямки</option>
-            {directionOptions.map((dir, idx) => (
-              <option key={idx} value={dir}>
-                {dir}
-              </option>
-            ))}
-          </Form.Select>
-        </Col>
-        <Col md={3}>
-          <Form.Select
-            className="custom-select"
-            value={courseFilter}
-            onChange={(e) => setCourseFilter(Number(e.target.value))}
-          >
-            <option value={0}>Усі курси</option>
-            {courseOptions.map((course) => (
-              <option key={course} value={course}>
-                Курс {course}
-              </option>
-            ))}
-          </Form.Select>
-
-        </Col>
-        <Col md={4}>
-          <Form.Control
-            type="text"
-            placeholder="Пошук за ім'ям або поштою"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </Col>
-      </Row>
-
-      <Row xs={2} md={3} className="g-4">
-        {currentUsers.map((user, index) => (
-          <Col key={index}>
-            <Card className="flex a_usercard text-center">
-              <Card.Img style={{ width: "50%" }} variant="top" src={uimg} />
-              <Card.Body>
-                <Card.Title>
-                  {`${user.firstName} ${user.lastName}`}
-                </Card.Title>
-                <Card.Text>Пошта: {user.email}</Card.Text>
-                <Card.Text>Напрямок: {user.direction}</Card.Text>
-                <Card.Text>Курс: {user.course}</Card.Text>
-                <Card.Text>
-                  Роль:{" "}
-                  <Badge
-                    bg={user.role === "ADMIN" ? "danger" : user.role === "EXPERT" ? "warning" : "primary"}
-                    className="role-badge"
-                  >
-                    {user.role}
-                  </Badge>
-                </Card.Text>
-                <div className="user_actions">
-                  <Button
-                    className="user_results"
-                    variant="success"
-                    onClick={() => navigate(`/student-results/${user._id}`)}
-                  >
-                    Результати
-                  </Button>
-                  {isAdmin && (
-                    <>
-                      <Button
-                        className="user_edit"
-                        variant="primary"
-                        onClick={() => handleEditClick(user)}
-                      >
-                        Редагувати
-                      </Button>
-                      <Button
-                        className="user_delete"
-                        variant="danger"
-                        onClick={() => handleDeleteClick(user)}
-                      >
-                        Видалити
-                      </Button>
-                    </>
-                  )}
-                </div>
-              </Card.Body>
-            </Card>
+        <Row className="mb-4 justify-content-center">
+          <Col md={3}>
+            <Form.Select
+              className="custom-select"
+              value={directionFilter}
+              onChange={(e) => setDirectionFilter(e.target.value)}
+            >
+              <option value="">Усі напрямки</option>
+              {directionOptions.map((dir, idx) => (
+                <option key={idx} value={dir}>
+                  {dir}
+                </option>
+              ))}
+            </Form.Select>
           </Col>
-        ))}
-      </Row>
+          <Col md={3}>
+            <Form.Select
+              className="custom-select"
+              value={courseFilter}
+              onChange={(e) => setCourseFilter(Number(e.target.value))}
+            >
+              <option value={0}>Усі курси</option>
+              {courseOptions.map((course) => (
+                <option key={course} value={course}>
+                  Курс {course}
+                </option>
+              ))}
+            </Form.Select>
 
-      <Pagination className="pagination_ justify-content-center">
-        {[...Array(totalPages)].map((_, number) => (
-          <Pagination.Item
-            key={number + 1}
-            active={number + 1 === currentPage}
-            onClick={() => paginate(number + 1)}
-          >
-            {number + 1}
-          </Pagination.Item>
-        ))}
-      </Pagination>
+          </Col>
+          <Col md={4}>
+            <Form.Control
+              type="text"
+              placeholder="Пошук за ім'ям або поштою"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </Col>
+        </Row>
+
+        <Row xs={2} md={3} className="g-4">
+          {currentUsers.map((user, index) => (
+            <Col key={index}>
+              <Card className="flex a_usercard text-center">
+                <Card.Img style={{ width: "50%" }} variant="top" src={uimg} />
+                <Card.Body>
+                  <Card.Title>
+                    {`${user.firstName} ${user.lastName}`}
+                  </Card.Title>
+                  <Card.Text>Пошта: {user.email}</Card.Text>
+                  <Card.Text>Напрямок: {user.direction}</Card.Text>
+                  <Card.Text>Курс: {user.course}</Card.Text>
+                  <Card.Text>
+                    Роль:{" "}
+                    <Badge
+                      bg={user.role === "ADMIN" ? "danger" : user.role === "EXPERT" ? "warning" : "primary"}
+                      className="role-badge"
+                    >
+                      {user.role}
+                    </Badge>
+                  </Card.Text>
+                  <div className="user_actions">
+                    <Button
+                      className="user_results"
+                      variant="success"
+                      onClick={() => navigate(`/student-results/${user._id}`)}
+                    >
+                      Результати
+                    </Button>
+                    {isAdmin && (
+                      <>
+                        <Button
+                          className="user_edit"
+                          variant="primary"
+                          onClick={() => handleEditClick(user)}
+                        >
+                          Редагувати
+                        </Button>
+                        <Button
+                          className="user_delete"
+                          variant="danger"
+                          onClick={() => handleDeleteClick(user)}
+                        >
+                          Видалити
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
+        </Row>
+
+        <Pagination className="pagination_ justify-content-center">
+          {[...Array(totalPages)].map((_, number) => (
+            <Pagination.Item
+              key={number + 1}
+              active={number + 1 === currentPage}
+              onClick={() => paginate(number + 1)}
+            >
+              {number + 1}
+            </Pagination.Item>
+          ))}
+        </Pagination>
+      </div>
 
       <Modal show={showModal} onHide={() => setShowModal(false)}>
         <Modal.Header className="modalHeader" closeButton>

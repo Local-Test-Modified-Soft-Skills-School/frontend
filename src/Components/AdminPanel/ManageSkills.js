@@ -15,8 +15,18 @@ function ManageSkills() {
     type: "",
     characteristics: [],
   });
-  const [newCharacteristic, setNewCharacteristic] = useState('');
-  const [selectedAddedCharacteristics, setSelectedAddedCharacteristics] = useState([]);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteSkillId, setDeleteSkillId] = useState(null);
+
+  const handleShowDeleteModal = (id) => {
+    setDeleteSkillId(id);
+    setShowDeleteModal(true);
+  };
+
+  const handleCloseDeleteModal = () => {
+    setShowDeleteModal(false);
+    setDeleteSkillId(null);
+  };
 
   const handleShowModal = () => {
     setShowModal(true);
@@ -68,20 +78,20 @@ function ManageSkills() {
     }
   };
 
-  const handleDeleteSkill = async (_id) => {
+  const confirmDeleteSkill = async () => {
     const authToken = localStorage.getItem("authToken");
-    console.log(_id);
+    console.log(deleteSkillId);
 
     try {
       await axios.delete(
-        API.SOFT_SKILLS.BY_ID(_id),
+        API.SOFT_SKILLS.BY_ID(deleteSkillId),
         { headers: { Authorization: `Bearer ${authToken}` } }
       );
 
-      setSkills(prevSkills => prevSkills.filter(skill => skill.id !== _id));
+      setSkills(prevSkills => prevSkills.filter(skill => skill.id !== deleteSkillId));
 
       console.log("Skill deleted successfully");
-      handleCloseModal();
+      handleCloseDeleteModal();
       fetchSkills(authToken);
     } catch (error) {
       console.error("Error deleting skill:", error);
@@ -133,13 +143,7 @@ function ManageSkills() {
     setIsCharacteristicsValid(updatedCharacteristics.length > 0);
   };
 
-  const handleSelectedCharacteristicChange = (e) => {
-    const selectedOptions = Array.from(e.target.selectedOptions).map((option) => ({
-      characteristicId: option.value,
-      title: option.textContent,
-    }));
-    setSelectedAddedCharacteristics(selectedOptions);
-  };
+
 
 
   const deleteSelectedCharacteristic = (characteristicId) => {
@@ -196,32 +200,7 @@ function ManageSkills() {
     }
   };
 
-  const addNewCharacteristic = async () => {
-    const authToken = localStorage.getItem("authToken");
 
-    if (newCharacteristic.trim() === "") return;
-
-    try {
-      console.log(authToken, 'authToken')
-      const response = await axios.post(
-        API.CHARACTERISTICS.BASE,
-        { title: newCharacteristic },
-        { headers: { Authorization: `Bearer ${authToken}` } }
-      );
-
-      const { _id, title } = response.data;
-
-      const fetchedCharacteristics = {
-        _id,
-        title
-      }
-
-      setCharacteristics(characteristics => [...characteristics, fetchedCharacteristics]);
-      setNewCharacteristic('');
-    } catch (error) {
-      console.error("Error fetching characteristics:", error);
-    }
-  };
 
   useEffect(() => {
     const authToken = localStorage.getItem("authToken");
@@ -260,7 +239,7 @@ function ManageSkills() {
                 <button className="manageTable__btn" type="button" onClick={() => handleEditSkill(skill)}>
                   <img src={Pencil} alt="Pencil" />
                 </button>
-                <button className="manageTable__btn" type="button" onClick={() => handleDeleteSkill(skill.id)}>
+                <button className="manageTable__btn" type="button" onClick={() => handleShowDeleteModal(skill.id)}>
                   <img src={Delete} alt="Delete" />
                 </button>
               </div>
@@ -343,7 +322,7 @@ function ManageSkills() {
           </Row>
         </Modal.Body>
         <Modal.Footer className="modalFooter">
-          <Button variant="secondary" onClick={handleCloseModal}>
+          <Button variant="secondary" className="cancelButton" onClick={handleCloseModal}>
             Закрити
           </Button>
           {isEditting ? (
@@ -355,6 +334,23 @@ function ManageSkills() {
               Зберегти
             </Button>
           )}
+        </Modal.Footer>
+      </Modal>
+
+      <Modal show={showDeleteModal} onHide={handleCloseDeleteModal} dialogClassName="delete-modal-dialog" centered>
+        <Modal.Header className="modalHeader" closeButton>
+          <Modal.Title className="titleModal">Підтвердження</Modal.Title>
+        </Modal.Header>
+        <Modal.Body className="modalBody">
+          Ви справді бажаєте видалити цей скіл?
+        </Modal.Body>
+        <Modal.Footer className="modalFooter">
+          <Button variant="secondary" className="cancelButton" onClick={handleCloseDeleteModal}>
+            Скасувати
+          </Button>
+          <Button variant="danger" className="saveButton" style={{ background: 'linear-gradient(135deg, #ff4b4b 0%, #ff6b6b 100%)', boxShadow: 'none' }} onClick={confirmDeleteSkill}>
+            Видалити
+          </Button>
         </Modal.Footer>
       </Modal>
     </>

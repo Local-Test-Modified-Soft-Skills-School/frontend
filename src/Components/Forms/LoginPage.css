@@ -1,11 +1,12 @@
-html, body {
+html,
+body {
     height: 100%;
     margin: 0;
 }
 
 p.text-center {
     color: #2A2E46;
-    font-size: 2.5vw; 
+    font-size: 2.5vw;
     font-family: 'Ubuntu', sans-serif;
     text-align: center;
 }
@@ -15,15 +16,15 @@ p.text-center {
     flex-direction: column;
     align-items: center;
     margin-top: 20px;
-    gap: 20px; 
+    gap: 20px;
 }
 
 .login_main {
-    width: 80%; 
+    width: 80%;
     max-width: 500px;
     background-color: white;
     margin: auto;
-    padding: 20px; 
+    padding: 20px;
     height: 50vh;
     min-height: 300px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
@@ -32,49 +33,91 @@ p.text-center {
 .formWrapper {
     background-color: black !important;
     width: 100% !important;
-    padding: 30px; 
+    padding: 30px;
     background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='19' ry='19' stroke='%235061C566' stroke-width='6' stroke-dasharray='6%2c 10%2c 1' stroke-dashoffset='39' stroke-linecap='round'/%3e%3c/svg%3e");
 }
 
-.emailForm, .passwordForm {
+.emailForm,
+.passwordForm {
     color: rgb(91, 91, 91) !important;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.emailLabel, .passwordLabel {
-    font-family:'Ubuntu', sans-serif;
-    font-size: 2vw; 
+.emailLabel,
+.passwordLabel {
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 2vw;
     color: #000000 !important;
 }
 
-.loginButton, .register_button, .register_button2 {
-    width: 100%; 
+.loginButton,
+.register_button,
+.register_button2 {
+    width: 100%;
     background-color: #0000ff !important;
     font-family: 'Ubuntu', sans-serif;
-    font-size: 1.5vw; 
+    font-size: 1.2rem !important;
+    font-weight: 600;
     border: none;
     height: 50px !important;
-    margin-top: 20px; 
-    text-decoration: none;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-    margin-bottom: 7px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-radius: 6px !important;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.register_button {
-    color: rgb(255, 255, 255) !important;
-    background-color: #0000ff;
+.login_main .register_button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(0, 97, 242, 0.4);
+    filter: brightness(1.05);
 }
 
-.register_button2 {
-    background-color: #000000 !important;
-    width: 100%; 
+.login_main .register_button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.login_main .register_button:disabled {
+    background: #ccc !important;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.login_main .register_button2 {
+    width: 100%;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: #555 !important;
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 1.1rem !important;
+    font-weight: 500;
+    height: auto !important;
+    min-height: 48px;
+    border-radius: 6px !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    margin-top: 10px;
-    font-size: 20px;
-    color: white;
-    height: 40px;
+    text-decoration: none !important;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+}
+
+.login_main .register_button2:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+    color: #0061f2 !important;
+    transform: none;
+    box-shadow: none;
 }
 
 .checkbox {
@@ -88,7 +131,7 @@ p.text-center {
     flex-direction: column;
     align-items: center;
     margin-top: 20px !important;
-    gap: 10px; 
+    gap: 10px;
 }
 
 .success-toast {
@@ -120,7 +163,8 @@ p.text-center {
         font-size: 2vw;
     }
 
-    .emailLabel, .passwordLabel {
+    .emailLabel,
+    .passwordLabel {
         font-size: 1.5vw;
     }
 
@@ -135,12 +179,13 @@ p.text-center {
         font-size: 3vw;
     }
 
-    .emailLabel, .passwordLabel {
+    .emailLabel,
+    .passwordLabel {
         font-size: 20px;
     }
 
     .login_main {
-        height: 50%; 
+        height: 50%;
 
     }
 
@@ -164,20 +209,23 @@ p.text-center {
         margin: 0;
     }
 
-    .emailLabel, .passwordLabel {
+    .emailLabel,
+    .passwordLabel {
         font-size: 18px;
         margin-top: 20px;
-        
+
     }
 
-    .emailForm, .passwordForm for{
+    .emailForm,
+    .passwordForm for {
         font-size: 16px;
         margin-bottom: 20px;
         background-color: white;
     }
 
-    .register_button, .register_button2 {
-        font-size: 16px;
+    .login_main .register_button,
+    .login_main .register_button2 {
+        font-size: 16px !important;
         height: 45px !important;
         margin-top: 20px;
     }
@@ -196,7 +244,8 @@ p.text-center {
         width: calc(100% - 20px);
     }
 
-    .registrater_main input, .form-control{
+    .registrater_main input,
+    .form-control {
         background-color: white;
     }
 }
