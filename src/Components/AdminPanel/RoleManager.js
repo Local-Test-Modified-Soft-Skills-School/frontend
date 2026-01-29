@@ -99,7 +99,7 @@ function RoleManager() {
     }
 
     return (
-        <>
+        <div className="role-manager-wrapper">
             <div className="role-manager-header">
                 <h2>Ролі</h2>
             </div>
@@ -138,7 +138,7 @@ function RoleManager() {
                     );
                 })}
             </div>
-        </>
+        </div>
     );
 }
 

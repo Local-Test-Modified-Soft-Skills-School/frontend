@@ -50,26 +50,28 @@ function TestList() {
 
   return (
     <>
-      <div className="all_tests text-center">
-        <h1>Тести</h1>
+      <div className="test-list-wrapper">
+        <div className="all_tests text-center">
+          <h1>Тести</h1>
+        </div>
+        <Row xs={1} md={3} className="g-4">
+          {tests.map((test, index) => (
+            <Col key={index}>
+              <Card className="flex a_testcard text-center">
+                <Card.Body>
+                  <Card.Title>{test.title}</Card.Title>
+                </Card.Body>
+                <div className="d-flex justify-content-around pb-2">
+                  <Link to={`/test/${test._id}`} className="btn review-btn">Переглянути</Link>
+                  <Button variant="danger" onClick={() => handleDeleteTest(test._id)}>
+                    Видалити
+                  </Button>
+                </div>
+              </Card>
+            </Col>
+          ))}
+        </Row>
       </div>
-      <Row xs={1} md={3} className="g-4">
-        {tests.map((test, index) => (
-          <Col key={index}>
-            <Card style={{ height: "200px" }} className="flex a_testcard text-center">
-              <Card.Body style={{ maxHeight: "60px" }}>
-                <Card.Title>{test.title}</Card.Title>
-              </Card.Body>
-              <div className="d-flex justify-content-around pb-2">
-                <Link to={`/test/${test._id}`} className="btn review-btn">Переглянути</Link>
-                <Button variant="danger" onClick={() => handleDeleteTest(test._id)}>
-                  Видалити
-                </Button>
-              </div>
-            </Card>
-          </Col>
-        ))}
-      </Row>
       <Toast
         onClose={() => setShowToast(false)}
         show={showToast}

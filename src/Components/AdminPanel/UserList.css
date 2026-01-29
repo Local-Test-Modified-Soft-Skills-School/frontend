@@ -1,11 +1,17 @@
-.all_users {
-    max-width: 1520px;
+.user-list-wrapper {
+    padding: 30px;
     border-radius: 16px;
-    padding: 24px;
-    font-family: 'Ubuntu', sans-serif;
-    margin-bottom: 24px;
     background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    min-height: 400px;
+}
+
+.all_users {
+    max-width: 1520px;
+    padding: 0 0 24px 0;
+    font-family: 'Ubuntu', sans-serif;
+    margin-bottom: 24px;
+    background: transparent;
 }
 
 .all_users h1 {
