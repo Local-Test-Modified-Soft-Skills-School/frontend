@@ -2,34 +2,48 @@ import React from 'react';
 import './Footer.css';
 
 const Footer = () => {
+  const contacts = [
+    {
+      name: 'Антоніна Палецька-Юкало',
+      role: 'Керівниця Школи Soft Skills',
+      email: 'paletska-yukalo_a@itstep.org'
+    },
+    {
+      name: 'Юлія Балебрух',
+      role: 'Психолог ІТ СТЕП Університету',
+      email: 'ubalebruh@gmail.com'
+    }
+  ];
+
+  const links = [
+    { text: 'Про Нас', href: '#' },
+    { text: 'Умови користування', href: '#' },
+    { text: 'Політика', href: '#' }
+  ];
+
   return (
     <div className="footer">
       <div className="contact-card">
         <h3>Контактна інформація:</h3>
-        <p>Антоніна Палецька-Юкало 
-Керівниця Школи Soft Skills 
-paletska-yukalo_a@itstep.org
-</p>
-        <p>
-Юлія Балебрух <br></br> Психолог ІТ СТЕП Університету 
-ubalebruh@gmail.com</p>
-        <p>Уляна Войтович  <br></br>  
-Менеджер проекту
-tyg84085@gmail.com</p>
+        {contacts.map((contact, index) => (
+          <p key={index}>
+            <strong>{contact.name}</strong>
+            <br />
+            <span className="contact-role">{contact.role}</span>
+            <br />
+            <a href={`mailto:${contact.email}`} className="contact-email">
+              {contact.email}
+            </a>
+          </p>
+        ))}
       </div>
       <div className="footer-links">
-        <div className="footer-link">
-          <div className="blue-square" />
-          <a href="#">Про Нас</a>
-        </div>
-        <div className="footer-link">
-          <div className="blue-square" />
-          <a href="#">Умови користування</a>
-        </div>
-        <div className="footer-link">
-          <div className="blue-square" />
-          <a href="#">Політика</a>
-        </div>
+        {links.map((link, index) => (
+          <div key={index} className="footer-link">
+            <div className="blue-square" />
+            <a href={link.href}>{link.text}</a>
+          </div>
+        ))}
       </div>
     </div>
   );

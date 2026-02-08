@@ -32,7 +32,7 @@
 }
 
 .basic_info {
-    background-color:#232934;
+    background-color: #232934;
     width: 80%;
     border-radius: 4px;
     padding: 25px;
@@ -97,6 +97,7 @@
     0% {
         background-position: 200% 0;
     }
+
     100% {
         background-position: -200% 0;
     }
@@ -104,11 +105,11 @@
 
 @media (max-width: 1024px) and (min-width: 768px) {
     .basic_info {
-        width: 90%; 
+        width: 90%;
         padding: 20px;
         margin-left: 10%
     }
-    
+
     .info {
         flex-direction: column;
         align-items: flex-start;
@@ -116,7 +117,7 @@
     }
 
     .labels {
-        font-size: 16px; 
+        font-size: 16px;
     }
 
     .infotext {
@@ -132,7 +133,7 @@
         width: 95%;
         padding: 15px;
     }
-    
+
     .info {
         flex-direction: column;
         align-items: flex-start;
