@@ -53,8 +53,8 @@ function ManageSkills() {
     setNewSkill({
       type: skill.title,
       characteristics: skill.characteristics.map((c) => ({
-        characteristicId: c,
-        title: c,
+        characteristicId: c.characteristicId,
+        title: c.title,
       })),
     });
     setIsCharacteristicsValid(skill.characteristics.length > 0);
@@ -172,7 +172,10 @@ function ManageSkills() {
       const fetchedSkills = response.data.map((skill) => ({
         id: skill._id,
         title: skill.type,
-        characteristics: skill.characteristics.map((c) => c.title),
+        characteristics: skill.characteristics.map((c) => ({
+          characteristicId: c.characteristicId,
+          title: c.title,
+        })),
       }));
       setSkills(fetchedSkills);
     } catch (error) {
@@ -233,7 +236,7 @@ function ManageSkills() {
                 <div className="manageTable__td-wrap">
                   <div className="manageTable__td skill_admin">{skill.title}</div>
                   <div className="char_skill">
-                    <div className="manageTable__td">{skill.characteristics.join(", ")}</div>
+                    <div className="manageTable__td">{skill.characteristics.map(c => c.title).join(", ")}</div>
                   </div>
                 </div>
                 <button className="manageTable__btn" type="button" onClick={() => handleEditSkill(skill)}>
