@@ -18,50 +18,41 @@ export default function UserTests({ userId: propUserId }) {
   const fetchUserResults = useCallback(async () => {
     try {
       const cacheKey = `userTests:${userId}`;
+      const headers = { Authorization: `Bearer ${token}` };
 
       const userResultsResponse = await axiosWithRetry(
-        () => axios.get(API.USERS.BY_ID(userId), {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }),
+        () => axios.get(API.USERS.BY_ID(userId), { headers }),
         cacheKey
       );
       const userResults = userResultsResponse.data;
-      console.log('User Results:', userResults);
 
-      const characteristicsPromises = userResults.characteristics.map(async (char) => {
-        try {
-          const charCacheKey = `characteristic:${char.characteristicId}`;
-          const charResponse = await axiosWithRetry(
-            () => axios.get(API.CHARACTERISTICS.BY_ID(char.characteristicId), {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            }),
-            charCacheKey
-          );
-          return { ...char, details: charResponse.data };
-        } catch (error) {
-          console.error(`Error fetching characteristic ID ${char.characteristicId}:`, error);
-          return null;
+      const softSkillsCacheKey = `softSkills:all`;
+      const softSkillsResponse = await axiosWithRetry(
+        () => axios.get(API.SOFT_SKILLS.BASE, { headers }),
+        softSkillsCacheKey
+      );
+      const softSkills = softSkillsResponse.data;
+
+      const userCharMap = new Map();
+      if (userResults.characteristics) {
+        userResults.characteristics.forEach((c) => {
+          userCharMap.set(c.characteristicId, c.points);
+        });
+      }
+
+      const organizedData = {};
+      softSkills.forEach((skill) => {
+        if (!skill.characteristics) return;
+        const matched = skill.characteristics
+          .filter((c) => userCharMap.has(c.characteristicId))
+          .map((c) => ({
+            title: c.title,
+            points: userCharMap.get(c.characteristicId),
+          }));
+        if (matched.length > 0) {
+          organizedData[skill.type] = matched;
         }
       });
-
-      const characteristicsDetails = await Promise.all(characteristicsPromises);
-      const validCharacteristicsDetails = characteristicsDetails.filter(char => char !== null);
-
-      const organizedData = validCharacteristicsDetails.reduce((acc, char) => {
-        const softSkillType = char.details.softSkill?.type;
-        if (!acc[softSkillType]) {
-          acc[softSkillType] = [];
-        }
-        acc[softSkillType].push({
-          title: char.details.title,
-          points: char.points,
-        });
-        return acc;
-      }, {});
 
       setMatchedData(organizedData);
     } catch (error) {
