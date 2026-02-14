@@ -4,37 +4,40 @@ import axios from "axios";
 import { API } from "../config/api";
 import UserInfo from "../Components/UserInfo/UserInfo.js";
 import UserTests from "../Components/UserTests/UserTests.js";
+import { useLoader } from "../contexts/LoaderContext";
 import "./ProfilePage.css";
 
 export default function StudentResultsPage() {
     const { userId } = useParams();
-    const [loading, setLoading] = useState(true);
+    const { showLoader, hideLoader } = useLoader();
     const [error, setError] = useState(null);
+    const [ready, setReady] = useState(false);
 
     useEffect(() => {
         const authToken = localStorage.getItem("authToken");
         if (!authToken) {
             setError("Токен авторизації не знайдено");
-            setLoading(false);
             return;
         }
 
+        showLoader();
         axios
             .get(API.USERS.BY_ID(userId), {
                 headers: { Authorization: `Bearer ${authToken}` },
             })
             .then(() => {
-                setLoading(false);
+                setReady(true);
+                hideLoader();
             })
             .catch((err) => {
                 console.error("Error fetching user:", err);
                 setError("Не вдалося завантажити дані користувача");
-                setLoading(false);
+                hideLoader();
             });
-    }, [userId]);
+    }, [userId, showLoader, hideLoader]);
 
-    if (loading) {
-        return <div style={{ color: "white", textAlign: "center", marginTop: "50px" }}>Завантаження...</div>;
+    if (!ready && !error) {
+        return null;
     }
 
     if (error) {
@@ -48,3 +51,4 @@ export default function StudentResultsPage() {
         </div>
     );
 }
+

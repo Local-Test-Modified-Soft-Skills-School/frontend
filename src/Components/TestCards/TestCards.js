@@ -5,11 +5,10 @@ import { Card, Button } from "react-bootstrap";
 import { useSelector, useDispatch } from "react-redux";
 import { getUserInfo } from "../../Redux/Actions/userActions.js";
 import DescriptionComponent from "../Description/DescriptionComponent";
+import { useLoader } from "../../contexts/LoaderContext";
 import "./TestCards.css";
 
 export default function TestCards() {
-  const Skeleton = () => <div className="skeleton"></div>;
-
   const [tests, setTests] = useState([]);
   const [showDescription, setShowDescription] = useState(false);
   const [selectedTest, setSelectedTest] = useState(null);
@@ -18,10 +17,19 @@ export default function TestCards() {
   const dispatch = useDispatch();
   const userInfo = useSelector((state) => state.auth.userInfo);
   const isLoading = useSelector((state) => state.auth.loading);
+  const { showLoader, hideLoader } = useLoader();
 
   useEffect(() => {
     dispatch(getUserInfo());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (isLoading || !userInfo) {
+      showLoader();
+    } else {
+      hideLoader();
+    }
+  }, [isLoading, userInfo, showLoader, hideLoader]);
 
   const fetchTests = async (authToken, retries = 3, delay = 1000) => {
     try {
@@ -71,10 +79,11 @@ export default function TestCards() {
       return;
     }
     fetchTests(authToken);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userInfo]);
 
   if (isLoading || !userInfo) {
-    return <Skeleton />;
+    return null;
   }
 
   const handleStartClick = async (testId) => {

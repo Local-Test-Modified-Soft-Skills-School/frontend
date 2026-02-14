@@ -7,12 +7,7 @@ import {
   Select,
   MenuItem,
   FormControl,
-  List,
-  ListItem,
-  ListItemText,
-  IconButton,
 } from "@mui/material";
-import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import SplitscreenIcon from "@mui/icons-material/Splitscreen";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import LinearScaleIcon from "@mui/icons-material/LinearScale";
@@ -31,6 +26,7 @@ import RadioButtonItem from "./RadioButtonItem";
 import DropArea from "./DropedArea";
 import { ItemTypes } from "./ItemTypes";
 import "./DNDconstructor.css"
+import { useLoader } from "../../../contexts/LoaderContext";
 
 function DNDconstructor() {
   const [items, setItems] = useState([]);
@@ -44,6 +40,7 @@ function DNDconstructor() {
   const [isTimerEnabled, setIsTimerEnabled] = useState(false);
   const [timerValue, setTimerValue] = useState(0);
   const [testDescription, setTestDescription] = useState("");
+  const { showLoader, hideLoader } = useLoader();
 
   const addItem = (newItem) => {
     const updatedItems = [...items, { ...newItem, id: Math.random() }];
@@ -139,6 +136,7 @@ function DNDconstructor() {
             characteristics: characteristics,
           };
         }
+        return null;
       }).filter(Boolean);
 
       const responses = await Promise.all(
@@ -235,8 +233,9 @@ function DNDconstructor() {
       console.error("Auth token is not available.");
       return;
     }
-    fetchCharacteristics(authToken);
-  }, []);
+    showLoader();
+    fetchCharacteristics(authToken).finally(() => hideLoader());
+  }, [showLoader, hideLoader]);
 
   const fetchCharacteristics = async (authToken) => {
     try {
@@ -267,53 +266,53 @@ function DNDconstructor() {
         <aside className="side-panel">
           <h3 className="side-panel-title">Конструктор</h3>
           <p className="side-panel-subtitle">Оберіть елемент</p>
-          
+
           <div className="draggable-group">
             <div className="draggable-item" title="Додати питання Так/Ні">
-              <DraggableYesNoQuestion 
+              <DraggableYesNoQuestion
                 content={
                   <div className="drag-content">
                     <SplitscreenIcon className="drag-icon" />
                     <span className="drag-label">Так / Ні</span>
                   </div>
-                } 
-                onAdd={() => addItem({ type: "yes_no", content: "Питання" })} 
+                }
+                onAdd={() => addItem({ type: "yes_no", content: "Питання" })}
               />
             </div>
-            
+
             <div className="draggable-item" title="Додати питання з варіантами">
-              <DraggableMultiChoice 
+              <DraggableMultiChoice
                 content={
                   <div className="drag-content">
                     <CheckBoxIcon className="drag-icon" />
                     <span className="drag-label">Мульти-вибір</span>
                   </div>
-                } 
-                onAdd={() => addItem({ type: "multiple_choice", content: "Питання" })} 
+                }
+                onAdd={() => addItem({ type: "multiple_choice", content: "Питання" })}
               />
             </div>
-            
+
             <div className="draggable-item" title="Додати шкалу оцінювання">
-              <DraggableSliderQuestion 
+              <DraggableSliderQuestion
                 content={
                   <div className="drag-content">
                     <LinearScaleIcon className="drag-icon" />
                     <span className="drag-label">Шкала</span>
                   </div>
-                } 
-                onAdd={() => addItem({ type: "slider", content: "Питання" })} 
+                }
+                onAdd={() => addItem({ type: "slider", content: "Питання" })}
               />
             </div>
-            
+
             <div className="draggable-item" title="Додати питання з однією відповіддю">
-              <DraggableRadioButton 
+              <DraggableRadioButton
                 content={
                   <div className="drag-content">
                     <RadioButtonCheckedIcon className="drag-icon" />
                     <span className="drag-label">Один вибір</span>
                   </div>
-                } 
-                onAdd={() => addItem({ type: "radio", content: "Питання" })} 
+                }
+                onAdd={() => addItem({ type: "radio", content: "Питання" })}
               />
             </div>
           </div>
@@ -334,7 +333,7 @@ function DNDconstructor() {
             />
             <span className="char-counter">{100 - testTitle.length} символів</span>
           </div>
-          
+
           <div className="test_description_container">
             <textarea
               className="test_description"
@@ -346,13 +345,13 @@ function DNDconstructor() {
             />
             <span className="char-counter">{500 - testDescription.length} символів</span>
           </div>
-          
+
           <div className="skills-card-container">
             <div className="skills-card-header">
               <h3>Оберіть характеристики для оцінки</h3>
               <p>Оберіть категорії софт скілів, які будуть оцінюватись у цьому тесті</p>
             </div>
-            
+
             <div className="skills-selector-wrapper">
               <FormControl fullWidth size="small">
                 <Select
@@ -385,7 +384,7 @@ function DNDconstructor() {
               </div>
             )}
           </div>
-          
+
           <div className="item-list">
             {items.length === 0 && (
               <div className="empty-questions-hint">
@@ -450,6 +449,7 @@ function DNDconstructor() {
                   />
                 );
               }
+              return null;
             })}
           </div>
           <div className="timer-settings">

@@ -9,7 +9,7 @@
     display: flex;
     align-items: center;
     min-height: calc(100% - 1rem);
-    max-width: 800px !important; 
+    max-width: 800px !important;
     width: 100%;
 }
 
@@ -18,7 +18,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     border-radius: 16px !important;
-    min-height: 500px; 
+    min-height: 500px;
 }
 
 .modal-dialog-centered {
@@ -258,8 +258,8 @@
     background: linear-gradient(135deg, #2f49d1 0%, #4158d0 100%) !important;
     border: none !important;
     border-radius: 10px !important;
-    padding: 12px 30px !important; 
-    font-weight: 600 !important; 
+    padding: 12px 30px !important;
+    font-weight: 600 !important;
     font-size: 16px !important;
     box-shadow: 0 4px 12px rgba(47, 73, 209, 0.3);
     transition: all 0.3s ease !important;
@@ -289,12 +289,12 @@
 }
 
 .delete-modal-dialog {
-    max-width: 400px !important; 
+    max-width: 400px !important;
     min-height: auto !important;
 }
 
 .delete-modal-dialog .modal-content {
-    min-height: auto !important; 
+    min-height: auto !important;
     padding-bottom: 0;
 }
 
@@ -334,34 +334,58 @@
     }
 
     .manageTable__body {
-        gap: 10px;
+        gap: 14px;
+    }
+
+    .manageTable__tr {
+        flex-wrap: wrap;
+        gap: 0;
+        background-color: #232934;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
     }
 
     .manageTable__td-wrap {
         flex-direction: column;
-        border-radius: 10px;
+        border-radius: 0;
+        border: none;
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        min-width: 100% !important;
     }
 
     .manageTable__td.skill_admin {
         min-width: 100%;
         max-width: 100%;
-        text-align: center;
-        padding: 12px 16px;
-        border-radius: 10px 10px 0 0;
+        text-align: left;
+        padding: 14px 16px;
+        font-size: 16px;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+        border-radius: 0;
     }
 
     .char_skill {
-        border-radius: 0 0 10px 10px;
+        border-radius: 0;
+    }
+
+    .char_skill .manageTable__td {
+        font-size: 13px;
+        line-height: 1.5;
+        padding: 10px 16px 14px;
     }
 
     .manageTable__td {
-        padding: 12px 14px;
+        padding: 12px 16px;
         font-size: 14px;
     }
 
-    .manageTable__tr {
-        flex-wrap: wrap;
-        gap: 8px;
+    .manageTable__tr .manageTable__btn {
+        border-radius: 0;
+        background-color: rgba(45, 55, 72, 0.6);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .manageTable__btn {
@@ -370,7 +394,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 10px;
+        border-radius: 0;
     }
 
     .manageTable__btn img {
@@ -380,19 +404,39 @@
 
     .modal-dialog {
         margin: 10px;
-        max-width: calc(100% - 20px);
+        max-width: calc(100% - 20px) !important;
+    }
+
+    .modal-content {
+        min-height: auto !important;
+        border-radius: 14px !important;
     }
 
     .modalHeader {
-        padding: 16px !important;
+        padding: 14px 16px !important;
     }
 
     .modalBody {
         padding: 16px !important;
     }
 
+    .modalBody .row {
+        flex-direction: column !important;
+    }
+
+    .modalBody .row>.col-6,
+    .modalBody .row>[class*="col-"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
     .modalFooter {
         padding: 12px 16px !important;
+        flex-direction: column !important;
+        gap: 8px;
     }
 
     .titleModal {
@@ -405,13 +449,15 @@
     }
 
     .charactList {
-        height: 200px !important;
+        height: 160px !important;
         font-size: 14px !important;
     }
 
     .addedCharactList {
         padding: 10px;
-        max-height: 150px;
+        max-height: 140px;
+        height: auto !important;
+        min-height: 80px;
     }
 
     .selectedCharacteristicItem {
@@ -426,6 +472,13 @@
     .saveButton {
         width: 100%;
         padding: 12px 20px !important;
+        margin: 0 !important;
+    }
+
+    .cancelButton {
+        width: 100%;
+        margin-right: 0 !important;
+        margin: 0 !important;
     }
 }
 

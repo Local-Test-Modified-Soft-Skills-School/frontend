@@ -5,6 +5,7 @@ import { Carousel } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import "./UserTests.css";
 import { axiosWithRetry } from "../../utils/apiRetry";
+import { useLoader } from "../../contexts/LoaderContext";
 
 export default function UserTests({ userId: propUserId }) {
   const [matchedData, setMatchedData] = useState({});
@@ -12,10 +13,12 @@ export default function UserTests({ userId: propUserId }) {
   const userId = propUserId || localUserId;
   const token = localStorage.getItem("authToken");
   const navigate = useNavigate();
+  const { showLoader, hideLoader } = useLoader();
 
 
 
   const fetchUserResults = useCallback(async () => {
+    showLoader();
     try {
       const cacheKey = `userTests:${userId}`;
       const headers = { Authorization: `Bearer ${token}` };
@@ -57,8 +60,10 @@ export default function UserTests({ userId: propUserId }) {
       setMatchedData(organizedData);
     } catch (error) {
       console.error("Error fetching user results or characteristics:", error);
+    } finally {
+      hideLoader();
     }
-  }, [userId, token]);
+  }, [userId, token, showLoader, hideLoader]);
 
   useEffect(() => {
     fetchUserResults();

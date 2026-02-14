@@ -5,8 +5,9 @@ import {
   PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer
 } from 'recharts';
 import './CriticalThinking.css';
-import { fetchWithRetry, getErrorMessage } from '../../utils/apiRetry';
+import { fetchWithRetry } from '../../utils/apiRetry';
 import FeedbackSection from '../Feedbacks/FeedbackComponent';
+import { useLoader } from '../../contexts/LoaderContext';
 
 const CriticalThinkingResults = () => {
   const { userId: targetUserId } = useParams();
@@ -14,15 +15,15 @@ const CriticalThinkingResults = () => {
   const [dates, setDates] = useState([]);
   const [activeDate, setActiveDate] = useState('');
   const [characteristicTitles, setCharacteristicTitles] = useState({});
-  const [loading, setLoading] = useState(true);
   const [hasFetched, setHasFetched] = useState(false);
   const { state } = useLocation();
 
   const TEST_ID = "683335f246830d764b292356";
+  const { showLoader, hideLoader } = useLoader();
 
   useEffect(() => {
     const loadData = async () => {
-      setLoading(true);
+      showLoader();
       const localUserId = localStorage.getItem("userId");
       const userId = targetUserId || localUserId;
       const token = localStorage.getItem("authToken");
@@ -56,18 +57,18 @@ const CriticalThinkingResults = () => {
           setActiveDate(sortedDates[0]);
         }
         setHasFetched(true);
-        setLoading(false);
+        hideLoader();
       } else {
         await fetchResults(userId, token);
       }
     };
 
     loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, targetUserId]);
 
   const fetchResults = async (userId, token) => {
     try {
-      setLoading(true);
       const response = await fetchWithRetry(
         API.USERS.BY_ID(userId),
         {
@@ -115,7 +116,7 @@ const CriticalThinkingResults = () => {
     } catch (error) {
       console.error("Error fetching Critical Thinking results:", error);
     } finally {
-      setLoading(false);
+      hideLoader();
     }
   };
 
@@ -172,7 +173,7 @@ const CriticalThinkingResults = () => {
     <div className="results-container">
       <h2>Результати тесту:</h2>
 
-      {loading ? null : pieData.length > 0 ? (
+      {pieData.length > 0 ? (
         <div className="results-layout">
           <div className="chart-wrapper" style={{ height: 400, minWidth: 400 }}>
             <ResponsiveContainer width="100%" height={400}>

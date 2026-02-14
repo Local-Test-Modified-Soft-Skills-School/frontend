@@ -2,15 +2,16 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API } from "../../config/api";
 import "./BelbinTest.css";
-import { fetchWithRetry, getErrorMessage } from "../../utils/apiRetry";
+import { fetchWithRetry } from "../../utils/apiRetry";
+import { useLoader } from "../../contexts/LoaderContext";
 
 const BelbinTest = () => {
   const [test, setTest] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 768);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const navigate = useNavigate();
+  const { showLoader, hideLoader } = useLoader();
 
   const getToken = () => {
     return localStorage.getItem("authToken");
@@ -25,6 +26,7 @@ const BelbinTest = () => {
     }
 
     const fetchTest = async () => {
+      showLoader();
       try {
         const response = await fetchWithRetry(API.TESTS.BY_ID('677ffc10bc648d0df2743ff7'), {
           method: "GET",
@@ -43,7 +45,7 @@ const BelbinTest = () => {
       } catch (err) {
         setError(err.message);
       } finally {
-        setLoading(false);
+        hideLoader();
       }
     };
 
@@ -55,6 +57,7 @@ const BelbinTest = () => {
     return () => {
       window.removeEventListener("resize", handleResize);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate]);
 
   const handleChangePoints = (questionIndex, subQuestionIndex, value) => {
@@ -175,7 +178,7 @@ const BelbinTest = () => {
     return test.questions.reduce((sum, question) => sum + calculateTotalPoints(test.questions.indexOf(question)), 0);
   };
 
-  if (loading) return <div className="belbin-loading">Завантаження тесту...</div>;
+  if (!test && !error) return null;
   if (error) return <div className="belbin-error">Помилка: {error}</div>;
 
   return (
@@ -191,8 +194,8 @@ const BelbinTest = () => {
             <div className="belbin-progress">
               <span>Блок {currentQuestionIndex + 1} з {test.questions.length}</span>
               <div className="belbin-progress-bar">
-                <div 
-                  className="belbin-progress-fill" 
+                <div
+                  className="belbin-progress-fill"
                   style={{ width: `${((currentQuestionIndex + 1) / test.questions.length) * 100}%` }}
                 />
               </div>
@@ -200,7 +203,7 @@ const BelbinTest = () => {
 
             <div className="belbin-block">
               <h3 className="belbin-block-title">{test.questions[currentQuestionIndex].question || `Блок ${currentQuestionIndex + 1}`}</h3>
-              
+
               <div className="belbin-statements">
                 {test.questions[currentQuestionIndex].subQuestions.map((subQuestion, subIndex) => {
                   const previousValue = subQuestion.points || 0;
@@ -265,7 +268,7 @@ const BelbinTest = () => {
               return (
                 <div className="belbin-block" key={index}>
                   <h3 className="belbin-block-title">{question.question || `Блок ${index + 1}`}</h3>
-                  
+
                   <div className="belbin-statements">
                     {question.subQuestions.map((subQuestion, subIndex) => {
                       const currentValue = subQuestion.points || 0;
@@ -273,10 +276,10 @@ const BelbinTest = () => {
                       const previousValue = subQuestion.points || 0;
                       const remainingPoints = 10 - currentTotal + previousValue;
                       const scoredSubQuestions = question.subQuestions.filter(sq => sq.points !== undefined && sq.points > 0).length;
-                      
+
                       const canIncrement = remainingPoints > 0 && (currentValue > 0 || scoredSubQuestions < 4);
                       const canDecrement = currentValue > 0;
-                      
+
                       return (
                         <div className={`belbin-statement-row ${currentValue > 0 ? 'has-value' : ''}`} key={subIndex}>
                           <div className="belbin-statement-text">
