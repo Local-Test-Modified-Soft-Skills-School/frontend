@@ -346,8 +346,8 @@
 
 @media screen and (max-width: 768px) {
   .notification-form {
-    margin: 20px;
-    padding: 24px;
+    margin: 10px;
+    padding: 16px;
     max-width: none;
   }
 
@@ -369,6 +369,7 @@
   .form-group select,
   .form-group textarea {
     width: 100%;
+    box-sizing: border-box;
   }
 
   .input-with-counter {
@@ -380,9 +381,48 @@
     padding-left: 4px;
   }
 
+  .selection-type-radio {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .radio-label {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .focus-group-criteria-section {
+    padding: 14px;
+  }
+
   .user-list,
   .added-users-list {
     grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .user-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .user-item button {
+    margin-left: 8px;
+    padding: 8px 14px;
+    white-space: nowrap;
+  }
+
+  .user-info {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .user-name {
+    word-break: break-word;
+  }
+
+  .user-email {
+    word-break: break-all;
   }
 
   .form-actions {
@@ -441,7 +481,7 @@
   cursor: pointer;
 }
 
-.radio-label input[type="radio"]:checked + span {
+.radio-label input[type="radio"]:checked+span {
   color: #2f49d1;
   font-weight: 600;
 }
@@ -549,6 +589,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -572,6 +613,7 @@
     transform: translateY(50px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;

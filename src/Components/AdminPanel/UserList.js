@@ -261,7 +261,7 @@ function UserList() {
           </Col>
         </Row>
 
-        <Row xs={2} md={3} className="g-4">
+        <Row xs={1} md={3} className="g-4">
           {currentUsers.map((user, index) => (
             <Col key={index}>
               <Card className="flex a_usercard text-center">

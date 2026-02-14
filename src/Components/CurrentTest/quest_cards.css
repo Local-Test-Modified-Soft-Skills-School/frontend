@@ -25,6 +25,7 @@
 
 .question-text {
   flex: 1;
+  min-width: 0;
   background: #f8f9fa;
   border: 1px solid #e0e0e0;
   border-radius: 10px;
@@ -32,6 +33,8 @@
   font-size: 1rem;
   color: #333;
   line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .yes-no-buttons {
@@ -168,38 +171,59 @@
 }
 
 @media (max-width: 768px) {
+  .question-card {
+    width: 100%;
+    overflow: hidden;
+  }
+
   .question-header {
-    flex-direction: column;
+    flex-direction: row;
     gap: 10px;
+    align-items: flex-start;
   }
 
   .question-number {
-    min-width: 36px;
-    height: 36px;
-    font-size: 0.95rem;
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+    flex-shrink: 0;
   }
 
   .question-text {
-    padding: 12px 14px;
-    font-size: 0.95rem;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    min-width: 0;
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
 
   .yes-no-buttons {
-    gap: 12px;
+    gap: 10px;
   }
 
   .yesno-btn {
-    min-width: 120px;
-    height: 48px;
-    font-size: 1rem;
+    min-width: 100px;
+    height: 44px;
+    font-size: 0.9rem;
   }
 
   .slider-wrapper {
-    padding: 8px 8px 0;
+    padding: 8px 4px 0;
   }
 
   .option-item {
-    padding: 12px;
+    padding: 10px;
+  }
+
+  .option-item .MuiFormControlLabel-label,
+  .option-label {
+    font-size: 0.85rem;
+    word-break: break-word;
+  }
+
+  .options-grid {
+    gap: 8px !important;
   }
 }
 

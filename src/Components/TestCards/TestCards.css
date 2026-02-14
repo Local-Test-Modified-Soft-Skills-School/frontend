@@ -253,8 +253,16 @@
   }
 
   .testcards_main {
-    width: 80%;
-    margin-left: 10%;
+    width: 100%;
+    margin: 16px auto;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .testcards_title {
+    font-size: 22px;
+    margin-bottom: 16px;
   }
 
   .test-text {
@@ -263,37 +271,77 @@
 
   .testcard_text {
     width: 80%;
-
   }
 
   .cards_wrapper {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    align-items: center;
+    gap: 16px;
+    align-items: stretch;
     padding: 0;
+  }
+
+  .firstCard {
+    width: 100%;
   }
 
   .firstCard .card {
     width: 100%;
-    max-width: 320px;
+    max-width: 100%;
     min-height: auto;
+    border-radius: 12px !important;
+    overflow: hidden;
+  }
+
+  .firstCard .card .card-img-top {
+    margin: 0 !important;
+    width: 100% !important;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .firstCard .card .card-body {
+    padding: 16px;
+  }
+
+  .firstCard .card .card-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .firstCard .card .card-text {
+    font-size: 13px;
+    padding-left: 5% !important;
+    padding-right: 5% !important;
+  }
+
+  .start_test_btn {
+    margin-left: 0 !important;
+    width: 100%;
+    display: block !important;
+    font-size: 18px !important;
+    border-radius: 10px !important;
+    padding: 10px 16px !important;
+    margin-top: 12px;
   }
 
   .search_filter_wrapper {
     align-items: center;
     margin-left: 0;
     width: 100%;
+    margin-bottom: 20px;
   }
 
   .searchbar_container {
-    width: 80%;
+    width: 100%;
     margin: 0 auto;
   }
 
   .searchbar {
     width: 100%;
     margin-right: 0;
+    font-size: 14px;
+    padding: 10px 15px 10px 40px;
+    border-radius: 10px;
   }
 
 }
