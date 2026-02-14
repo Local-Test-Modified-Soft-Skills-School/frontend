@@ -8,6 +8,7 @@ import SliderCard from "../Components/CurrentTest/SliderCard";
 import RadioCard from "../Components/CurrentTest/RadioCard";
 import { useNavigate } from 'react-router-dom';
 import Toast from 'react-bootstrap/Toast';
+import { useLoader } from '../contexts/LoaderContext';
 import './TestPage.css';
 
 const TestPage = () => {
@@ -20,8 +21,10 @@ const TestPage = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [remainingTime, setRemainingTime] = useState(null);
   const navigate = useNavigate();
+  const { showLoader, hideLoader } = useLoader();
 
   const getCurrentTest = useCallback(async (authToken) => {
+    showLoader();
     try {
       const testResp = await axios.get(
         API.TESTS.BY_ID(id),
@@ -37,8 +40,10 @@ const TestPage = () => {
       }
     } catch (e) {
       console.error(e);
+    } finally {
+      hideLoader();
     }
-  }, [id]);
+  }, [id, showLoader, hideLoader]);
 
   useEffect(() => {
     const authToken = localStorage.getItem("authToken");
@@ -64,6 +69,7 @@ const TestPage = () => {
     }, 1000);
 
     return () => clearInterval(timerInterval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remainingTime]);
 
   const handleAnswerChange = (questionId, selectedIndices) => {

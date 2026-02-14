@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { API } from "../../config/api";
 import { usePermission } from "../../contexts/PermissionsContext";
+import { useLoader } from "../../contexts/LoaderContext";
 import "./AdminNotifications.css";
 
 const NotificationForm = () => {
+  // eslint-disable-next-line no-unused-vars
   const canCreateNotifications = usePermission("notifications:create");
   
   const [users, setUsers] = useState([]);
@@ -29,6 +31,7 @@ const NotificationForm = () => {
     picture: null,
   });
   const [error, setError] = useState(null);
+  const { showLoader, hideLoader } = useLoader();
 
   const getToken = () => {
     return localStorage.getItem("authToken");
@@ -42,102 +45,67 @@ const NotificationForm = () => {
       return;
     }
 
-    fetch(API.USERS.BASE, {
+    showLoader();
+
+    const fetchUsers = fetch(API.USERS.BASE, {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     })
       .then((response) => {
-        if (!response.ok) {
-          throw new Error("Не вдалося завантажити користувачів");
-        }
+        if (!response.ok) throw new Error("Не вдалося завантажити користувачів");
         return response.json();
       })
       .then((data) => {
-        if (Array.isArray(data)) {
-          setUsers(data);
-        } else {
-          throw new Error("Unexpected API response for users");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-        setError(err.message || "Не вдалося завантажити користувачів");
+        if (Array.isArray(data)) setUsers(data);
+        else throw new Error("Unexpected API response for users");
       });
 
-    fetch(API.TESTS.BASE, {
+    const fetchTests = fetch(API.TESTS.BASE, {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     })
       .then((response) => {
-        if (!response.ok) {
-          throw new Error("Не вдалося завантажити тести");
-        }
+        if (!response.ok) throw new Error("Не вдалося завантажити тести");
         return response.json();
       })
       .then((data) => {
-        if (Array.isArray(data)) {
-          setTests(data);
-        } else {
-          throw new Error("Unexpected API response for tests");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-        setError(err.message || "Не вдалося завантажити тести");
+        if (Array.isArray(data)) setTests(data);
+        else throw new Error("Unexpected API response for tests");
       });
 
-    fetch(API.SOFT_SKILLS.BASE, {
+    const fetchSoftSkills = fetch(API.SOFT_SKILLS.BASE, {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     })
       .then((response) => {
-        if (!response.ok) {
-          throw new Error("Не вдалося завантажити soft skills");
-        }
+        if (!response.ok) throw new Error("Не вдалося завантажити soft skills");
         return response.json();
       })
       .then((data) => {
-        if (Array.isArray(data)) {
-          setSoftSkills(data);
-        } else {
-          throw new Error("Unexpected API response for soft skills");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-        setError(err.message || "Не вдалося завантажити soft skills");
+        if (Array.isArray(data)) setSoftSkills(data);
+        else throw new Error("Unexpected API response for soft skills");
       });
 
-    fetch(API.CHARACTERISTICS.BASE, {
+    const fetchCharacteristics = fetch(API.CHARACTERISTICS.BASE, {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     })
       .then((response) => {
-        if (!response.ok) {
-          throw new Error("Не вдалося завантажити характеристики");
-        }
+        if (!response.ok) throw new Error("Не вдалося завантажити характеристики");
         return response.json();
       })
       .then((data) => {
-        if (Array.isArray(data)) {
-          setCharacteristics(data);
-        } else {
-          throw new Error("Unexpected API response for characteristics");
-        }
-      })
+        if (Array.isArray(data)) setCharacteristics(data);
+        else throw new Error("Unexpected API response for characteristics");
+      });
+
+    Promise.all([fetchUsers, fetchTests, fetchSoftSkills, fetchCharacteristics])
       .catch((err) => {
         console.error(err);
-        setError(err.message || "Не вдалося завантажити характеристики");
-      });
-  }, []);
+        setError(err.message || "Не вдалося завантажити дані");
+      })
+      .finally(() => hideLoader());
+  }, [showLoader, hideLoader]);
 
   const handleAddUser = (user) => {
     if (!addedUsers.some((u) => u._id === user._id)) {

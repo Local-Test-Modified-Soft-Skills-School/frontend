@@ -1,0 +1,122 @@
+.page-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a0a2e 0%, #0d0d3b 40%, #111155 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  pointer-events: none;
+}
+
+.page-loader-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+  transition: none; 
+}
+
+.page-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.page-loader-spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.spinner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+
+.spinner-ring:nth-child(1) {
+  border-top-color: #3b82f6;
+  border-right-color: #3b82f6;
+  animation: spin-clockwise 0.9s linear infinite;
+}
+
+.spinner-ring:nth-child(2) {
+  inset: 8px;
+  border-bottom-color: #60a5fa;
+  border-left-color: #60a5fa;
+  animation: spin-counter 1.2s linear infinite;
+}
+
+.spinner-ring:nth-child(3) {
+  inset: 16px;
+  border-top-color: #93c5fd;
+  animation: spin-clockwise 1.8s linear infinite;
+}
+
+@keyframes spin-clockwise {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-counter {
+  to { transform: rotate(-360deg); }
+}
+
+.page-loader-text {
+  margin: 0;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #93c5fd;
+  letter-spacing: 1.5px;
+  animation: text-pulse 1.8s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes text-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .page-loader-spinner {
+    width: 60px;
+    height: 60px;
+  }
+
+  .spinner-ring:nth-child(2) {
+    inset: 6px;
+  }
+
+  .spinner-ring:nth-child(3) {
+    inset: 12px;
+  }
+
+  .page-loader-text {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-loader-spinner {
+    width: 48px;
+    height: 48px;
+  }
+
+  .spinner-ring:nth-child(2) {
+    inset: 5px;
+  }
+
+  .spinner-ring:nth-child(3) {
+    inset: 10px;
+  }
+
+  .page-loader-text {
+    font-size: 13px;
+  }
+}

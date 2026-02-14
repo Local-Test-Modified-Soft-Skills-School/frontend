@@ -1,4 +1,4 @@
-import { useLocation, Link, useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { API } from '../../config/api';
 import {
@@ -7,8 +7,9 @@ import {
 } from 'recharts';
 import './EmotionalIntelligence.css';
 import pLimit from 'p-limit';
-import { fetchWithRetry, getErrorMessage } from '../../utils/apiRetry';
+import { fetchWithRetry } from '../../utils/apiRetry';
 import FeedbackSection from '../Feedbacks/FeedbackComponent';
+import { useLoader } from '../../contexts/LoaderContext';
 
 const EmotionalIntelligenceResults = () => {
   const { userId: targetUserId } = useParams();
@@ -20,53 +21,61 @@ const EmotionalIntelligenceResults = () => {
   const [characteristicTitles, setCharacteristicTitles] = useState({});
   const [hasResults, setHasResults] = useState(true);
   const { state } = useLocation();
+  const { showLoader, hideLoader } = useLoader();
 
   const TEST_ID = "681fbfd546830d764b291752";
 
   useEffect(() => {
-    const localUserId = localStorage.getItem("userId");
-    const userId = targetUserId || localUserId;
-    const token = localStorage.getItem("authToken");
-    const stateFromLocalStorage = JSON.parse(localStorage.getItem("userState"));
+    const run = async () => {
+      const localUserId = localStorage.getItem("userId");
+      const userId = targetUserId || localUserId;
+      const token = localStorage.getItem("authToken");
+      const stateFromLocalStorage = JSON.parse(localStorage.getItem("userState"));
+      showLoader();
 
-    if (!targetUserId && stateFromLocalStorage && stateFromLocalStorage.tests) {
-      const filteredTests = stateFromLocalStorage.tests.filter(
-        (test) => test.testId === TEST_ID
-      );
+      if (!targetUserId && stateFromLocalStorage && stateFromLocalStorage.tests) {
+        const filteredTests = stateFromLocalStorage.tests.filter(
+          (test) => test.testId === TEST_ID
+        );
 
-      if (filteredTests.length === 0) {
-        setHasResults(false);
-        return;
-      }
-
-      fetchCharacteristicTitles(filteredTests);
-
-      const formattedTests = {};
-      filteredTests.forEach((test) => {
-        if (test.results && test.results.characteristics) {
-          const formattedTestData = test.results.characteristics.reduce((acc, curr) => {
-            acc[curr.characteristicId] = curr.points;
-            return acc;
-          }, {});
-          formattedTests[test.created_at] = formattedTestData;
+        if (filteredTests.length === 0) {
+          setHasResults(false);
+          hideLoader();
+          return;
         }
-      });
 
-      const sortedDates = Object.keys(formattedTests).sort(
-        (a, b) => new Date(b) - new Date(a)
-      );
+        await fetchCharacteristicTitles(filteredTests);
 
-      setData(formattedTests);
-      setDates(sortedDates);
-      setHasResults(true);
-      if (sortedDates.length > 0) {
-        setActiveDate(sortedDates[0]);
-        calculateOverallScore(formattedTests[sortedDates[0]]);
+        const formattedTests = {};
+        filteredTests.forEach((test) => {
+          if (test.results && test.results.characteristics) {
+            const formattedTestData = test.results.characteristics.reduce((acc, curr) => {
+              acc[curr.characteristicId] = curr.points;
+              return acc;
+            }, {});
+            formattedTests[test.created_at] = formattedTestData;
+          }
+        });
+
+        const sortedDates = Object.keys(formattedTests).sort(
+          (a, b) => new Date(b) - new Date(a)
+        );
+
+        setData(formattedTests);
+        setDates(sortedDates);
+        setHasResults(true);
+        if (sortedDates.length > 0) {
+          setActiveDate(sortedDates[0]);
+          calculateOverallScore(formattedTests[sortedDates[0]]);
+        }
+        hideLoader();
+      } else {
+        fetchResults(userId, token);
       }
-    } else {
-      fetchResults(userId, token);
-    }
-  }, [state, targetUserId]);
+    };
+    run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, targetUserId, showLoader, hideLoader]);
 
   const fetchResults = async (userId, token) => {
     try {
@@ -95,7 +104,7 @@ const EmotionalIntelligenceResults = () => {
         return;
       }
 
-      fetchCharacteristicTitles(filteredTests);
+      await fetchCharacteristicTitles(filteredTests);
 
       const formattedTests = {};
       filteredTests.forEach((test) => {
@@ -121,6 +130,8 @@ const EmotionalIntelligenceResults = () => {
       }
     } catch (error) {
       console.error("Error fetching Emotional Intelligence results:", error);
+    } finally {
+      hideLoader();
     }
   };
 

@@ -4,15 +4,16 @@ import axios from "axios";
 import { API } from "../../../config/api";
 import "./Results.css";
 import FeedbackSection from "../../Feedbacks/FeedbackComponent";
+import { useLoader } from "../../../contexts/LoaderContext";
 
 const ResultPage = () => {
   const { id } = useParams();
   const location = useLocation();
   const results = location.state?.results;
-  const [characteristicTitles, setCharacteristicTitles] = useState({});
   const [characteristics, setCharacteristics] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
+  const { showLoader, hideLoader } = useLoader();
 
   useEffect(() => {
     let ignore = false;
@@ -22,17 +23,16 @@ const ResultPage = () => {
 
     if (!results || !latestTest) {
       setError("Результатів не знайдено.");
-      setLoading(false);
       return;
     }
 
     if (charData.length === 0) {
       setError("Характеристик не знайдено.");
-      setLoading(false);
       return;
     }
 
     const fetchCharacteristics = async () => {
+      showLoader();
       try {
         const authToken = localStorage.getItem("authToken");
         const characteristicsWithTitles = [];
@@ -54,13 +54,14 @@ const ResultPage = () => {
 
         if (!ignore) {
           setCharacteristics(characteristicsWithTitles);
-          setLoading(false);
+          setReady(true);
+          hideLoader();
         }
       } catch (e) {
         if (!ignore) {
           console.error("Error fetching characteristics:", e);
           setError("Не вдалося завантажити деталі характеристик.");
-          setLoading(false);
+          hideLoader();
         }
       }
     };
@@ -70,10 +71,9 @@ const ResultPage = () => {
     return () => {
       ignore = true;
     };
-  }, [id, results]);
+  }, [id, results, showLoader, hideLoader]);
 
-
-  if (loading) return <div className="loading">Завантаження...</div>;
+  if (!ready && !error) return null;
   if (error) return <div className="error-message">{error}</div>;
 
   return (
@@ -98,3 +98,4 @@ const ResultPage = () => {
 };
 
 export default ResultPage;
+

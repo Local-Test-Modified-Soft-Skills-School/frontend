@@ -5,26 +5,20 @@ import { useSelector, useDispatch } from 'react-redux';
 import { getUserInfo } from '../../Redux/Actions/userActions.js';
 import axios from "axios";
 import { API } from "../../config/api";
+import { useLoader } from "../../contexts/LoaderContext";
 
 export default function UserInfo({ userId }) {
-  const Skeleton = () => (
-    <div className="skeleton-container">
-      <div className="skeleton-avatar"></div>
-      <div className="skeleton-line"></div>
-      <div className="skeleton-line"></div>
-      <div className="skeleton-line"></div>
-    </div>
-  );
-
   const dispatch = useDispatch();
   const currentUserInfo = useSelector((state) => state.auth.userInfo);
   const isLoading = useSelector((state) => state.auth.loading);
   const [studentInfo, setStudentInfo] = useState(null);
   const [loading, setLoading] = useState(false);
+  const { showLoader, hideLoader } = useLoader();
 
   useEffect(() => {
     if (userId) {
       setLoading(true);
+      showLoader();
       const authToken = localStorage.getItem("authToken");
       axios
         .get(API.USERS.BY_ID(userId), {
@@ -33,21 +27,30 @@ export default function UserInfo({ userId }) {
         .then((response) => {
           setStudentInfo(response.data);
           setLoading(false);
+          hideLoader();
         })
         .catch((error) => {
           console.error("Error fetching student info:", error);
           setLoading(false);
+          hideLoader();
         });
     } else if (!currentUserInfo) {
+      showLoader();
       dispatch(getUserInfo());
     }
-  }, [dispatch, currentUserInfo, userId]);
+  }, [dispatch, currentUserInfo, userId, showLoader, hideLoader]);
 
   const userInfo = userId ? studentInfo : currentUserInfo;
   const isLoadingData = userId ? loading : isLoading;
 
+  useEffect(() => {
+    if (!isLoadingData && userInfo) {
+      hideLoader();
+    }
+  }, [isLoadingData, userInfo, hideLoader]);
+
   if (isLoadingData || !userInfo) {
-    return <Skeleton />;
+    return null;
   }
 
   return (

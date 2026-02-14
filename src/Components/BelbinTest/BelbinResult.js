@@ -16,6 +16,7 @@ import "./BelbinResult.css";
 import roleInfo from "./roles_info.json";
 import FeedbackSection from "../Feedbacks/FeedbackComponent";
 import { fetchWithRetry, getErrorMessage } from "../../utils/apiRetry";
+import { useLoader } from "../../contexts/LoaderContext";
 
 const roleTranslation = {
   implementer: "Реалізатор",
@@ -36,15 +37,18 @@ const BelbinResultPage = () => {
   const [activeDate, setActiveDate] = useState("");
   const [selectedRoleIndex, setSelectedRoleIndex] = useState(0);
   const [hasResults, setHasResults] = useState(true);
+  const { showLoader, hideLoader } = useLoader();
 
   useEffect(() => {
     const token = localStorage.getItem("authToken");
+    showLoader();
 
     if (state && state.tests) {
       const belbinTests = state.tests.filter((test) => test.type === "belbin");
 
       if (belbinTests.length === 0) {
         setHasResults(false);
+        hideLoader();
         return;
       }
 
@@ -68,10 +72,12 @@ const BelbinResultPage = () => {
       if (sortedDates.length > 0) {
         setActiveDate(sortedDates[0]);
       }
+      hideLoader();
     } else {
       fetchResults(userId, token);
     }
-  }, [state, userId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, userId, showLoader, hideLoader]);
 
   const fetchResults = async (userId, token) => {
     try {
@@ -132,6 +138,8 @@ const BelbinResultPage = () => {
       console.error("Error fetching results:", error);
       const userMessage = getErrorMessage(error);
       console.warn("User message:", userMessage);
+    } finally {
+      hideLoader();
     }
   };
 
@@ -144,7 +152,7 @@ const BelbinResultPage = () => {
   }
 
   if (!data || dates.length === 0) {
-    return <p>Завантаження...</p>;
+    return null;
   }
 
   const formattedData = Object.entries(data[activeDate] || {}).map(
