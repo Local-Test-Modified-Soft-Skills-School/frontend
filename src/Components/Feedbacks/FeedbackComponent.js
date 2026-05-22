@@ -251,27 +251,25 @@ const FeedbackSection = ({ testId, targetUserId }) => {
                             />
                         </div>
                         <div className="form-group">
-                            <textarea
-                                placeholder="Напишіть ваш відгук..."
-                                value={formData.message}
-                                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                maxLength={500}
-                                required
-                                rows={4}
-                                className="feedback-textarea"
-                            />
-                            <span className="char-counter">
-                                {formData.message.length}/500
-                            </span>
-                        </div>
-                        <div className="form-actions">
-                            <button
-                                type="submit"
-                                className="feedback-submit-btn"
-                                disabled={submitting || !formData.message.trim()}
-                            >
-                                {submitting ? "Надсилання..." : editingFeedback ? "Зберегти зміни" : "Залишити відгук"}
-                            </button>
+
+<textarea
+  placeholder="Напишіть ваш відгук..."
+  value={formData.message}
+  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+  maxLength={500}
+  required
+  rows={4}
+  className="test-feedback-input"
+/>
+
+
+<button
+  type="submit"
+  className="submit-feedback-btn"
+  disabled={submitting || !formData.message.trim()}
+>
+  {submitting ? "Надсилання..." : editingFeedback ? "Зберегти зміни" : "Залишити відгук"}
+</button>
                             {showSuccess && (
                                 <span className="feedback-success">✓ {editingFeedback ? "Відгук оновлено!" : "Відгук додано!"}</span>
                             )}

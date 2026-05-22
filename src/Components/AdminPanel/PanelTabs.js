@@ -36,49 +36,51 @@ function PanelTabs() {
 
   return (
     <div className='adm_nav' style={{ padding: '40px' }}>
-      <Tab.Container activeKey={activeKey} onSelect={(k) => setActiveKey(k)}>
-        <Row>
-          <Col className="navcol d-flex flex-column" sm={3}>
-            <Nav variant="pills" className="flex-column w-100">
-              <h2 style={{ textAlign: 'center' }}>Адмін Панель</h2>
-              {canViewSkills && (
-                <Nav.Item>
-                  <Nav.Link className="navitm" eventKey="first">Скіли</Nav.Link>
-                </Nav.Item>
-              )}
-              {canViewCharacteristics && (
-                <Nav.Item>
-                  <Nav.Link className="navitm" eventKey="fourth">Характеристики</Nav.Link>
-                </Nav.Item>
-              )}
-              {canViewUsers && (
-                <Nav.Item>
-                  <Nav.Link className="navitm" eventKey="second">Користувачі</Nav.Link>
-                </Nav.Item>
-              )}
-              {canViewTests && (
-                <Nav.Item>
-                  <Nav.Link className="navitm" eventKey="third">Тести</Nav.Link>
-                </Nav.Item>
-              )}
-              {canViewRoles && (
-                <Nav.Item>
-                  <Nav.Link className="navitm" eventKey="fifth">Ролі</Nav.Link>
-                </Nav.Item>
-              )}
-            </Nav>
-          </Col>
-          <Col sm={9}>
-            <Tab.Content>
-              <Tab.Pane eventKey="first">{activeKey === 'first' && canViewSkills && <ManageSkills />}</Tab.Pane>
-              <Tab.Pane eventKey="second">{activeKey === 'second' && canViewUsers && <UserList />}</Tab.Pane>
-              <Tab.Pane eventKey="third">{activeKey === 'third' && canViewTests && <TestList />}</Tab.Pane>
-              <Tab.Pane eventKey="fourth">{activeKey === 'fourth' && canViewCharacteristics && <CharacteristicList />}</Tab.Pane>
-              <Tab.Pane eventKey="fifth">{activeKey === 'fifth' && canViewRoles && <RoleManager />}</Tab.Pane>
-            </Tab.Content>
-          </Col>
-        </Row>
-      </Tab.Container>
+      <div className="panel-tabs-wrapper">
+        <Tab.Container activeKey={activeKey} onSelect={(k) => setActiveKey(k)}>
+          <Row>
+            <Col className="navcol d-flex flex-column" sm={3}>
+              <Nav variant="pills" className="flex-column w-100">
+                <h2 style={{ textAlign: 'center' }}>Адмін Панель</h2>
+                {canViewSkills && (
+                  <Nav.Item>
+                    <Nav.Link className="nav-item-link" eventKey="first">Скіли</Nav.Link>
+                  </Nav.Item>
+                )}
+                {canViewCharacteristics && (
+                  <Nav.Item>
+                    <Nav.Link className="nav-item-link" eventKey="fourth">Характеристики</Nav.Link>
+                  </Nav.Item>
+                )}
+                {canViewUsers && (
+                  <Nav.Item>
+                    <Nav.Link className="nav-item-link" eventKey="second">Користувачі</Nav.Link>
+                  </Nav.Item>
+                )}
+                {canViewTests && (
+                  <Nav.Item>
+                    <Nav.Link className="nav-item-link" eventKey="third">Тести</Nav.Link>
+                  </Nav.Item>
+                )}
+                {canViewRoles && (
+                  <Nav.Item>
+                    <Nav.Link className="nav-item-link" eventKey="fifth">Ролі</Nav.Link>
+                  </Nav.Item>
+                )}
+              </Nav>
+            </Col>
+            <Col sm={9}>
+              <Tab.Content>
+                <Tab.Pane eventKey="first">{activeKey === 'first' && canViewSkills && <ManageSkills />}</Tab.Pane>
+                <Tab.Pane eventKey="second">{activeKey === 'second' && canViewUsers && <UserList />}</Tab.Pane>
+                <Tab.Pane eventKey="third">{activeKey === 'third' && canViewTests && <TestList />}</Tab.Pane>
+                <Tab.Pane eventKey="fourth">{activeKey === 'fourth' && canViewCharacteristics && <CharacteristicList />}</Tab.Pane>
+                <Tab.Pane eventKey="fifth">{activeKey === 'fifth' && canViewRoles && <RoleManager />}</Tab.Pane>
+              </Tab.Content>
+            </Col>
+          </Row>
+        </Tab.Container>
+      </div>
     </div>
   );
 }

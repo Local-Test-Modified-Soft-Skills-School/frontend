@@ -3,7 +3,6 @@ import { ItemTypes } from './ItemTypes';
 import React from 'react';
 import { Radio, RadioGroup, FormControlLabel } from "@mui/material";
 
-
 const DraggableRadioButton = ({ content, onAdd }) => {
   const [{ isDragging }, drag] = useDrag(
     () => ({
@@ -19,26 +18,17 @@ const DraggableRadioButton = ({ content, onAdd }) => {
   return (
     <div
       ref={drag}
-      className="draggable-question"
+      className="draggable-item-card draggable-radio"
       onClick={onAdd}
       style={{ opacity: isDragging ? 0.5 : 1 }}
     >
       {content}
       <RadioGroup>
-        <FormControlLabel
-          value="option1"
-          control={<Radio />}
-          label="Option 1"
-          disabled
-        />
-        <FormControlLabel
-          value="option2"
-          control={<Radio />}
-          label="Option 2"
-          disabled
-        />
+        <FormControlLabel value="option1" control={<Radio />} label="Option 1" disabled />
+        <FormControlLabel value="option2" control={<Radio />} label="Option 2" disabled />
       </RadioGroup>
     </div>
   );
 };
+
 export default DraggableRadioButton;

@@ -1,5 +1,5 @@
-import { useDrag } from 'react-dnd';  
-import { ItemTypes } from './ItemTypes'; 
+import { useDrag } from 'react-dnd';
+import { ItemTypes } from './ItemTypes';
 
 const DraggableYesNoQuestion = ({ content, onAdd }) => {
   const [{ isDragging }, drag] = useDrag(
@@ -14,9 +14,15 @@ const DraggableYesNoQuestion = ({ content, onAdd }) => {
   );
 
   return (
-    <div ref={drag} className="draggable-question" onClick={onAdd} style={{ opacity: isDragging ? 0.5 : 1 }}>
+    <div
+      ref={drag}
+      className="draggable-item-card draggable-yesno"
+      onClick={onAdd}
+      style={{ opacity: isDragging ? 0.5 : 1 }}
+    >
       {content}
     </div>
   );
 };
+
 export default DraggableYesNoQuestion;

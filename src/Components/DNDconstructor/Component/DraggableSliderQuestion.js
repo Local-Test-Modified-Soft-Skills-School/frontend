@@ -3,7 +3,6 @@ import { ItemTypes } from './ItemTypes';
 import React from 'react';
 import Slider from "@mui/material/Slider";
 
-
 const DraggableSliderQuestion = ({ content, onAdd }) => {
   const [{ isDragging }, drag] = useDrag(
     () => ({
@@ -19,7 +18,7 @@ const DraggableSliderQuestion = ({ content, onAdd }) => {
   return (
     <div
       ref={drag}
-      className="draggable-question"
+      className="draggable-item-card draggable-slider"
       onClick={onAdd}
       style={{ opacity: isDragging ? 0.5 : 1 }}
     >
@@ -39,4 +38,5 @@ const DraggableSliderQuestion = ({ content, onAdd }) => {
     </div>
   );
 };
+
 export default DraggableSliderQuestion;

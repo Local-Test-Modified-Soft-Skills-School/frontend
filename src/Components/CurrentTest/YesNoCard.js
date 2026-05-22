@@ -23,7 +23,7 @@ const YesNoCard = ({ question, number, onAnswerChange }) => {
       </div>
       <div className="yes-no-buttons">
         <button
-          className={`yesno-btn yes ${selectedAnswer === 'yes' ? 'selected' : ''}`}
+          className={`yes-answer-btn yes ${selectedAnswer === 'yes' ? 'selected' : ''}`}
           onClick={() => handleAnswerSelection('yes')}
         >
           <svg className="yesno-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -33,7 +33,7 @@ const YesNoCard = ({ question, number, onAnswerChange }) => {
         </button>
 
         <button
-          className={`yesno-btn no ${selectedAnswer === 'no' ? 'selected' : ''}`}
+          className={`yes-answer-btn no ${selectedAnswer === 'no' ? 'selected' : ''}`}
           onClick={() => handleAnswerSelection('no')}
         >
           <svg className="yesno-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">

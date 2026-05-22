@@ -61,6 +61,7 @@ function DNDconstructor() {
     setItems(updatedItems);
     localStorage.setItem("dnd-items", JSON.stringify(updatedItems));
   };
+
   const handleCreateTest = async () => {
     try {
       const authToken = localStorage.getItem("authToken");
@@ -88,7 +89,6 @@ function DNDconstructor() {
             characteristicId: opt.characteristicId,
             points: opt.points,
           }));
-
           return {
             question: item.content,
             type: "multiple_choice",
@@ -127,7 +127,6 @@ function DNDconstructor() {
             characteristicId: opt.characteristicId,
             points: opt.points,
           }));
-
           return {
             question: item.content,
             type: "radio",
@@ -207,7 +206,6 @@ function DNDconstructor() {
     }
   };
 
-
   const handleSkillChange = (event) => {
     if (!selectedSkills.some((el) => el._id === event.target.value._id)) {
       setSelectedSkills([...selectedSkills, event.target.value]);
@@ -249,7 +247,6 @@ function DNDconstructor() {
         _id: char._id,
         title: char.title,
       }));
-
       setSkills(fetchedCharacteristics);
     } catch (error) {
       console.error("Error fetching characteristics:", error);
@@ -325,7 +322,7 @@ function DNDconstructor() {
         <main className="main-content">
           <div className="test_description_container">
             <input
-              className="test_name"
+              className="test-title-input"
               placeholder="Введіть назву тесту..."
               value={testTitle}
               onChange={(e) => setTestTitle(e.target.value)}
@@ -336,7 +333,7 @@ function DNDconstructor() {
 
           <div className="test_description_container">
             <textarea
-              className="test_description"
+              className="test-desc-input"
               placeholder="Опис тесту (буде відображатись на головній сторінці)..."
               value={testDescription}
               onChange={(e) => setTestDescription(e.target.value)}
@@ -356,7 +353,7 @@ function DNDconstructor() {
               <FormControl fullWidth size="small">
                 <Select
                   className="modern-skill-select"
-                  id="skill-selector"
+                  id="test-skill-selector"
                   value=""
                   onChange={handleSkillChange}
                   displayEmpty
@@ -452,6 +449,7 @@ function DNDconstructor() {
               return null;
             })}
           </div>
+
           <div className="timer-settings">
             <div className="timer-header">
               <div className="timer-title-section">
@@ -493,11 +491,10 @@ function DNDconstructor() {
           </div>
 
           <DropArea onAddItem={addItem} items={items} />
-          <button className="create_test" onClick={handleCreateTest}>
+
+          <button className="create-test-btn" onClick={handleCreateTest}>
             Створити тест
           </button>
-
-
 
           <Toast
             onClose={() => setShowToast(false)}

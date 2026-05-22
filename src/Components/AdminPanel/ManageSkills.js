@@ -30,12 +30,10 @@ function ManageSkills() {
 
   const handleShowModal = () => {
     setShowModal(true);
-    setNewSkill({
-      type: "",
-      characteristics: [],
-    });
+    setNewSkill({ type: "", characteristics: [] });
     setIsCharacteristicsValid(false);
   };
+
   const [isEditting, setIsEditting] = useState(false);
   const [skillToEdit, setSkillToEdit] = useState({});
   const [isCharacteristicsValid, setIsCharacteristicsValid] = useState(false);
@@ -63,7 +61,6 @@ function ManageSkills() {
   const handleEditSaveSkill = async () => {
     const authToken = localStorage.getItem("authToken");
     try {
-      console.log("Attempting to edit skill:", newSkill);
       const response = await axios.patch(
         API.SOFT_SKILLS.BY_ID(skillToEdit.id),
         newSkill,
@@ -74,36 +71,27 @@ function ManageSkills() {
       fetchSkills(authToken);
     } catch (error) {
       console.error("Error editing skill:", error);
-      console.error("Error:", error.message);
     }
   };
 
   const confirmDeleteSkill = async () => {
     const authToken = localStorage.getItem("authToken");
-    console.log(deleteSkillId);
-
     try {
       await axios.delete(
         API.SOFT_SKILLS.BY_ID(deleteSkillId),
         { headers: { Authorization: `Bearer ${authToken}` } }
       );
-
       setSkills(prevSkills => prevSkills.filter(skill => skill.id !== deleteSkillId));
-
-      console.log("Skill deleted successfully");
       handleCloseDeleteModal();
       fetchSkills(authToken);
     } catch (error) {
       console.error("Error deleting skill:", error);
-      console.error("Error:", error.message);
     }
   };
 
   const handleSaveSkill = async () => {
     const authToken = localStorage.getItem("authToken");
-
     try {
-      console.log("Attempting to save skill:", newSkill);
       const response = await axios.post(
         API.SOFT_SKILLS.BASE,
         newSkill,
@@ -114,7 +102,6 @@ function ManageSkills() {
       fetchSkills(authToken);
     } catch (error) {
       console.error("Error saving skill:", error);
-      console.error("Error:", error.message);
     }
   };
 
@@ -135,16 +122,9 @@ function ManageSkills() {
       return acc;
     }, []);
 
-    setNewSkill({
-      ...newSkill,
-      characteristics: updatedCharacteristics,
-    });
-
+    setNewSkill({ ...newSkill, characteristics: updatedCharacteristics });
     setIsCharacteristicsValid(updatedCharacteristics.length > 0);
   };
-
-
-
 
   const deleteSelectedCharacteristic = (characteristicId) => {
     setNewSkill((prevState) => ({
@@ -155,29 +135,19 @@ function ManageSkills() {
     }));
   };
 
-
-  useEffect(() => {
-    console.log("newskill");
-    console.log(newSkill);
-  }, [newSkill]);
-
   const fetchSkills = async (authToken) => {
     try {
-      const response = await axios.get(
-        API.SOFT_SKILLS.BASE,
-        {
-          headers: { Authorization: `Bearer ${authToken}` },
-        }
-      );
-      const fetchedSkills = response.data.map((skill) => ({
+      const response = await axios.get(API.SOFT_SKILLS.BASE, {
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
+      setSkills(response.data.map((skill) => ({
         id: skill._id,
         title: skill.type,
         characteristics: skill.characteristics.map((c) => ({
           characteristicId: c.characteristicId,
           title: c.title,
         })),
-      }));
-      setSkills(fetchedSkills);
+      })));
     } catch (error) {
       console.error("Error fetching skills:", error);
     }
@@ -185,25 +155,17 @@ function ManageSkills() {
 
   const fetchCharacteristics = async (authToken) => {
     try {
-      const response = await axios.get(
-        API.CHARACTERISTICS.BASE,
-        {
-          headers: { Authorization: `Bearer ${authToken}` },
-        }
-      );
-      const fetchedCharacteristics = response.data.map((char) => ({
+      const response = await axios.get(API.CHARACTERISTICS.BASE, {
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
+      setCharacteristics(response.data.map((char) => ({
         _id: char._id,
         title: char.title,
-      }));
-
-      console.log(fetchedCharacteristics);
-      setCharacteristics(fetchedCharacteristics);
+      })));
     } catch (error) {
       console.error("Error fetching characteristics:", error);
     }
   };
-
-
 
   useEffect(() => {
     const authToken = localStorage.getItem("authToken");
@@ -211,7 +173,6 @@ function ManageSkills() {
       console.error("Auth token is not available.");
       return;
     }
-
     fetchSkills(authToken);
     fetchCharacteristics(authToken);
   }, []);
@@ -221,7 +182,12 @@ function ManageSkills() {
       <div className="manageTable">
         <h1 className="manageTable__title">Софт Скіли</h1>
 
-        <button type="button" className="manageTable__add" onClick={handleShowModal}>
+        <button
+          type="button"
+          data-testid="add_skill"
+          className="manageTable__add"
+          onClick={handleShowModal}
+        >
           <svg className="manageTable__ico" width="35" height="33" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M3.91998 16.5H31.2" stroke="#292E46" strokeWidth="6" strokeLinecap="round" />
             <path d="M17.56 30V3.00001" stroke="#292E46" strokeWidth="6" strokeLinecap="round" />
@@ -258,85 +224,99 @@ function ManageSkills() {
           </Modal.Title>
         </Modal.Header>
         <Modal.Body className="modalBody">
-          <Form.Group className="mb-3">
-            <Form.Label>Назва</Form.Label>
-            <Form.Control
-              type="text"
-              name="title"
-              className="titleInput"
-              value={newSkill.type}
-              onChange={handleSkillChange}
-              style={{ color: "#382B4A" }}
-            />
-          </Form.Group>
-          <Row>
-            <Col xs={6}>
-              <Form>
-                <Form.Group required className="mb-3">
-                  <Form.Label>Характеристики</Form.Label>
-                  <Form.Control
-                    as="select"
-                    multiple
-                    className="charactList"
-                    onChange={handleCharacteristicChange}
-                    required
-                  >
-                    {characteristics.map((char, index) => (
-                      <option key={index} value={char._id}>
-                        {char.title}
-                      </option>
-                    ))}
-                  </Form.Control>
-                  {!isCharacteristicsValid && (
-                    <div style={{ color: '#fffff' }}>
-                      Оберіть хоча б одну характеристику.
+          <div className="modal-content-wrapper">
+            <Form.Group className="mb-3">
+              <Form.Label>Назва</Form.Label>
+              <Form.Control
+                type="text"
+                data-testid="skill_title"
+                className="titleInput"
+                value={newSkill.type}
+                onChange={handleSkillChange}
+                style={{ color: "#382B4A" }}
+              />
+            </Form.Group>
+            <Row>
+              <Col xs={6}>
+                <Form>
+                  <Form.Group required className="mb-3">
+                    <Form.Label>Характеристики</Form.Label>
+                    <div className="select-wrapper">
+                      <Form.Control
+                        as="select"
+                        multiple
+                        data-testid="characteristic_select"
+                        className="charactList"
+                        onChange={handleCharacteristicChange}
+                        required
+                      >
+                        {characteristics.map((char, index) => (
+                          <option key={index} value={char._id}>
+                            {char.title}
+                          </option>
+                        ))}
+                      </Form.Control>
                     </div>
-                  )}
-                </Form.Group>
-              </Form>
-            </Col>
-            <Col xs={6}>
-              <Form>
-                <Form.Group required className="mb-3">
-                  <Form.Label>Обрані характеристики:</Form.Label>
-                  <div className="charactList addedCharactList">
-                    {newSkill.characteristics.map((char, index) => (
-                      <div key={index} className="selectedCharacteristicItem">
-                        <span>{char.title}</span>
-                        <button
-
-                          type="button"
-                          onClick={() => deleteSelectedCharacteristic(char.characteristicId)}
-
-                        > ✕
-
-                        </button>
+                    {!isCharacteristicsValid && (
+                      <div style={{ color: '#fffff' }}>
+                        Оберіть хоча б одну характеристику.
                       </div>
-                    ))}
-                  </div>
-                  {!isCharacteristicsValid && (
-                    <div style={{ color: '#fffff' }}>
-                      Будь ласка, виберіть хоча б одну характеристику.
+                    )}
+                  </Form.Group>
+                </Form>
+              </Col>
+              <Col xs={6}>
+                <Form>
+                  <Form.Group required className="mb-3">
+                    <Form.Label>Обрані характеристики:</Form.Label>
+                    <div className="charactList addedCharactList">
+                      {newSkill.characteristics.map((char, index) => (
+                        <div key={index} className="selectedCharacteristicItem">
+                          <span>{char.title}</span>
+                          <button
+                            type="button"
+                            onClick={() => deleteSelectedCharacteristic(char.characteristicId)}
+                          > ✕
+                          </button>
+                        </div>
+                      ))}
                     </div>
-                  )}
-                </Form.Group>
-              </Form>
-            </Col>
-          </Row>
+                    {!isCharacteristicsValid && (
+                      <div style={{ color: '#fffff' }}>
+                        Будь ласка, виберіть хоча б одну характеристику.
+                      </div>
+                    )}
+                  </Form.Group>
+                </Form>
+              </Col>
+            </Row>
+          </div>
         </Modal.Body>
         <Modal.Footer className="modalFooter">
-          <Button variant="secondary" className="cancelButton" onClick={handleCloseModal}>
-            Закрити
-          </Button>
-          {isEditting ? (
-            <Button variant="primary" className="saveButton" onClick={handleEditSaveSkill}>
-              Зберегти зміни
+          <div className="modal-footer-wrapper">
+            <Button variant="secondary" className="cancelButton" onClick={handleCloseModal}>
+              Закрити
             </Button>
-          ) : (
-            <Button variant="primary" className="saveButton" onClick={handleSaveSkill}>
-              Зберегти
-            </Button>
-          )}
+            {isEditting ? (
+              <Button
+                data-testid="save_skill"
+                variant="primary"
+                className="skill-save-btn"
+                onClick={handleEditSaveSkill}
+              >
+                Зберегти зміни
+              </Button>
+            ) : (
+              <Button
+                data-testid="save_skill"
+                variant="primary"
+                className="skill-save-btn"
+                onClick={handleSaveSkill}
+              >
+                Зберегти
+              </Button>
+            )}
+          </div>
         </Modal.Footer>
       </Modal>
 
@@ -351,7 +331,12 @@ function ManageSkills() {
           <Button variant="secondary" className="cancelButton" onClick={handleCloseDeleteModal}>
             Скасувати
           </Button>
-          <Button variant="danger" className="saveButton" style={{ background: 'linear-gradient(135deg, #ff4b4b 0%, #ff6b6b 100%)', boxShadow: 'none' }} onClick={confirmDeleteSkill}>
+          <Button
+            variant="danger"
+            className="saveButton"
+            style={{ background: 'linear-gradient(135deg, #ff4b4b 0%, #ff6b6b 100%)', boxShadow: 'none' }}
+            onClick={confirmDeleteSkill}
+          >
             Видалити
           </Button>
         </Modal.Footer>

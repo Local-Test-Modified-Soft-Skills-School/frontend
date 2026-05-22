@@ -67,24 +67,26 @@ export default function UserInfo({ userId }) {
           </div>
           <div className="col-md-9 border-right">
             <div className="p-4">
-              <div className="basic_info">
-                <div className="row">
-                  <div className="col-md-12">
-                    <div className="info">
-                      <label className="labels">Напрямок:</label>
-                      <span className="infotext">{userInfo.direction}</span>
+              <div className="profile_info">
+                <div className="info-wrapper">
+                  <div className="row">
+                    <div className="col-md-12">
+                      <div className="info-block">
+                        <label className="field-label">Напрямок:</label>
+                        <p className="field-value">{userInfo.direction}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="col-md-12">
-                    <div className="info">
-                      <label className="labels">Курс:</label>
-                      <span className="infotext">{userInfo.course}</span>
+                    <div className="col-md-12">
+                      <div className="info-block">
+                        <label className="field-label">Курс:</label>
+                        <p className="field-value">{userInfo.course}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="col-md-12">
-                    <div className="info">
-                      <label className="labels">Пошта:</label>
-                      <span className="infotext">{userInfo.email}</span>
+                    <div className="col-md-12">
+                      <div className="info-block">
+                        <label className="field-label">Пошта:</label>
+                        <p className="field-value">{userInfo.email}</p>
+                      </div>
                     </div>
                   </div>
                 </div>

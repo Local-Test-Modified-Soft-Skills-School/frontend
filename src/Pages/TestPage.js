@@ -28,13 +28,10 @@ const TestPage = () => {
     try {
       const testResp = await axios.get(
         API.TESTS.BY_ID(id),
-        {
-          headers: { Authorization: `Bearer ${authToken}` },
-        }
+        { headers: { Authorization: `Bearer ${authToken}` } }
       );
       setTest(testResp.data);
       setQuestions(testResp.data.questions);
-
       if (testResp.data.timer) {
         setRemainingTime(testResp.data.timer);
       }
@@ -56,7 +53,6 @@ const TestPage = () => {
 
   useEffect(() => {
     if (remainingTime === null) return;
-
     const timerInterval = setInterval(() => {
       setRemainingTime((prevTime) => {
         if (prevTime <= 1) {
@@ -67,7 +63,6 @@ const TestPage = () => {
         return prevTime - 1;
       });
     }, 1000);
-
     return () => clearInterval(timerInterval);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remainingTime]);
@@ -104,7 +99,6 @@ const TestPage = () => {
       console.error("Auth token is not available.");
       return;
     }
-
     if (!userId) {
       console.error("UserId is not available.");
       return;
@@ -112,14 +106,9 @@ const TestPage = () => {
 
     const formattedAnswers = questions.map((question) => {
       const selectedAnswer = answers[question._id];
-
       if (selectedAnswer && selectedAnswer.length > 0) {
-        return {
-          questionId: question._id,
-          answers: selectedAnswer,
-        };
+        return { questionId: question._id, answers: selectedAnswer };
       }
-
       return null;
     }).filter(Boolean);
 
@@ -128,16 +117,13 @@ const TestPage = () => {
       const message = unanswered.length === 1
         ? `Будь ласка, дайте відповідь на питання ${unanswered[0]}`
         : `Будь ласка, дайте відповіді на питання: ${unanswered.join(', ')}`;
-
       setErrorMessage(message);
       setShowErrorToast(true);
-
       const firstUnansweredIndex = unanswered[0] - 1;
       const questionElements = document.querySelectorAll('.question-item');
       if (questionElements[firstUnansweredIndex]) {
         questionElements[firstUnansweredIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-
       return;
     }
 
@@ -156,7 +142,6 @@ const TestPage = () => {
           "Content-Type": "application/json",
         },
       });
-
       console.log('Response:', response.data);
       setShowCompletionToast(true);
 
@@ -174,13 +159,11 @@ const TestPage = () => {
     }
   };
 
-
   useEffect(() => {
     if (showCompletionToast) {
       const timer = setTimeout(() => {
         navigate('/profile');
       }, 1500);
-
       return () => clearTimeout(timer);
     }
   }, [showCompletionToast, navigate]);
@@ -247,13 +230,7 @@ const TestPage = () => {
           ))}
         </div>
 
-        <Toast
-          onClose={() => setShowCompletionToast(false)}
-          show={showCompletionToast}
-          delay={3000}
-          autohide
-          className="success-toast"
-        >
+        <Toast onClose={() => setShowCompletionToast(false)} show={showCompletionToast} delay={3000} autohide className="success-toast">
           <Toast.Header className="success-toast-header">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <polyline points="20 6 9 17 4 12"></polyline>
@@ -263,13 +240,7 @@ const TestPage = () => {
           <Toast.Body>Тест успішно пройдено!</Toast.Body>
         </Toast>
 
-        <Toast
-          onClose={() => setShowErrorToast(false)}
-          show={showErrorToast}
-          delay={5000}
-          autohide
-          className="error-toast"
-        >
+        <Toast onClose={() => setShowErrorToast(false)} show={showErrorToast} delay={5000} autohide className="error-toast">
           <Toast.Header className="error-toast-header">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10"></circle>
@@ -283,11 +254,11 @@ const TestPage = () => {
       </div>
 
       <div className="submit-container">
-        <button className="create_test" onClick={handleSubmit}>
+        <button className="finish-test-btn" onClick={handleSubmit}>
           Завершити тест
         </button>
       </div>
-    </div >
+    </div>
   );
 };
 

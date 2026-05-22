@@ -37,12 +37,10 @@ export default function TestCards() {
         API.TESTS.BASE,
         { headers: { Authorization: `Bearer ${authToken}` } }
       );
-
       const fetchedTests = response.data.map((test) => ({
         id: test._id,
         title: test.title,
       }));
-
       setTests(fetchedTests);
     } catch (error) {
       if (error.response?.status === 429 && retries > 0) {
@@ -60,7 +58,6 @@ export default function TestCards() {
     const url = id === "belbin"
       ? API.TESTS.BELBIN
       : API.TESTS.BY_ID(id);
-
     try {
       const response = await axios.get(url, {
         headers: { Authorization: `Bearer ${authToken}` },
@@ -92,13 +89,11 @@ export default function TestCards() {
       alert("Не вдалося завантажити деталі тесту.");
       return;
     }
-
     setSelectedTest({
       id: testData._id,
       title: testData.title,
       description: testData.description,
     });
-
     setShowDescription(true);
   };
 
@@ -122,7 +117,7 @@ export default function TestCards() {
               <input
                 type="text"
                 className="searchbar"
-                placeholder="Пошук тестів..."
+                placeholder="Знайти тест..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -133,47 +128,23 @@ export default function TestCards() {
         <div className="cards_wrapper justify-content-center">
           {filteredTests.map((test, index) => (
             <div className="firstCard" key={test.id}>
-              <Card
-                style={{
-                  backgroundColor: "white",
-                }}
-              >
+              <Card style={{ backgroundColor: "white" }}>
                 <Card.Img
-                  style={{
-                    marginTop: "-2.1%",
-                    marginLeft: "-3.4%",
-                    width: "107%",
-                  }}
+                  style={{ marginTop: "-2.1%", marginLeft: "-3.4%", width: "107%" }}
                   variant="top"
                   src={images[index % images.length]}
                 />
-
                 <Card.Body className="flex-column align-items-center">
-                  <Card.Title
-                    style={{
-                      color: "#292E46",
-                      fontWeight: "500",
-                      textAlign: "center",
-                    }}
-                  >
+                  <Card.Title style={{ color: "#292E46", fontWeight: "500", textAlign: "center" }}>
                     {test.title}
                   </Card.Title>
-                  <Card.Text
-                    style={{
-                      color: "#292E46",
-                      textAlign: "center",
-                      fontSize: "13px",
-                      paddingLeft: "10%",
-                      paddingRight: "10%",
-                    }}
-                  >
-                    Натисніть «Почати», щоб розпочати тест і дізнатися про свої
-                    софт скіли
+                  <Card.Text style={{ color: "#292E46", textAlign: "center", fontSize: "13px", paddingLeft: "10%", paddingRight: "10%" }}>
+                    Натисніть «Почати», щоб розпочати тест і дізнатися про свої софт скіли
                   </Card.Text>
                   <Button
                     onClick={() => handleStartClick(test.id)}
                     variant="primary"
-                    className="start_test_btn"
+                    className="begin-test-btn"
                   >
                     Почати
                   </Button>

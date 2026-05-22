@@ -248,4 +248,21 @@ p.text-center {
     .form-control {
         background-color: white;
     }
+    
+}
+.login-wrapper {
+    width: 80%;
+    max-width: 500px;
+    margin: auto;
+}
+
+.login-wrapper .login_main {
+    width: 100%;
+    margin: 0;
+}
+
+@media (max-width: 750px) {
+    .login-wrapper {
+        width: 90%;
+    }
 }

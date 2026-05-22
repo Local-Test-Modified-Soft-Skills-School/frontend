@@ -17,16 +17,15 @@ const NavbarMain = () => {
   const { userInfo } = useSelector((state) => state.auth);
   const storedToken = localStorage.getItem("authToken");
   const isLoggedIn = Boolean(userInfo?.token || storedToken);
-  
+
   const canViewUsers = usePermission("users:view");
   const canViewRoles = usePermission("roles:view");
   const canCreateTests = usePermission("tests:create");
   const canSendNotifications = usePermission("notifications:send");
-  
+
   const canAccessAdminPanel = canViewUsers || canViewRoles;
   const canAccessTestConstructor = canCreateTests;
   const showAdminMenu = canAccessAdminPanel || canAccessTestConstructor || canSendNotifications;
-
 
   const [isSidebarVisible, setIsSidebarVisible] = useState(false);
   const { unreadCount } = useNotifications();
@@ -43,7 +42,6 @@ const NavbarMain = () => {
     [setUnreadCount]
   );
 
-
   const handleLogout = useCallback(() => {
     dispatch(logout());
   }, [dispatch]);
@@ -53,7 +51,6 @@ const NavbarMain = () => {
       dispatch(getUserInfo());
     }
   }, [dispatch, isLoggedIn, userInfo]);
-
 
   return (
     <div className="navbar_main">
@@ -83,10 +80,7 @@ const NavbarMain = () => {
                 style={{ cursor: "pointer" }}
               >
                 <img
-                  style={{
-                    width: "50px",
-                    backgroundColor: "white",
-                  }}
+                  style={{ width: "50px", backgroundColor: "white" }}
                   src={UserIcon}
                   alt="User Icon"
                 />
@@ -109,20 +103,31 @@ const NavbarMain = () => {
                 <NavDropdown
                   className="navbar_link"
                   title="Адмін"
-                  id="navbarScrollingDropdown"
+                  id="adminMenuDropdown"
                 >
                   {canAccessAdminPanel && (
-                    <NavDropdown.Item href="/adminpanel">
+                    <NavDropdown.Item
+                      href="/adminpanel"
+                      data-testid="admin_panel_link"
+                      className="admin-dropdown-item"
+                    >
                       Адмін Панель
                     </NavDropdown.Item>
                   )}
                   {canAccessTestConstructor && (
-                    <NavDropdown.Item href="/test_constructor">
+                    <NavDropdown.Item
+                      href="/test_constructor"
+                      data-testid="constructor_link"
+                      className="admin-dropdown-item"
+                    >
                       Конструктор
                     </NavDropdown.Item>
                   )}
                   {canSendNotifications && (
-                    <NavDropdown.Item href="/adminnotifications">
+                    <NavDropdown.Item
+                      href="/adminnotifications"
+                      className="admin-dropdown-item"
+                    >
                       Сповіщення
                     </NavDropdown.Item>
                   )}
@@ -152,43 +157,41 @@ const NavbarMain = () => {
           </Navbar.Collapse>
 
           {isLoggedIn && (
-            <div className="navbar-icons-desktop">
-              <div
-                className="notification"
-                onClick={openSidebar}
-                style={{ position: "relative" }}
-              >
-                <img
-                  id="notification-icon"
-                  src={NotificationIcon}
-                  alt="Notification Icon"
-                />
-                {unreadCount > 0 && (
-                  <span className="notification-badge">{unreadCount}</span>
-                )}
+            <div className="navbar-desktop-wrapper">
+              <div className="navbar-icons-desktop">
+                <div
+                  className="notification"
+                  onClick={openSidebar}
+                  style={{ position: "relative" }}
+                >
+                  <img
+                    id="notification-icon"
+                    src={NotificationIcon}
+                    alt="Notification Icon"
+                  />
+                  {unreadCount > 0 && (
+                    <span className="notification-badge">{unreadCount}</span>
+                  )}
+                </div>
+                <div
+                  className="user-profile"
+                  onClick={() => (window.location.href = "/profile")}
+                  style={{ cursor: "pointer", marginRight: "10px" }}
+                >
+                  <img
+                    style={{ width: "50px", backgroundColor: "white" }}
+                    src={UserIcon}
+                    alt="User Icon"
+                  />
+                </div>
+                <Nav.Link
+                  className="navbar_link_exit"
+                  onClick={handleLogout}
+                  style={{ width: "85px", backgroundColor: "white" }}
+                >
+                  Вийти
+                </Nav.Link>
               </div>
-              <div
-                className="user-profile"
-                onClick={() => (window.location.href = "/profile")}
-                style={{ cursor: "pointer", marginRight: "10px" }}
-              >
-                <img
-                  style={{
-                    width: "50px",
-                    backgroundColor: "white",
-                  }}
-                  src={UserIcon}
-                  alt="User Icon"
-                />
-              </div>
-
-              <Nav.Link
-                className="navbar_link_end"
-                onClick={handleLogout}
-                style={{ width: "85px", backgroundColor: "white" }}
-              >
-                Вийти
-              </Nav.Link>
             </div>
           )}
         </Container>

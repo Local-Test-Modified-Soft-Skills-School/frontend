@@ -59,36 +59,40 @@ function LoginForm() {
       <p className="text-center">Soft Skills School</p>
 
       <div className="d-flex justify-content-center">
-        <Form className="login_main" onSubmit={handleSubmit}>
-          <Form.Group>
-            <Form.Label className="emailLabel">Електронна пошта</Form.Label>
-            <Form.Control
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="emailForm"
-            />
-          </Form.Group>
+        <div className="login-wrapper">
+          <Form className="login_main" onSubmit={handleSubmit}>
+            <Form.Group>
+              <p className="form-hint">Введіть дані для входу</p>
+            </Form.Group>
 
-          <Form.Group>
-            <Form.Label className="passwordLabel">Пароль</Form.Label>
-            <Form.Control
-              name="password"
-              type="password"
-              value={formData.password}
-              onChange={handleChange}
-              className="passwordForm"
-            />
-          </Form.Group>
+            <Form.Group>
+  <Form.Label className="fieldLabel">Електронна пошта</Form.Label>
+  <Form.Control
+    type="email"
+    value={formData.email}
+    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+    className="inputField"
+  />
+</Form.Group>
 
-          <Button variant="primary" type="submit" className="register_button" disabled={isLoading}>
-            {isLoading ? 'Завантаження...' : 'Увійти'}
-          </Button>
-          <Button variant="" href='/registration' type="submit" className='register_button2'>
-            Зареєструватись
-          </Button>
-        </Form>
+<Form.Group>
+  <Form.Label className="fieldLabel">Пароль</Form.Label>
+  <Form.Control
+    type="password"
+    value={formData.password}
+    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+    className="inputField"
+  />
+</Form.Group>
+
+            <Button variant="primary" type="submit" className="register_button" disabled={isLoading}>
+              {isLoading ? 'Завантаження...' : 'Увійти'}
+            </Button>
+            <Button variant="" href='/registration' type="submit" className='register_button2'>
+              Зареєструватись
+            </Button>
+          </Form>
+        </div>
       </div>
 
       <Toast

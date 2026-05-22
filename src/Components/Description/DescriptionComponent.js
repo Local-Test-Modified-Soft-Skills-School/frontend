@@ -40,7 +40,7 @@ export default function DescriptionComponent({ show, setShow, test }) {
         <Button variant="secondary" onClick={handleClose} className="close-btn">
           х
         </Button>
-        <Button onClick={handleStartTest} className="start-btn">
+        <Button onClick={handleStartTest} className="desc-begin-btn">
           Почати тест
         </Button>
       </Modal.Footer>

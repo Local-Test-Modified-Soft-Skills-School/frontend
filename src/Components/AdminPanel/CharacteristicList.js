@@ -27,7 +27,6 @@ function ManageSkills() {
 
   const handleSaveCharacteristic = async () => {
     const authToken = localStorage.getItem("authToken");
-
     try {
       const response = await axios.post(
         API.CHARACTERISTICS.BASE,
@@ -86,7 +85,12 @@ function ManageSkills() {
       <div className="manageTable">
         <h1 className="manageTable__title">Характеристики</h1>
 
-        <button type="button" id="add_characteristic" className="manageTable__add" onClick={handleShowModal}>
+        <button
+          type="button"
+          data-testid="add_characteristic"
+          className="manageTable__add"
+          onClick={handleShowModal}
+        >
           <svg className="manageTable__ico" width="35" height="33" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M3.91998 16.5H31.2" stroke="#292E46" strokeWidth="6" strokeLinecap="round" />
             <path d="M17.56 30V3.00001" stroke="#292E46" strokeWidth="6" strokeLinecap="round" />
@@ -101,7 +105,6 @@ function ManageSkills() {
                 <div className="manageTable__td-wrap">
                   <div className="manageTable__td">{char.title}</div>
                 </div>
-
                 <button className="manageTable__btn" onClick={() => handleShowDeleteModal(char._id)}>
                   <img src={Delete} alt="Delete" />
                 </button>
@@ -116,27 +119,30 @@ function ManageSkills() {
           <Modal.Title className="titleModal">Додати нову характеристику</Modal.Title>
         </Modal.Header>
         <Modal.Body className="modalBody">
-          <Form>
-            <Form.Group className="mb-3">
-              <Form.Label>Назва</Form.Label>
-              <Form.Control
-                name="characteristic_input"
-                type="text"
-                placeholder="Введіть назву характеристики"
-                value={newCharacteristic}
-                onChange={handleCharacteristicChange}
-
-              />
-            </Form.Group>
-          </Form>
+          <div className="modal-content-wrapper">
+            <Form>
+              <Form.Group className="mb-3">
+                <Form.Label>Назва</Form.Label>
+                <Form.Control
+                  data-testid="characteristic_input"
+                  type="text"
+                  placeholder="Введіть назву характеристики"
+                  value={newCharacteristic}
+                  onChange={handleCharacteristicChange}
+                />
+              </Form.Group>
+            </Form>
+          </div>
         </Modal.Body>
         <Modal.Footer className="modalFooter">
-          <Button variant="secondary" className="cancelButton" onClick={handleCloseModal}>
-            Скасувати
-          </Button>
-          <Button className="saveButton" onClick={handleSaveCharacteristic}>
-            Зберегти
-          </Button>
+          <div className="modal-footer-wrapper">
+            <Button variant="secondary" className="cancelButton" onClick={handleCloseModal}>
+              Скасувати
+            </Button>
+            <Button data-testid="save_characteristic" className="saveButton" onClick={handleSaveCharacteristic}>
+              Зберегти
+            </Button>
+          </div>
         </Modal.Footer>
       </Modal>
 
@@ -151,7 +157,12 @@ function ManageSkills() {
           <Button variant="secondary" className="cancelButton" onClick={handleCloseDeleteModal}>
             Скасувати
           </Button>
-          <Button variant="danger" className="saveButton" style={{ background: 'linear-gradient(135deg, #ff4b4b 0%, #ff6b6b 100%)', boxShadow: 'none' }} onClick={handleDeleteCharacteristic}>
+          <Button
+            variant="danger"
+            className="saveButton"
+            style={{ background: 'linear-gradient(135deg, #ff4b4b 0%, #ff6b6b 100%)', boxShadow: 'none' }}
+            onClick={handleDeleteCharacteristic}
+          >
             Видалити
           </Button>
         </Modal.Footer>
